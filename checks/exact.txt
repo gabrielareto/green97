@@ -1,0 +1,6 @@
+Fixed-d polynomial cancellations for mean, private labels and Bethe identity: exact
+n 4 model plain private 0 k 2 Gamma 2 loop derivative identity exact: True
+n 4 model parity private 0 k 3 Gamma 1/4 loop derivative identity exact: True
+n 4 model block private 0 k 3 Gamma 9/32 loop derivative identity exact: True
+n 6 model parity private 1 k 4 Gamma 115134164599609375/7487812485248974848 loop derivative identity exact: True
+n 8 model block private 0 k 3 Gamma 9/32 loop derivative identity exact: True

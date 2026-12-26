@@ -1,0 +1,56 @@
+\clearpage
+\section{Limits of transfer}\label{bounds}
+Each example below removes a specific safeguard of the proposed theorem. None is a counterexample under its stated assumptions.
+
+\subsection{Positive slack at each size can be insufficient}
+Let $n$ be odd and $1\le r<n$. On the first $n-r$ rows take two distinct families $i+j$ and $i-j$ modulo $n$. On the last $r$ rows give each cell two private labels. Linearity holds since $2$ is invertible modulo $n$. Put $\alpha=r/n$ and $\beta=1-1/n$. At balance $p_e=1/n$, with slack $\alpha$ on modular labels and $\beta$ on private labels. Indeed take $1/\sqrt n$ on the columns and $1/(\sqrt n\,s^2)$ on each row whose cells have common slack $s$. All slacks are positive, and the shifted Hessian is positive definite by full support. Thus $F_n>0$.
+
+\paragraph{One free row.}
+Take $r=1$. Both modular families would have to use $n-1$ distinct residues on the restricted rows. For any permutation $\pi$, each sum $\sum_i(i\pm\pi(i))$ is zero modulo $n$ since $n$ is odd. A complete residue system also sums to zero. The free row must therefore supply precisely the missing residue in each projection. Both full projections would be permutations modulo $n$.
+
+Writing $S=\sum_{i=0}^{n-1} i^2$, the sum of $(i+\pi(i))^2+(i-\pi(i))^2$ would give $2S\equiv4S\pmod n$, so $n\mid 2S$. But $6S/n=(n-1)(2n-1)\equiv1\pmod3$ when $3\mid n$. Hence $Q_n=0<F_n$ for every $n=6h+3$, $h\ge0$. This reduces the example to the toroidal obstruction attributed to P\'olya (see \cite[p.~v]{bk}).
+
+\paragraph{Why the uniform assumption matters.}
+For \emph{every} doubly stochastic witness, the sum of the loads of one modular family is $n-r$. Mean slack is $r/n$, so no alternative witness can give uniform slack for $r=1$. The spectral gap also degenerates. Take the vector equal to $-2$ on restricted rows, one on both modular families and zero elsewhere. Its sum on every cell is zero. After projection onto $g^\perp$ its squared norm is $2n(2-\alpha^2)$ and its energy is $2r$. The Rayleigh quotient $\alpha/(2-\alpha^2)$ tends to zero when $r=1$.
+
+\paragraph{A comparison with fixed slack.}
+For $r=n/3$, $W_e=1/n$ now works with $c=1/3$. The code \texttt{wrap.cpp} assigns columns to restricted rows, then multiplies by $r!$. The separate computation \texttt{predict.py} uses \eqref{bal} and \eqref{main}. Selected finite results follow.
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$n$ & $r$ & Exact $Q_n$ & Approximate $F_n$ & $Q_n/F_n$\\
+\midrule
+9 & 1 & 0 & 9.0283 & 0\\
+15 & 1 & 0 & 822.79 & 0\\
+9 & 3 & 3\,240 & 2\,527.32 & 1.281992\\
+15 & 5 & 255\,614\,400 & 249\,698\,075 & 1.023694\\
+21 & 7 & 268\,271\,271\,444\,960 & $2.66638\cdot10^{14}$ & 1.006127\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\clearpage
+\subsection{A growing number of labels}
+Return to the private labels of Section~\ref{privtest}, with $m=n$. Allow $1\le d\le n^{1/3}$ to vary. Here all $n!$ permutations are legal, and the uniform witness gives slack $1-1/n$. It would be invalid to use an $O_d$ error with a varying parameter. Instead use the exact formulas \eqref{privateexact}. For $|z|<1$,
+\[
+ \left|\log(1+z)-\sum_{j=1}^h\frac{(-1)^{j+1}z^j}{j}\right|
+ \le\frac{|z|^{h+1}}{(h+1)(1-|z|)} .
+\]
+Apply this with $z=-1/n$ and $z=(d-1)/n$, retaining degree three in terms multiplied by $n^2$, and degree two in terms multiplied by $O(n)$ in the determinant. Expand the log in $T$ to degree three. The combined remainder is $O((d+1)^4/n^2)$ with an absolute constant. Consequently
+\[
+ \log(F_n/n!)=-\frac{d^3}{6n}+O((d+1)^4/n^2).
+\]
+For $d=\lfloor n^{1/3}\rfloor$ this gives $F_n/Q_n\to\mathrm e^{-1/6}$. The formula cannot hold in unrestricted growing rank, even with no effective extra exclusions. This example does not identify a general threshold for growing $d$.
+
+\subsection{Repeated constraints}
+For even $n\ge4$, duplicate the parity colour $(i\bmod 2,(i+j)\bmod n)$ of Section~9.2 (board A in Section~\ref{twins} when $4\mid n$) with a second name but exactly the same incidences. The solution sets agree. Both models have $p_e=1/n$ and slack $1/2$, yet cells of a common colour now share two labels. This violates linearity.
+
+The original determinant is $\Gamma_1=1/4$. For two copies, each colour contributes a block with diagonal one and off-diagonal $1/2$. These $2n$ blocks give determinant $(3/4)^{2n}$. The inverse of each block contracts the vector $(1,1)$ against itself to give $4/3$. The Schur correction on the axes is thus multiplied by $4/3$. In the notation of Section~\ref{twins} the constant modes now contribute a nonzero eigenvalue $2/3$, the two parity contrasts each give $1/3$, and all remaining shifted eigenvalues are one. Hence
+\[
+ \Gamma_2=\frac{2}{27}(3/4)^{2n},\qquad
+ \frac{F_n^{(2)}}{F_n^{(1)}}=\sqrt{\frac{27}{8}}\,\mathrm e^{-1}
+                  \left(\frac{8}{3\mathrm e}\right)^n\longrightarrow0 .
+\]
+We used $T_n^{(h)}=n!(2/\mathrm e)^{hn}$ for $h=1,2$ and $S_2=1$. Both predictors cannot be asymptotic to the same count. This contradiction to universal validity without linearity is independent of the proposed theorem. The duplicate also destroys the one-cell-per-entry property used in \eqref{A2}.
+
+\boxnote{\textbf{Applying the formula elsewhere.} First check the actual intersections of constraints, including the two compulsory axes. Remove duplicate labels and check the number of labels per cell. Then exhibit one uniformly comparable doubly stochastic witness with uniformly positive extra slack. The local calculation allows holes under its own hypotheses. The global proof starts from a full board.}

@@ -1,0 +1,35 @@
+\subsection{Two boards distinguished only by the determinant}\label{twins}
+For $4\mid n$ compare the parity colouring above, now called A, with the single colour
+\[
+  \mathrm B(i,j)=\big(\lfloor i/2\rfloor\bmod 2,\ (i+j)\bmod n\big).
+\]
+Thus A groups rows by even and odd indices, while B groups residues $\{0,1\}$ and $\{2,3\}$ modulo four. Both are proper. Both have $2n$ classes of size $n/2$, the same constant products, the same vacancy weights, $S_2=1$ and the same Bethe entropy. Dropping the determinant predicts identical counts to relative order $o(1)$.
+
+For B, $RR^\top$ again has entry $1/n$ within row groups and zero between them, and $RC^\top=P/2$. Columns at distance $h$ share as many colours as there are residues $i$ for which $i$ and $i+h$ have the same group. Thus
+\[
+ (CC^\top)_{jj'}=\frac1n
+ \begin{cases}
+  1 & j-j'=0\bmod4,\\
+  1/2 & j-j'\text{ odd},\\
+  0 & j-j'=2\bmod4 .
+ \end{cases}
+\]
+On vectors constant on the four residue classes this is the circulant with first row $(1,1/2,0,1/2)/4$ and eigenvalues $1/2,1/4,0,1/4$. It vanishes on the orthogonal complement. The two constant axis modes contribute one after the shift. The row contrast contributes $1/2$, and the nonconstant column modes contribute $(3/4)^2$. Hence
+\[
+ \Gamma_{\rm A}=\tfrac14,\quad \Gamma_{\rm B}=\tfrac9{32},\qquad
+ \boxed{\quad Q_{\rm A}/Q_{\rm B}\longrightarrow\sqrt{9/8}=1.060660\ldots\quad}
+\]
+under \eqref{main}. This ratio isolates a constant-order prediction that cannot be tested from the exponential growth rate.
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$n$ & Exact $Q_{\rm A}$ & Exact $Q_{\rm B}$ & Ratio & Ratio divided by $\sqrt{9/8}$\\
+\midrule
+4 & 16 & 12 & 1.333333 & 1.257079\\
+8 & 6\,400 & 5\,952 & 1.075269 & 1.013773\\
+12 & 20\,798\,208 & 19\,649\,952 & 1.058436 & 0.997903\\
+16 & 265\,622\,454\,272 & 250\,745\,405\,440 & 1.059331 & 0.998747\\
+\bottomrule
+\end{tabular}
+\end{center}
+For either colouring let $a(Y)$ count assignments of the first row group bijectively to columns $Y$ with distinct sums modulo $n$. The other group is a translate of the first by one or two rows. This shifts all sums by a constant and preserves distinctness. Consequently $Q=\sum_Y a(Y)a(Y^c)$ exactly. The companion \texttt{twins.cpp} computes these integers by a direct search on one group. It agrees with direct enumeration for $n=4,8$ and with the separate decomposition in \texttt{parity.py} for A throughout. Four sizes cannot establish the limit.

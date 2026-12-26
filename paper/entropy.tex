@@ -1,0 +1,73 @@
+\section{Entropy of subfamilies}\label{entropy}
+Taking the rows as one vertex class and all remaining labels as the other gives a bipartite hypergraph. Solutions are matchings saturating the row class. Dai, Divoux and Kelly \cite[Theorem 1.2]{ddk} give an entropy upper bound under degree and codegree assumptions. Here all vacancy events concern a \emph{full} solution. Random exposure for counting matchings has a precedent in Luria \cite[proof of Theorem 3.1]{luria}. In our setting we expose vacancy markers as well and keep the entropy loss of every nonempty subfamily. Write $\mu$ for the uniform distribution on all solutions. For a nonempty subfamily $\mathcal H$, let $\nu=\mu(\cdot\mid\mathcal H)$, $q_e=\nu(e\text{ chosen})$, $v_\ell=\nu(\ell\text{ vacant})$ for extra labels, and $\tau=-\log\mu(\mathcal H)$. Define
+\[
+ D_q=\sum_e I(q_e,p_e^0),\qquad D_s=\sum_{\ell\in\LL}I(v_\ell,s_\ell^0).
+\]
+The cost $\tau$ is retained explicitly because we will condition on a single cell, however rare.
+
+\begin{lemma}\label{cost}
+Append one marker per vacant extra label to the chosen cells and expose the resulting $a=n+|\LL|-dn$ objects in a uniformly random order. For an object $y$ with positive inclusion probability $w_y$ ($q_e$ or $v_\ell$), let $P_y$ be the law of the history given that $y$ is next, and $R_y$ its law given that all labels of $y$ remain unexposed. With $j$ objects pending put
+\[
+ \Delta_j=\sum_{y:w_y>0}(w_y/a)\KL(P_y\Vert R_y).
+\]
+Then $D_q+D_s+\sum_{j=1}^a\Delta_j=O(n^{1-\gamma}+\tau)$ uniformly in $\mathcal H$.
+\end{lemma}
+\begin{proof}
+Each label has one owner, either a chosen cell or a vacancy marker. The $k$ labels of an absent cell have distinct owners by linearity. In particular $a\ge k$ when $n\ge2$ since there is an absent cell. Write $A_y$ for the event that the labels of $y$ are still available. A marker is available with probability $j/a$. For a cell $e$ all its owners must be pending, so
+\[
+ \Prb(A_e)=\frac ja\,[q_e+(1-q_e)t_j],\qquad t_j=\frac{\fall{j-1}{k-1}}{\fall{a-1}{k-1}},
+\]
+where the underlined powers denote falling factorials. Put $\rho_{yj}=a\Prb(A_y)/j$. Let $N(h)$ be the number of solutions in $\mathcal H$ whose augmented object set contains all objects of an ordered prefix $h$. Set $N(h)=0$ for any repeated object. Each such solution has the same chance to produce $h$, so the next-object probability given $h$ is $N(hy)/(jN(h))$. The marginal probability of $y$ at that step is $w_y/a$. Bayes' formula gives, on the support of $P_y$,
+\[
+ \frac{P_y(h)}{R_y(h)}=\frac{N(hy)}{N(h)}\,\frac{\rho_{yj}}{w_y}.
+\]
+Only $P_y\ll R_y$ is needed. The reverse can fail. For example, on a three-by-three board with one private label per cell, observing the vacancy markers at $(0,1)$ and $(0,2)$ forces $(0,0)$ to be chosen. Its label is still available, but its marker cannot come next.
+
+Along any complete history the count ratios multiply to $1/|\mathcal H|$. Take logs and expectations over the random histories and their successive objects. This gives the exact identity, with $h(w)=-w\log w$ and $h(0)=0$,
+\begin{equation}\label{chain}
+ \log|\mathcal H|+\sum_j\Delta_j
+ =\sum_y h(w_y)+\frac1a\sum_{e:q_e>0}q_e\sum_{j=1}^a\log(q_e+(1-q_e)t_j).
+\end{equation}
+For $t$ uniform on $[0,1]$ and $j-1$ conditionally binomial with parameters $a-1,t$, $j$ is uniform (integrate the binomial mass) and $\E(t_j\mid t)=t^{k-1}$. Jensen bounds the average log for $q>0$ by
+\[
+ \int_0^1\log(q+(1-q)t^{k-1})\,dt
+ \le -(k-1)+q^\gamma\int_0^\infty\log(1+y^{-(k-1)})\,dy.
+\]
+Subtract $(k-1)\log t$ and set $t=q^\gamma y$. The integral is finite since $d\ge1$.
+
+The reference and observed masses have identical label totals and identical total object masses, so $\sum_y h(w_y)=-\sum_i z_i^0-D_q-D_s$. Initially $\log\Gamma=O(1)$, since $J+E$ has trace one, bounded Frobenius norm and eigenvalues in a compact subset of $(-1,\infty)$, allowing $\log(1+t)=t+O(t^2)$. The lower bound from \eqref{transfer} and Stirling therefore give
+\[
+ \log|\mathcal H|\ge-\sum_i z_i^0-(k-1)n-O(\log n)-\tau.
+\]
+In \eqref{chain} we obtain $D_q+D_s+\sum\Delta_j\le O(\log n)+\tau+C\sum q_e^{1+\gamma}$. Terms with $q_e\le K/n$ contribute $O_K(n^{1-\gamma})$. On the rest $I(q_e,p_e^0)\ge q_e(\log(K/C_0)-1)$ where $p_e^0\le C_0/n$. Choose fixed $K$ so large that these terms, including the factor $C$, are absorbed by $D_q/2$.
+\end{proof}
+
+\begin{lemma}\label{lists}
+Consider polynomially many deterministic lists
+\[
+ Y=n^{-1}\sum_{a'=1}^{O(n)} c_{a'}\prod_{\ell\in D_{a'}}\1_{V_\ell},
+ \qquad V_\ell=\{\ell\text{ vacant}\},
+\]
+with uniformly bounded coefficients, $|D_{a'}|\le2d$, and bounded occurrences of each extra label per list. Write $Y_0$ for the expression with indicators replaced by $s_\ell^0$. For each list there are constants $c_*,C_*>0$ uniform in the list bounds such that
+\[
+ \mu(|Y-Y_0|\ge t)\le2\exp(-c_*nt^2)\qquad(t\ge C_*n^{-\gamma/2}).
+\]
+In particular all $|Y-Y_0|\le n^{-\gamma/4}$ simultaneously except with probability $O_B(n^{-B})$ for every fixed $B>0$.
+\end{lemma}
+\begin{proof}
+Work under any $\nu$ of cost $\tau$. By Lemma~\ref{cost} there is a middle-third stage with $a\Delta_j=O(n^{1-\gamma}+\tau)$. For a marker $\ell$ with $v_\ell>0$ test whether the markers of $D$ were already exposed, where $\ell\notin D$, $|D|\le2d-1$. Write $V_D=\bigcap_{i\in D}V_i$. The two test probabilities under $P_\ell$ and $R_\ell$ are respectively
+\[
+ c_j\nu(V_D\mid V_\ell),\qquad c_j\nu(V_D),\qquad
+ c_j=\frac{\fall{a-j}{|D|}}{\fall{a-1}{|D|}}\ge c(d)>0 .
+\]
+Indeed conditioning on the owner of $\ell$ still being pending leaves the solution law unchanged. On $V_D$ the tested markers are distinct from that owner. The earlier positions form a uniform subset among the other $a-1$ objects under either conditioning.
+
+By Pinsker's inequality the difference is at most $\sqrt{\KL(P_\ell\Vert R_\ell)/2}$. Multiply by $v_\ell/c_j$ and sum over just the $O(n)$ labels used in a fixed list. Cauchy--Schwarz gives $O(\sqrt{na\Delta_j})$, even with a separate worst test $D$ for each $\ell$. Replacing $v_\ell$ by $s_\ell^0$ costs $O(\sqrt{nD_s})$ by $I(x,y)\ge(x-y)^2/2$ on $[0,1]$, also covering $v_\ell=0$. Thus for this label set $\mathcal I$,
+\[
+ \sum_{\ell\in\mathcal I}\sup_D|\nu(V_D\cap V_\ell)-s_\ell^0\nu(V_D)|
+ =O\big(\sqrt{n(n^{1-\gamma}+\tau)}\big).
+\]
+By replacing one factor at a time in expectations and using bounded occurrences, we get
+$|\E_\nu Y-Y_0|\le C\sqrt{n^{-\gamma}+\tau/n}$.
+Take either one-sided deviation of size at least $t$ as the conditioning event, if nonempty. The left side is then at least $t$. For $t\ge\sqrt2 C n^{-\gamma/2}$ this forces $\tau\ge nt^2/(2C^2)$. The stated tail bound follows by the definition of $\tau$. Take a union bound at $t=n^{-\gamma/4}$ for the last assertion.
+\end{proof}

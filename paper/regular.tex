@@ -1,0 +1,52 @@
+\newpage
+\section{Balance and perturbations}\label{balance}
+\begin{lemma}\label{start}
+At the initial balance one can choose the shift so that $\sqrt n\, b_i$ on the axes and $s_\ell$ on extra labels lie in $[c_0,1/c_0]$ for a fixed $0<c_0<1$. In particular $p_e\asymp 1/n$.
+\end{lemma}
+\begin{proof}
+On a board with $m$ rows define the convex potential
+\[
+ \Psi(z)=\sum_e p_e+\sum_{\ell\in\LL}(s_\ell-1)-\sum_i z_i .
+\]
+Its gradient is $u+s-\1$ and its Hessian is $M$ at any trial point. It is constant along $g$. Take $m=n$ and let $t_\ell=1-\sum_{e\ni\ell}W_e$. Up to an additive constant the potential equals
+\[
+ \sum_e I(W_e,p_e)+\sum_{\ell\in\LL} I(t_\ell,s_\ell),
+ \qquad I(x,y)=x\log(x/y)-x+y,\quad I(0,y)=y.
+\]
+Indeed the reference masses fill every label exactly. At fixed $n$, bounded sublevels force all products and extra weights into compact positive intervals. This bounds all row-plus-column log sums, hence all coordinates on $g^\perp$. The only null direction of the Hessian is $g$, since extras have positive diagonal slack and the board is full. Minimisation gives existence and the stated uniqueness.
+
+At the trial point $b_i=n^{-1/2}$ on the axes, $s_\ell=1$ elsewhere, the cost is $O(n)$ because $I(t,1)\le1-t$ and $\sum(1-t)=dn$. At the minimum $\sum_{\ell\in\LL}s_\ell=\sum_{\ell\in\LL} t_\ell$ on extras, so
+\[
+ c\sum_\ell |\log s_\ell|\le \sum_\ell t_\ell\log(1/s_\ell)
+ \le O(n)+\sum_\ell(1-t_\ell)=O(n).
+\]
+Also $\sum_e W_e\log(1/(np_e))=O(n)$ by the cell cost and the bounds on $W$. The positive part of $\log(np_e)$ sums to at most $\sum_e np_e=n^2$. Comparability of $W_e$ with $1/n$ now gives $\sum_e|\log(np_e)|=O(n^2)$.
+
+Set $a_i=\log(\sqrt n\,b_i)$ on axes and equalise the two axis means. Averaging $\log(np_e)$ bounds both means, since each extra occurs at most $n$ times. In a single row all extra labels are distinct, so their total log contribution divided by $n$ is bounded below. Jensen gives $0\ge n^{-1}\sum_{e\ {\rm in\ row}}\log(np_e)$ and thus a uniform upper bound for the row coordinate. The column argument is identical. The axis totals, using $s\le1$ and the opposite upper bound, give lower bounds. Finally $1-s_\ell=u_\ell\le C' s_\ell$ by the axis bounds and the size of the matching. This proves the claim.
+\end{proof}
+
+\paragraph{Regularity.}
+Call $S$ regular if it has a balance with $\sqrt m\,b_i,s_\ell\in[c_0/3,3/c_0]$ on their respective labels and every two distinct rows have at least $\kappa m$ common available columns, where $\kappa=c_0^{2d}/4$. We may shrink $c_0$ once. Thus regular cell weights are comparable to $1/m$ on their support. Constants below may depend on the fixed margins and $d$.
+
+\begin{lemma}\label{gap}
+For a regular state $M\ge c_1(I-gg^\top)$ for a fixed $c_1>0$. The same holds at trial weights within these margins, with the same overlap and every axis total $1+o(1)$.
+\end{lemma}
+\begin{proof}
+For a vector with axis parts $v,w$ and extra part $y$, write $A=\sum p_{ij}(v_i+w_j)^2$. For any rows $i,i'$ sum
+$(v_i-v_{i'})^2\le2(v_i+w_j)^2+2(v_{i'}+w_j)^2$ over common columns. Using $p_{ij}\gg1/m$ on the support and summing over row pairs gives $\sum_i(v_i-\bar v)^2=O(A)$. The bounds on both axis totals now give $\sum_j(w_j+\bar v)^2=O(A)$ by inserting $-v_i+v_i$ and summing with weights. On $g^\perp$ the two means agree, so this controls both axis norms. The Hessian energy controls $\norm y_2^2$ by the slacks. It then controls $A$ by the squared triangle inequality and bounded extra loads, since each cell contains just $d$ extras.
+\end{proof}
+
+\begin{lemma}\label{inverse}
+Suppose $K=M+E$, $E=gg^\top$, has a uniform positive lower bound, $p_e=O(1/m)$, $s_i=O(1)$ and the diagonal of $M$ is bounded above and below by positive constants. Then $K^{-1}$ is uniformly bounded in both the induced supremum and $1$ norms. For a residual $f=\nabla\Psi$ with $\norm f_\infty=o(1)$ there is a balancing change $h\perp g$ with $\norm h_\infty=O(\norm f_\infty)$ and $\norm h_1=O(\norm f_1)$.
+\end{lemma}
+\begin{proof}
+Write $K=\Lambda+B$ with $\Lambda=\diag(M_{ii})$. By linearity $B$ has entries $O(1/m)$, bounded absolute row sums and absolute total $O(m)$, since $\sum p=O(m)$. Each row has Euclidean norm $O(m^{-1/2})$. For $\norm x_\infty\le1$, $B\Lambda^{-1}x$ has Euclidean norm $O(\sqrt m)$ by multiplying its $1$ and supremum norm bounds. The identity
+\[
+ K^{-1}=\Lambda^{-1}-\Lambda^{-1}B\Lambda^{-1}
+          +\Lambda^{-1}BK^{-1}B\Lambda^{-1}
+\]
+and the spectral bound give the supremum estimate, then symmetry gives the other one.
+
+Solve $\nabla\Psi(z+h)+Eh=0$ by subtracting $K^{-1}$ times this left side from $h$. On a small supremum ball the derivative of the map is $O(\norm h_\infty)$ in induced supremum norm, since each cell product changes by a factor $1+O(\norm h_\infty)$ and absolute Hessian row sums are bounded. The map contracts a ball of radius $2\norm{K^{-1}}_{\infty\to\infty}\norm f_\infty$. Projection onto $g$ forces $h\perp g$. Symmetry gives the same Hessian variation bound in $1$-norm, so $\norm h_1\le C\norm f_1+C\norm h_\infty\norm h_1$ and absorption finishes. The Hessian kernel is independent of positive weights, giving uniqueness modulo $g$.
+\end{proof}
+The same contraction argument starting at an approximate change $h_0=o(1)$ in supremum norm bounds its distance to the root by a constant times its shifted residual. In both norms the constant is independent of the number of labels.

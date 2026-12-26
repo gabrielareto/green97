@@ -1,0 +1,114 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\ifdefined\pdfmapfile\pdfmapfile{+lm.map}\fi
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,booktabs,xcolor,fancyhdr}
+\definecolor{sea}{HTML}{006660}
+\definecolor{ink}{HTML}{152C3B}
+\definecolor{light}{HTML}{EAF4F1}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea]{hyperref}
+\hypersetup{pdftitle={A deletion argument for counting permutations with extra exclusions},pdfsubject={Green 97. Proposed theorem on rainbow perfect matchings. Public research draft G2.0. Substantial use of AI.}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{sea}GREEN 97\quad / \quad COUNTING PERMUTATIONS}
+\fancyhead[R]{\small\sffamily\color{ink}Proof proposal\quad / \quad G2.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Public research draft \enspace / \enspace 26 December 2026}
+\fancyfoot[R]{\small\sffamily\bfseries\color{sea}\thepage}
+\setlength{\parskip}{3pt}\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=9000\widowpenalty=9000\raggedbottom
+\newtheorem{lemma}{Lemma}
+\newtheorem{prop}[lemma]{Proposition}
+\newtheorem*{claim}{Proposed theorem}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\per}{\operatorname{per}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\good}{\mathcal G}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\fall}[2]{(#1)_{\underline{#2}}}
+\newcommand{\fr}{\mathrm F}
+\newcommand{\Dt}{\mathop{\rm det}\nolimits'}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\boxnote}[1]{\par\noindent\begingroup\setlength{\fboxsep}{9pt}\colorbox{light}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\sffamily\bfseries\color{sea}GREEN 97 \quad / \quad PUBLIC PROOF PROPOSAL G2.0 \quad / \quad 26 DECEMBER 2026}
+\par\vspace{7pt}
+{\noindent\LARGE\sffamily\bfseries\color{ink}A deletion argument for counting\\[3pt] permutations with extra exclusions\par}
+\vspace{4pt}
+\noindent{\small\sffamily Gabriel Arellano, project contact. ChatGPT developed much of the argument. See p.~22.\\
+No independent human verification or complete Lean proof of this theorem is recorded.}
+\par\vspace{5pt}
+\noindent How many permutations avoid repeating a colour when each cell carries several colours? We propose a relative asymptotic for a class of such counts, including ordinary $n$-queens. The argument tests a determinantal approximation under deletion of one cell. The leading errors cancel in a weighted mean. Two probability laws then connect this local calculation to the count.
+
+\section{Statement}
+On a full $n\times n$ board, each cell $e$ carries its row and column (the \emph{axes}) and $d\ge1$ distinct \emph{extra labels} from a finite set $\LL$ disjoint from both axis sets. Keep $d$ fixed. A solution is a permutation of the columns, one cell per row, using each extra label at most once. Write $Q_n$ for the number of solutions. We impose two conditions with constants independent of $n$.
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item \textbf{Linearity.} Two distinct cells have at most one label in common, counting axes. In particular every extra label forms a matching.
+\item \textbf{Strict feasibility.} Some doubly stochastic matrix $W$ satisfies
+\[
+ c/n\le W_e\le C/n,\qquad \sum_{e\ni\ell} W_e\le1-c\quad(\ell\in\LL),\qquad 0<c<1.
+\]
+\end{itemize}
+Identify $e$ with its label set. Write $r_e$ for its incidence vector, $k=d+2$, $b_i=\exp z_i$. Determine the positive weights by
+\begin{equation}\label{bal}
+ p_e=\exp(r_e^\top z),\quad u=\sum_e p_e r_e,\qquad
+ s_i=\begin{cases}0&i\text{ an axis},\\ b_i&i\in\LL,\end{cases}
+ \qquad u+s=\1 .
+\end{equation}
+Put $D=\diag s$, $M=D+\sum_e p_e r_e r_e^\top$, $g=(\1_{\rm rows}-\1_{\rm cols})/\sqrt{2n}$, $\Gamma=\Dt M=\det(M+gg^\top)$ and $S_2=\sum_e p_e^2$.
+\begin{claim}
+For every such sequence, \eqref{bal} has a solution unique up to adding a constant to all row logs and subtracting it from all column logs. As $n\to\infty$,
+\begin{equation}\label{main}
+ \boxed{\quad Q_n=(1+o(1))F_n,\qquad
+ F_n=\underbrace{\frac{n!}{n^n}\exp\!\left(-dn-\sum_i z_i\right)}_{T_n}
+ \sqrt{\frac{2}{\Gamma}}\,\exp\!\left(-\frac{d(d+1)}4 S_2\right).\quad}
+\end{equation}
+\end{claim}
+\noindent The sum in $T_n$ includes all labels. All factors are shift invariant. For ordinary queens $d=2$ and the exponent is $-3S_2/2$. Section~\ref{examples} checks the hypotheses for Green's problem \cite{green}. Section~\ref{eval} gives an explicit evaluation rule. We do not derive a limiting numerical prefactor.
+\newpage
+\section{Why this correction, and how to test it}\label{road}
+\paragraph{Relation to earlier work.}
+In graph terminology the model is a proper linear $d$-fold edge colouring of $K_{n,n}$. Solutions are rainbow perfect matchings. Glock, Munh\'a Correia and Sudakov \cite[Section 2]{gms} use this formulation for queens and give an existence lemma under density and degree hypotheses. Their Propositions 2.3--2.4 also use fractional weights to separate axis and diagonal loads. We seek the total count to relative error $o(1)$. For queens, Simkin's $n$th-root limit \cite[Theorem 1.1]{simkin} allows an error of $o(n)$ in the logarithm. Here the target is $o(1)$.
+
+\paragraph{The determinant heuristic.}
+The online study \cite{diy} uses belief propagation, a determinant of loops and comparison with unrestricted permutations to treat a zero mode. Its extrapolation for queens is explicitly heuristic. Our precise finite counterpart, derived in Section~\ref{loops}, is
+\begin{equation}\label{Hb}
+ \log F_n=H_{\rm B}(p,s)+\tfrac12\log(2\pi n/\mathrm e)
+ +\tfrac12\log\frac{2}{\Gamma}+\frac{2-\tr[(M-I)^2]}{4}+O(n^{-1}).
+\end{equation}
+Here $H_{\rm B}$ is the Bethe entropy evaluated at \eqref{bal}. The comparison uses specified finite expressions. It requires neither an identification with the notebook's implementation nor convergence of a series of loops. Section~\ref{twins} gives two colourings distinguished by the determinant alone.
+
+\paragraph{A way to predict the coefficient.}
+A label used by just one cell can never exclude another choice. Removing one such label from each cell preserves every solution. Section~\ref{private} shows that the changes in $\log T$ and $\log\Gamma$, measured with the extra labels minus without, are $-S_2/2$ and $-(d+1)S_2$ up to $O(1/n)$. Thus an ansatz with exponent $-\alpha_d S_2$ must have $\alpha_d-\alpha_{d-1}=d/2$ to pass this test. The permanent case has $\alpha_0=0$. This forces $\alpha_d=d(d+1)/4$ within this ansatz, since $S_2\ge1$. 
+
+\paragraph{Proof strategy.} Let $S$ be a remaining board with $m$ rows and columns. Choosing $e$ deletes all its labels and all cells meeting them, leaving $S-e$. Keep isolated surviving labels, whose balanced weight is one. Write $F(S)$ for \eqref{main} at size $m$ (also replacing $n$ by $m$ in $g$) and $N(S)$ for the true count. Double counting a marked member of a solution gives
+\[
+ mN(S)=\sum_e N(S-e).
+\]
+Our local calculation yields $\sum_e F(S-e)/(mF(S))=1+O(m^{-2})$ on regular boards. The proof of this cancellation is in Section~\ref{loc}.
+
+\boxnote{\textbf{Where the global argument can fail.} A path drawn proportionally to child predictions can miss a small set of prefixes carrying many real solutions. We first prove typicality for this auxiliary process, obtaining a lower bound. That lower bound pays for an entropy estimate under the actual uniform law, which controls the missing mass.}
+\paragraph{Scope.}
+The proof below treats a full starting board. Residual boards may have holes. Only the local calculation and its endpoint need a spectral gap as input. For the global argument we derive a gap from common columns. Unused labels can be discarded initially, leaving at most $dn^2$. No bound proportional to the residual size is imposed on their number. A saturated family of $n$ extra labels covering the board violates strict feasibility, since its total load is $n$. Toroidal queens therefore lie outside the statement. Sections~\ref{sharp}--\ref{bounds} test the error orders and the hypotheses.
+\input{regular}
+\input{deletion}
+\input{private}
+\input{paths}
+\input{entropy}
+\input{uniform}
+\input{examples}
+\input{loops}
+\input{evaluation}
+\input{sharp}
+\input{boundary}
+\input{refs}
+\end{document}

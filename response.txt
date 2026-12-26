@@ -1,0 +1,16 @@
+Green 97 / G2.0 / 26 December 2026
+Optional template for a public issue or a direct reply to an invitation.
+Please omit personal contact details from public posts.
+
+Version or commit and exact passage examined
+
+First objection, missing condition, counterexample or relevant reference
+
+Reasoning and any assumption taken as given
+
+Consequence for the general claim or ordinary queens, if known
+
+Scope of this reading and any prior involvement with this argument
+
+A partial response is welcome. Please say if you would welcome a follow-up.
+No review implies endorsement of the full draft.

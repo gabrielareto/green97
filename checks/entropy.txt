@@ -1,0 +1,5 @@
+(3, 1, 0, 0) solutions 6 a 9 {'families': 63, 'histories': 93243, 'positive_transitions': 430236, 'families_with_strict_support': 57, 'marker_tests': 16560, 'thinning_tests': 486}
+(4, 1, 5, 2) solutions 7 a 6 {'families': 127, 'histories': 26783, 'positive_transitions': 84416, 'families_with_strict_support': 118, 'marker_tests': 6768, 'thinning_tests': 1344}
+(4, 2, 5, 1) solutions 2 a 8 {'families': 3, 'histories': 1004, 'positive_transitions': 4064, 'families_with_strict_support': 0, 'marker_tests': 252, 'thinning_tests': 512}
+(6, 2, 7, 1) solutions 4 a 10 {'families': 15, 'histories': 32464, 'positive_transitions': 163296, 'families_with_strict_support': 11, 'marker_tests': 1260, 'thinning_tests': 3456}
+(6, 3, 7, 1) solutions 3 a 12 {'families': 7, 'histories': 48820, 'positive_transitions': 293952, 'families_with_strict_support': 4, 'marker_tests': 6510, 'thinning_tests': 3240}

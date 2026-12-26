@@ -1,0 +1,107 @@
+\section{The local cancellation}\label{loc}
+This section uses only linearity, balance, $\max p_e=O(1/m)$ and the gap of Lemma~\ref{gap}. For a function of the choice put $\av f=\sum_e p_e f_e$, of mass $m$. Let $\Delta_e$ mean child minus parent, and set
+\[
+ J=M-I,\quad H=(M+E)^{-1},\quad C=J(H-E)J,\quad
+ w_e=(I-H)r_e,\quad v=\tfrac12\1_{\rm axes}.
+\]
+\begin{prop}\label{local}
+Every child has a balance for $m$ large. With an inherited choice of shift and $R$ the surviving labels,
+\begin{align}
+ z'-z_R&=(w_e)_R+O_\infty(m^{-2}),\qquad \av w=u-v, \label{move}\\
+ D_e^*&=\log\frac{F(S-e)}{p_eF(S)}=O(m^{-1}),\qquad
+ \av{D^*}=O(m^{-1}).\label{localmean}
+\end{align}
+Consequently
+\begin{equation}\label{Z}
+ Z(S)=\frac{\sum_e F(S-e)}{mF(S)}=1+O(m^{-2}),\qquad
+ \frac{F(S-e)}{\sum_b F(S-b)}=\frac{p_e}m(1+O(m^{-1})).
+\end{equation}
+All errors are uniform in the indicated bounds.
+\end{prop}
+\begin{proof}
+\textbf{Inverse identities.}
+At balance $J$ has zero diagonal, and $J_{ij}$ for $i\ne j$ is the weight of the unique cell containing both labels, or zero. Hence
+\[
+ \tr J^2=k(k-1)S_2=O(1),\qquad
+ C=H-I+J+E,\qquad HJ=J-C .
+\]
+The identities follow on $g^\perp$ by inversion and on $g$ by $Jg=-g$. Since each row of $J$ has Euclidean norm $O(m^{-1/2})$, $C$ and $H-I$ have entries $O(m^{-1})$. Both have bounded Frobenius norm by the spectral bound and $\norm J_{\fr}=O(1)$. Now $Mw_e=Jr_e$, $g^\top w_e=0$, $\norm{w_e}_\infty=O(1/m)$ and $\norm{w_e}_1=O(1)$ by Lemma~\ref{inverse}. Since $Mv=u$ and $v\perp g$, $\av w=(I-H)u=u-v$.
+
+\paragraph{Rebalancing.}
+At $z_R$ the child gradient is exactly $-(Jr_e)_R$. Indeed each lost cell other than $e$ meets it once. The trial Hessian is $M_{RR}-L$ with $L$ the restricted contributions of lost cells. At most $k$ lost cells meet any surviving label, so $\norm L_{\infty\to\infty}\le k(k-1)\max p_b=O(1/m)$. The new shift projector $E'=g_Rg_R^\top/(1-1/m)$ dominates $E_{RR}$, hence the shifted trial Hessian retains a gap by restriction. Its diagonal is $1+O(1/m)$.
+
+The residual of the shifted equation at $(w_e)_R$ is $O(m^{-2})$ per coordinate. The omitted $k$ columns of $M$ have entries $O(1/m)$ on $R$, the term $L(w_e)_R$ has this residual size, and $E'(w_e)_R=O_\infty(m^{-2})$ by $g^\top w_e=0$. Taylor's nonlinear remainder obeys the same bound. Lemma~\ref{inverse} proves \eqref{move} and gives $\norm{z'-z_R}_1=O(1)$ since $\norm{Jr_e}_1=O(1)$. These statements hold even for the step crossing a regularity threshold.
+
+\paragraph{Two scalar increments.}
+For a cell $b$ put $U_b=r_b^\top u$. Define
+\[
+ B_2=\sum_b p_b^2 U_b,\qquad X=\tr C,\qquad Y=\tr(DC),\qquad
+ \lambda=\frac{(k-1)(k-2)}2 .
+\]
+Here $b\cap e$ denotes the labels shared by two cells. The mass lost by choosing $e$ is $U_e-(k-1)p_e$. Dropping the corresponding terms and the removed coordinates changes $\Psi$ by
+$-2+\log p_e+(k-1)p_e$ before rebalancing. The rebalancing changes its value by
+\[
+ -\tfrac12(Jr_e)^\top w_e+O(m^{-2})
+ =-\tfrac12 r_e^\top C r_e+O(m^{-2}).
+\]
+Indeed the gradient dotted with the increment contributes the negative full product, with deleted terms and approximation errors $O(m^{-2})$ since $(Jr_e)_e$ on the deleted block is $O_\infty(1/m)$ and $\norm{Jr_e}_1=O(1)$. The quadratic term restores half by the child gradient equation. The integrated Hessian variation costs $O(\norm h_\infty^2\norm h_1)=O(m^{-2})$ for $h=z'-z_R$. Finally $w_e=HJr_e$ and $Er_e=0$.
+
+At balance $\Psi_{\min}=(1-d)m-\sum_i z_i$. The change of $\log T-\Psi_{\min}=\log(m!/m^m)-m$ is $2-1/(2m)+O(m^{-2})$. Thus
+\[
+ \Delta_e\log T-\log p_e=(k-1)p_e-\frac1{2m}-\tfrac12 r_e^\top C r_e+O(m^{-2}).
+\]
+Using $\av{r_e r_e^\top}=M-D$ and $\tr(CM)=\tr(J^2(I-E))=k(k-1)S_2-1$ gives
+\begin{equation}\label{meanT}
+ \av{\Delta\log T-\log p}=-\lambda S_2+Y/2+O(m^{-1}).
+\end{equation}
+For survivors $\Delta_e\log p_b=r_b^\top w_e+O(m^{-2})$. The weight of choices killing $b$ is $U_b-(k-1)p_b$. Including those choices in the linearised change costs $O(p_b^2/m)$ per $b$ after averaging. Since $r_b^\top\av w=U_b-1$,
+\begin{equation}\label{meanS}
+ \av{\Delta S_2}=\sum_b p_b^2[2(U_b-1)-U_b]+O(m^{-1})
+ =B_2-2S_2+O(m^{-1}).
+\end{equation}
+Individually $\Delta_e S_2=O(1/m)$ since the killed mass is bounded.
+
+\paragraph{The moving null direction.}
+Here subscripts $ee$ refer to the $k$ deleted labels. Write $K=M+E$, $Q=(K_{RR})^{-1}$ and $A=J'-J_{RR}$ on $R$, padding by zeros only in full contractions. Since $K_{RR}+A=M'+g_Rg_R^\top$, its eigenvalue on $g_R$ is $1-1/m$ while the child shift uses one. Jacobi's complementary minor identity gives the exact equality
+\begin{equation}\label{minor}
+ \Delta_e\log\Gamma=\log\det H_{ee}-\log(1-1/m)+\log\det(I+QA).
+\end{equation}
+All determinants are positive. As $\tr E_{ee}=1/m$, the first two terms sum to $\sum_{i\in e}C_{ii}+O(m^{-2})$.
+
+\paragraph{A dimension-independent remainder.}
+The matrix $A$ is symmetric with zero diagonal. Each lost $b\ne e$ leaves $(k-1)(k-2)$ ordered entries $-p_b$ between surviving labels. Every disjoint $b$ contributes $k(k-1)$ entries $p_b(r_b^\top w_e+O(m^{-2}))$. Their supports do not overlap. The mass of lost cells is $O(1)$ and at most $k$ such cells meet any surviving label. Surviving mass is at most $m$, at most one per label. Consequently
+\begin{align}
+ \max_i\sum_j|A_{ij}|&=O(1/m),\qquad \sum_{ij}|A_{ij}|=O(1),\nonumber\\
+ \tr A^2&=2\lambda\!\!\sum_{b\ne e,\ b\cap e\ne\varnothing}p_b^2
+ + k(k-1)\!\!\sum_{b:\,b\cap e=\varnothing}(p'_b-p_b)^2 .\label{A2}
+\end{align}
+The last sum is $O(m^{-2})$ by \eqref{move} and $S_2=O(1)$. The first is $O(1/m)$ by the lost mass bound. In particular $\|A\|_{\fr}^2=O(1/m)$.
+
+The Schur identity $Q=H_{RR}-H_{Re}H_{ee}^{-1}H_{eR}$ gives $Q-H_{RR}=O(m^{-2})$ entrywise. Thus $V=Q-I$ has entries $O(1/m)$. Also $V=-Q(J+E)_{RR}$, so $\norm V_{\fr}\le\norm Q_{\op}\norm{J+E}_{\fr}=O(1)$. Apply Taylor's formula to the eigenvalues of $Q^{1/2}AQ^{1/2}$. The cubic remainder is $O(\norm A_{\op}\norm A_{\fr}^2)=O(m^{-2})$. The linear term can use $H_{RR}$ by the total bound on $A$. In the quadratic term,
+\[
+ |\tr(VA^2)|\le\max_{ij}|V_{ij}|\sum_{ij}|(A^2)_{ij}|=O(m^{-2}),\qquad
+ |\tr(VAVA)|\le\norm V_{\fr}^2\norm A_{\op}^2=O(m^{-2}).
+\]
+Indeed the absolute total of $A^2$ is at most the maximum absolute row sum of $A$ times its absolute total. We obtain
+\begin{equation}\label{detexp}
+ \Delta_e\log\Gamma=\sum_{i\in e}C_{ii}+\tr(HA)-\tfrac12\tr A^2+O(m^{-2}).
+\end{equation}
+Each displayed contribution is $O(1/m)$, using $\tr A=0$ in the middle one. A finite bound with explicit constants appears in Section~\ref{sharp}.
+
+\paragraph{Taking the mean.}
+For distinct $i,j$ in $b$, the mass destroying their entry but keeping both labels is $U_b-u_i-u_j-(k-2)p_b$. Choices disjoint from $b$ contribute $U_b-1+O(1/m)$ in units of $p_b$, by \eqref{move} and the bounded mass of omitted choices. The zero padding therefore gives
+\[
+ \av{A_{ij}}=J_{ij}\big(u_i+u_j-1+O(1/m)\big)\qquad(i\ne j).
+\]
+Contract with $H$. The cost of the remainder is $O(1/m)$ since $\sum J_{ij}=k(k-1)m$ and off-diagonal entries of $H$ are $O(1/m)$. As $(HJ)_{ii}=-C_{ii}$ the result is $-2(X-Y)+X+O(1/m)$. In \eqref{A2} the mass hitting $b$ apart from itself is $U_b-kp_b$ and $\sum p_b^3=O(1/m)$. Thus
+\begin{equation}\label{meanG}
+ \av{\Delta\log\Gamma}=(X-Y)-2(X-Y)+X-\lambda B_2+O(m^{-1})
+ =Y-\lambda B_2+O(m^{-1}).
+\end{equation}
+Combining \eqref{meanT}, \eqref{meanS} and \eqref{meanG} cancels all three leading terms,
+\[
+ (-\lambda S_2+Y/2)-\tfrac12(Y-\lambda B_2)
+ -\tfrac{\lambda}{2}(B_2-2S_2)=0 .
+\]
+This proves \eqref{localmean}. Expand $\exp D_e^*$ and divide the weighted sum by $m$ to obtain \eqref{Z}.
+\end{proof}

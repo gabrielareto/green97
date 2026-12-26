@@ -1,0 +1,42 @@
+\clearpage
+\section{Status, checks and contributions}\label{status}
+\noindent\textbf{Scope of the proposed proof.}
+Equation~\eqref{main} requires fixed $d$ and both hypotheses of Section~1. Section~\ref{private} checks the hypotheses of the uniform permanent estimate in \cite{dw}. Its proof has not been independently checked here. The public proposals \cite{riv,asi} were comparison material. Neither file is used in the proof. We make no claim of equivalence or priority.
+
+\par\noindent\textbf{Questions for review.}
+Is \eqref{detexp} uniform when the next deletion causes an exit from regularity, even with quadratically many labels? Does the cost of conditioning on a rare subfamily suffice in Lemmas~\ref{cost}--\ref{two}? Ordinary queens bypass Lemma~\ref{two} by geometry but still need Lemma~\ref{lists}.
+
+\par\noindent\textbf{Finite checks.}
+The repository contains the sources and a replay program.
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item \texttt{private\_series.py} checks Section~\ref{privtest} symbolically and on rational matrices. \texttt{mixed.py} evaluates \eqref{minor} and \eqref{A2} in floating point on five boards with holes, up to 3,672 labels.
+\item \texttt{entropy.py} checks \eqref{chain} by exact cancellation of coefficients of logarithms of primes for all 215 nonempty subfamilies on five boards. In 190 subfamilies some next-object history law has strictly smaller support than the corresponding availability law.
+\item \texttt{survivor.py} compares deletion with owner counts on 37,687 nonempty retained subsets of 521 solutions across six boards, making 425,252 conditional checks.
+\end{itemize}
+These checks cannot establish uniform error bounds or concentration under either law.
+
+\input{contributions}
+\clearpage
+\begin{thebibliography}{18}\small
+\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\bibitem{green} B. Green. \href{https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf\#page=45}{\emph{100 Open Problems}}. University of Oxford, Problem 97, pp. 45--46.
+\bibitem{diy} Piece of DIY. \href{https://pieceofdiy.com/queens/7-solution-structure/}{\emph{7. Solution structure. Big boards, pairs, balance and the swap web}}. Online notebook, questions 13--16 and 18--30. See also the \href{https://pieceofdiy.com/blog/2026-10-06-computing-the-queens-constant/}{blog post on computing the queens constant}. Consulted 26 December 2026.
+\bibitem{simkin} M. Simkin. \href{https://arxiv.org/pdf/2107.13460}{The number of $n$-queens configurations}. \emph{Advances in Mathematics} 427 (2023), 109127, Theorem 1.1.
+\bibitem{dw} A. Divoux and S. Wang. \href{https://arxiv.org/pdf/2610.23755v1\#page=8}{The maximum number of Hamiltonian cycles in tournaments}. arXiv:2610.23755v1 (2026), Remark 2.1 and Proposition 3.1, pp. 7--8.
+\bibitem{mc} P. McCullagh. \href{https://arxiv.org/pdf/1205.5723\#page=4}{An asymptotic approximation for the permanent of a doubly stochastic matrix}. arXiv:1205.5723 (2012), Section 3.
+\bibitem{rainbow} G. Perarnau and O. Serra. \href{https://doi.org/10.1017/S096354831300028X}{Rainbow perfect matchings in complete bipartite graphs: existence and counting}. \emph{Combinatorics, Probability and Computing} 22 (2013), 783--799. \href{https://arxiv.org/pdf/1104.2702\#page=2}{Preprint, Theorem 3, p. 2}.
+\bibitem{gms} S. Glock, D. Munh\'a Correia and B. Sudakov. \href{https://people.math.ethz.ch/~sudakovb/queens-completion-problem.pdf\#page=5}{The $n$-queens completion problem}. \emph{Research in the Mathematical Sciences} 9 (2022), article 41, Section 2, Lemma 2.2 and Propositions 2.3--2.4. \href{https://doi.org/10.1007/s40687-022-00335-1}{DOI 10.1007/s40687-022-00335-1}.
+\bibitem{mps} R. Montgomery, A. Pokrovskiy and B. Sudakov. \href{https://people.math.ethz.ch/~sudakovb/rainbow-decompositions.pdf\#page=4}{Decompositions into spanning rainbow structures}. \emph{Proceedings of the London Mathematical Society} (3) 119 (2019), 899--959, Theorem 1.9, p. 902.
+\bibitem{ddk} T. Dai, A. Divoux and T. Kelly. \href{https://arxiv.org/pdf/2506.17652\#page=3}{Entropy bounds for perfect matchings in bipartite hypergraphs}. arXiv:2506.17652v2 (2026), Theorem 1.2, p. 3.
+\bibitem{luria} Z. Luria. \href{https://arxiv.org/pdf/1705.05225\#page=7}{New bounds on the number of $n$-queens configurations}. arXiv:1705.05225v2 (2017), proof of Theorem 3.1, pp. 7 ff.
+\bibitem{bk} C. Bowtell and P. Keevash. \href{https://arxiv.org/pdf/2109.08083\#page=5}{The $n$-queens problem}. arXiv:2109.08083 (2021), abstract, p. v.
+\bibitem{bethe} J. S. Yedidia, W. T. Freeman and Y. Weiss. \href{https://doi.org/10.1109/TIT.2005.850085}{Constructing free-energy approximations and generalized belief propagation algorithms}. \emph{IEEE Transactions on Information Theory} 51 (2005), 2282--2312, equation (38), p. 2289.
+\bibitem{mori} R. Mori. \href{https://arxiv.org/pdf/1303.2168\#page=97}{\emph{New Understanding of the Bethe Approximation and the Replica Method}}. Thesis, arXiv:1303.2168 (2013), Appendix A.1, Definition A.3.
+\bibitem{riv} RiverMint78. \href{https://github.com/RiverMint78/open-math-agents/blob/506726439af4994097f97742e562c1927fdc97e4/proofs/Green97.green_97.lean}{Green97.green\_97.lean}. GitHub, revision \texttt{5067264} (December 2026).
+\bibitem{asi} asieke. \href{https://github.com/asieke/open-math-agents/blob/8b1b3b885b5b6defd86c8a54d34b126ccf53c1b9/proofs/Green97.green_97.lean}{Green97.green\_97.lean}. GitHub, revision \texttt{8b1b3b8} (December 2026).
+\bibitem{project} G. Arellano's research project with ChatGPT. \emph{A candidate asymptotic formula for the number of $n$-queens configurations}, v0.1 (24 December 2026), Sections 1--7, and v0.4 (26 December), p.~20. \emph{Green’s Problem 97, Human and AI contributions}, 25 December 2026. \emph{Green 97, auditor\'ia comparativa}, Sections 5--7. \emph{A deletion argument for counting permutations with extra exclusions}, G1, and its adversarial review. Internal project records, December 2026. The accompanying \texttt{CONTRIBUTIONS.md} identifies Arellano’s earlier drafts (2017--2019), R scripts (2020) and limits of access.
+\bibitem{chz} S. Chaiken, C. R. H. Hanusa and T. Zaslavsky. \href{https://arxiv.org/pdf/1402.4880\#page=5}{A $q$-Queens Problem. II. The Square Board}. \emph{Journal of Algebraic Combinatorics} 41 (2015), 619--642, Section 3, equation (3.1).
+\bibitem{landau} E. Landau. \href{https://oeis.org/A047659/a047659.pdf?b\%27\%27=\#page=2}{Ueber das Achtdamenproblem und seine Verallgemeinerung}. \emph{Naturwissenschaftliche Wochenschrift} 11 (1896), 367--371, p. 368.
+\bibitem{parker} B. Parker. \href{https://doi.org/10.5281/zenodo.25073358}{\emph{The top eight coefficients of the $q$-queens counting quasipolynomial, for every $q$}}. Paper, code and data, v1.0.3 (2026), Theorem 2 and Section 6. The repository credits Claude for software assistance.
+\bibitem{trees} G. Arellano's project with ChatGPT. \href{https://github.com/gabrielareto/q-queens-c9}{\emph{Counting nonattacking queens with trees and cycles}}. Research notes, code and checks (2026). See the tree note on $C_9$ and the derivation of the connected coefficients.
+\end{thebibliography}
