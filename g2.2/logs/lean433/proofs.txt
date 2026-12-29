@@ -1,0 +1,380 @@
+theorem G2.Endpoint.contraction : ∀ {R I : Type} [inst : Lean.Grind.Field R] [inst_1 : LE R] [inst_2 : LT R]
+  [Std.LawfulOrderLT R] [inst_4 : Std.IsLinearOrder R] [Lean.Grind.OrderedRing R] (s : List I) (t : R),
+  (G2.addUp s fun x => t) = 1 →
+    ∀ (p : I → I → R),
+      (∀ (i : I), G2.addUp s (p i) = 1) →
+        (∀ (j : I), (G2.addUp s fun i => p i j) = 1) →
+          ∀ (δ : R),
+            δ < 1 →
+              G2.Endpoint.gap s p δ →
+                ∀ (x : I → R),
+                  G2.Endpoint.sq s (G2.Endpoint.act s (fun i j => p i j - t) x) ≤
+                    (1 - δ) * (1 - δ) * G2.Endpoint.sq s x :=
+fun {R I} [Lean.Grind.Field R] [LE R] [LT R] [Std.LawfulOrderLT R] [Std.IsLinearOrder R] [Lean.Grind.OrderedRing R] s t
+    ht p row col δ lt bound x =>
+  let y := fun i => x i - t * G2.addUp s x;
+  have cent :=
+    funext fun i =>
+      id
+        (id
+          (have h :=
+            Eq.mpr
+              (id (congrArg (fun _a => _a = G2.addUp s fun j => t * x j) (G2.sumScaleR s (p i) (t * G2.addUp s x))))
+              (Eq.mpr (id (congrArg (fun _a => _a * (t * G2.addUp s x) = G2.addUp s fun j => t * x j) (row i)))
+                (Eq.mpr (id (congrArg (fun _a => 1 * (t * G2.addUp s x) = _a) (G2.sumScale s t x)))
+                  (G2.Endpoint.contraction._proof_1_2 s t x)));
+          trans
+            (trans (G2.sumEq s fun j => G2.Endpoint.contraction._proof_1_3 t p x i j)
+              (Eq.mpr
+                (id
+                  (congrArg (fun _a => _a = G2.addUp s fun j => p i j * x j - p i j * (t * G2.addUp s x))
+                    (G2.sumMinus s (fun j => p i j * x j) fun j => t * x j)))
+                (Eq.mpr
+                  (id
+                    (congrArg (fun _a => ((G2.addUp s fun j => p i j * x j) - G2.addUp s fun j => t * x j) = _a)
+                      (G2.sumMinus s (fun j => p i j * x j) fun j => p i j * (t * G2.addUp s x))))
+                  (Eq.mpr
+                    (id
+                      (congrArg
+                        (fun _a =>
+                          ((G2.addUp s fun j => p i j * x j) - G2.addUp s fun j => t * x j) =
+                            (G2.addUp s fun j => p i j * x j) - _a)
+                        h))
+                    (Eq.refl ((G2.addUp s fun j => p i j * x j) - G2.addUp s fun j => t * x j))))))
+            (G2.sumEq s fun j => G2.Endpoint.contraction._proof_1_4 s t p x i j)));
+  And.casesOn (G2.Endpoint.subtractMean s t ht x) fun hy hq =>
+    Eq.mpr (id (congrArg (fun _a => G2.Endpoint.sq s _a ≤ (1 - δ) * (1 - δ) * G2.Endpoint.sq s x) cent))
+      (have h := G2.Endpoint.test s p col δ lt bound y hy;
+      have hr :=
+        Lean.Grind.OrderedRing.mul_le_mul_of_nonneg_left hq
+          (Lean.Grind.OrderedRing.mul_nonneg
+            (have this := G2.Endpoint.contraction._proof_1_5 δ lt;
+            this)
+            (have this := G2.Endpoint.contraction._proof_1_5 δ lt;
+            this));
+      Std.le_trans h hr)
+theorem G2.Budget.lemma7Scaled : ∀ {R I : Type} [inst : Lean.Grind.Field R] [inst_1 : LE R] [inst_2 : LT R]
+  [Std.LawfulOrderLT R] [inst_4 : Std.IsLinearOrder R] [Lean.Grind.OrderedRing R] {log : R → R} {ys : List I}
+  {w : I → R} {a : R} {J : Type},
+  G2.LogLaw log →
+    0 < a →
+      (∀ (e : I), 0 < w e) →
+        ∀ (steps : List (G2.Chain.Step ys w a)),
+          G2.sizeR steps = a →
+            ∀ (N : R),
+              0 < N →
+                G2.Chain.Flow (fun f => f N) steps →
+                  ∀ (cell : I → Bool) (t : R → R),
+                    (∀ (s : G2.Chain.Step ys w a),
+                        s ∈ steps → ∀ (e : I), s.ρ e = if cell e = true then w e + (1 - w e) * t s.j else 1) →
+                      ∀ (p : I → R),
+                        (∀ (e : I), 0 < p e) →
+                          ∀ (labels : List J) (z : J → R) (inc : I → J → R),
+                            (∀ (e : I), log (p e) = G2.addUp labels fun i => inc e i * z i) →
+                              (∀ (i : J), (G2.addUp ys fun e => w e * inc e i) = 1) →
+                                ∀ {Dq Ds uQ uS : R},
+                                  0 ≤ uQ →
+                                    0 ≤ uS →
+                                      G2.addUp ys p + (uQ + uS) = G2.addUp ys w →
+                                        Dq = (G2.addUp (List.filter cell ys) fun e => G2.info log (w e) (p e)) + uQ →
+                                          Ds =
+                                              (G2.addUp (List.filter (fun e => !cell e) ys) fun e =>
+                                                  G2.info log (w e) (p e)) +
+                                                uS →
+                                            ∀ {n K C₀ A C h τ y : R} {m : Nat} (r : R → R),
+                                              1 ≤ y →
+                                                n = G2.powN y (m + 2) →
+                                                  h * y = 1 →
+                                                    0 ≤ A →
+                                                      0 ≤ C →
+                                                        0 ≤ τ →
+                                                          0 < K →
+                                                            1 + 2 * C ≤ log (K / C₀) →
+                                                              G2.addUp (List.filter cell ys) w = n →
+                                                                (∀ (e : I), e ∈ List.filter cell ys → ⋯) →
+                                                                  ⋯ ≤ log N → ⋯ → ⋯ :=
+fun {R I} [Lean.Grind.Field R] [LE R] [LT R] [Std.LawfulOrderLT R] [Std.IsLinearOrder R] [Lean.Grind.OrderedRing R]
+    {log} {ys} {w} {a} {J} law ha hw steps count N positive flow cell t avail p hp labels z inc repr cover {Dq Ds uQ uS}
+    hq hs mass dq ds {n K C₀ A C h τ y} {m} r hy hn hh hA hc ht hk cut total bounds lower avg =>
+  have py := G2.Budget.lemma7Scaled._proof_1_2 hy;
+  have pn := Eq.symm hn ▸ G2.powPos py (m + 2);
+  have ph := (Lean.Grind.Field.IsOrdered.mul_le_mul_iff_of_pos_right py).mp (G2.Budget.lemma7Scaled._proof_1_3 hh);
+  G2.Budget.fromChain law ha hw steps count N positive flow cell t avail p r pn hk hA hc
+    (G2.Budget.lemma7Scaled._proof_1_4 hk) ph ht cut total
+    (fun e he =>
+      And.casesOn (bounds e he) fun le right =>
+        And.casesOn right fun cap pow => ⟨hp e, ⟨cap, G2.Budget.rootBounds py hn hh pow le hk⟩⟩)
+    (G2.Budget.lemma7Scaled._proof_1_5 cell p hq dq)
+    (have this :=
+      G2.szero_le (List.filter (fun e => !cell e) ys) fun e =>
+        G2.infoNonneg law (Std.le_of_lt (hw e)) (Std.le_of_lt (hp e)) fun x => hp e;
+    G2.Budget.lemma7Scaled._proof_1_6 cell p hs ds this)
+    (have cost :=
+      Eq.mpr (id (congrArg (fun _a => _a + Ds = (G2.addUp ys fun e => G2.info log (w e) (p e)) + (uQ + uS)) dq))
+        (Eq.mpr
+          (id
+            (congrArg
+              (fun _a =>
+                (G2.addUp (List.filter cell ys) fun e => G2.info log (w e) (p e)) + uQ + _a =
+                  (G2.addUp ys fun e => G2.info log (w e) (p e)) + (uQ + uS))
+              ds))
+          (Eq.mpr
+            (id
+              (congrArg
+                (fun _a =>
+                  (G2.addUp (List.filter cell ys) fun e => G2.info log (w e) (p e)) + uQ +
+                      ((G2.addUp (List.filter (fun e => !cell e) ys) fun e => G2.info log (w e) (p e)) + uS) =
+                    _a + (uQ + uS))
+                (Eq.symm (G2.Budget.splitCosts ys cell fun e => G2.info log (w e) (p e)))))
+            (G2.Budget.lemma7Scaled._proof_1_7 cell p)));
+    Eq.mpr (id (congrArg (fun _a => _a ≤ -G2.addUp labels z) (G2.Budget.reference law ys w p hw hp cost mass)))
+      (Eq.mpr (id (congrArg (fun _a => -_a ≤ -G2.addUp labels z) (G2.Budget.potentials ys labels w p inc z repr cover)))
+        (G2.Budget.lemma7Scaled._proof_1_8 labels z)))
+    lower avg
+theorem G2.lemma8Exposure : ∀ {R I Ω : Type} [inst : Lean.Grind.Field R] [inst_1 : LE R] [inst_2 : LT R]
+  [Std.LawfulOrderLT R] [inst_4 : Std.IsLinearOrder R] [Lean.Grind.OrderedRing R] [inst_6 : DecidableLE R]
+  [inst_7 : DecidableEq I] {log exp : R → R} {s : List Ω} {w : Ω → R} {bit : Ω → I → R} {ref : I → R} {k : Nat}
+  {K H A B D n h t : R},
+  G2.Setting log exp s w bit ref k K H A B D n →
+    ∀ {L : List (R × List I)},
+      G2.Admissible log s w bit ref k K H A D n h L →
+        0 ≤ t →
+          2 * G2.constant8 K H A B D * h ≤ t * t →
+            G2.tailMass s w (fun ω => G2.observe n L (bit ω) - G2.observe n L ref) t ≤
+              2 * exp (-(n * t * t) / (2 * G2.constant8 K H A B D)) :=
+fun {R I Ω} [Lean.Grind.Field R] [LE R] [LT R] [Std.LawfulOrderLT R] [Std.IsLinearOrder R] [Lean.Grind.OrderedRing R]
+    [DecidableLE R] [DecidableEq I] {log exp} {s} {w} {bit} {ref} {k} {K H A B D n h t} cfg {L} data ht cut =>
+  Exists.casesOn data fun idx h_1 =>
+    And.casesOn h_1 fun sp right =>
+      And.casesOn right fun hs all =>
+        G2.lemma8 cfg.law cfg.link sp hs cfg.coeff cfg.times cfg.labels cfg.invBound cfg.cost cfg.positive ht cfg.nn
+          cfg.boolean cfg.reference (G2.families cfg.invBound cfg.factor all) cut
+theorem G2.lemma8Polynomial : ∀ {R I Ω : Type} [inst : Lean.Grind.Field R] [inst_1 : LE R] [inst_2 : LT R]
+  [Std.LawfulOrderLT R] [inst_4 : Std.IsLinearOrder R] [Lean.Grind.OrderedRing R] [inst_6 : DecidableLE R]
+  [inst_7 : DecidableEq I] {log exp : R → R} {s : List Ω} {w : Ω → R} {bit : Ω → I → R} {ref : I → R} {k : Nat}
+  {K H A B D n t : R},
+  G2.Setting log exp s w bit ref k K H A B D n →
+    (∀ (x : R), 0 < exp x) →
+      (∀ (x : R), log (exp x) = x) →
+        ∀ (batch : List (List (R × List I))),
+          (∀ (L : List (R × List I)), L ∈ batch → G2.Admissible log s w bit ref k K H A D n (t * t * (t * t)) L) →
+            ∀ {m q b : Nat} {y : R},
+              1 ≤ y →
+                n = G2.powN y (q + 4) →
+                  t * y = 1 →
+                    2 * G2.constant8 K H A B D ≤ y →
+                      2 * G2.constant8 K H A B D * G2.Marker.num m * G2.Marker.num (q + 4) ≤ y →
+                        2 * G2.sizeR batch * G2.powN n b ≤ G2.powN n m →
+                          G2.powN n b * G2.failure n t s w bit ref batch ≤ 1 :=
+fun {R I Ω} [Lean.Grind.Field R] [LE R] [LT R] [Std.LawfulOrderLT R] [Std.IsLinearOrder R] [Lean.Grind.OrderedRing R]
+    [DecidableLE R] [DecidableEq I] {log exp} {s} {w} {bit} {ref} {k} {K H A B D n t} cfg pos inv batch data {m q b} {y}
+    hy hn ht threshold large poly =>
+  have hc := G2.constPos cfg.coeff cfg.times cfg.labels cfg.invBound cfg.cost;
+  have pt :=
+    (Lean.Grind.Field.IsOrdered.mul_le_mul_iff_of_pos_right
+          (have this := G2.lemma8Polynomial._proof_1_3 hy;
+          this)).mp
+      (G2.lemma8Polynomial._proof_1_4 ht);
+  have cut :=
+    have hh2 :=
+      Lean.Grind.OrderedRing.mul_le_mul_of_nonneg_left hy
+        (have this := G2.lemma8Polynomial._proof_1_5 hy;
+        this);
+    have h3 :=
+      Lean.Grind.OrderedRing.mul_le_mul_of_nonneg_right
+        (have this := G2.lemma8Polynomial._proof_1_6 threshold hh2;
+        this)
+        (G2.sq0 (t * t));
+    have eq :=
+      trans G2.lemma8Polynomial._proof_1_7
+        (Eq.mpr (id (congrArg (fun _a => _a * _a * (t * t) = t * t) ht)) G2.lemma8Polynomial._proof_1_8);
+    G2.lemma8Polynomial._proof_1_9 h3 eq;
+  have u := G2.batch8 cfg batch data pt cut;
+  have v := G2.inversePower cfg.law pos inv hc hy hn ht large;
+  have a1 := Lean.Grind.OrderedRing.mul_le_mul_of_nonneg_left u (Std.le_of_lt (G2.powPos cfg.positive b));
+  have a2 :=
+    Lean.Grind.OrderedRing.mul_le_mul_of_nonneg_right poly
+      (Std.le_of_lt (pos (-(n * t * t) / (2 * G2.constant8 K H A B D))));
+  Std.le_trans a1 (Std.le_trans (G2.lemma8Polynomial._proof_1_10 batch a2) v)
+theorem G2.Queens.diagonalClass : ∀ (n : Nat),
+  4 ≤ n →
+    ∀ (c : Bool) (l : Int),
+      (∃ x y, x < n ∧ y < n ∧ G2.Queens.label c x y = l) →
+        ∃ h b,
+          h < n ∧
+            (∀ (x y : Nat),
+                x < n ∧ y < n ∧ G2.Queens.label c x y = l ↔ ∃ i, i < n - h ∧ G2.Queens.along n h i b c = (x, y)) ∧
+              (∀ (i j : Nat), i < n - h → j < n - h → G2.Queens.along n h i b c = G2.Queens.along n h j b c → i = j) ∧
+                (2 *
+                    G2.Queens.total (n - h) fun i =>
+                      G2.Queens.weight n (G2.Queens.along n h i b c).fst (G2.Queens.along n h i b c).snd) ≤
+                  31 * ↑n :=
+fun n hn c l nonempty =>
+  Exists.casesOn (G2.Queens.onClass n c l nonempty) fun h h_1 =>
+    Exists.casesOn h_1 fun b h_2 =>
+      And.casesOn h_2 fun hs right =>
+        And.casesOn right fun eq one =>
+          Exists.intro h
+            (Exists.intro b
+              ⟨hs,
+                ⟨eq,
+                  ⟨one,
+                    (G2.Queens.witness n hn).right.right h
+                      (Decidable.byContradiction fun a => G2.Queens.diagonalClass._proof_1_1 n c l nonempty h hs a) b
+                      c⟩⟩⟩)
+theorem G2.Chain.identity15 : ∀ {R I : Type} [inst : Lean.Grind.Field R] [inst_1 : LE R] [inst_2 : LT R]
+  [Std.LawfulOrderLT R] [inst_4 : Std.IsLinearOrder R] [Lean.Grind.OrderedRing R] {log : R → R} {ys : List I}
+  {w : I → R} {a : R},
+  G2.LogLaw log →
+    0 < a →
+      (∀ (y : I), 0 < w y) →
+        ∀ (steps : List (G2.Chain.Step ys w a)),
+          G2.sizeR steps = a →
+            ∀ (N : R),
+              0 < N →
+                G2.Chain.Flow (fun f => f N) steps →
+                  (log N + G2.addUp steps fun s => s.delta log) =
+                    (G2.addUp ys fun y => -(w y * log (w y))) +
+                      G2.addUp ys fun y => w y / a * G2.addUp steps fun s => log (s.ρ y) :=
+fun {R I} [Lean.Grind.Field R] [LE R] [LT R] [Std.LawfulOrderLT R] [Std.IsLinearOrder R] [Lean.Grind.OrderedRing R]
+    {log} {ys} {w} {a} law ha hw steps count N _positive flow =>
+  have t := G2.Chain.telescope law ha hw steps (fun f => f N) flow;
+  Eq.mpr
+    (id
+      (congrArg
+        (fun _a =>
+          _a =
+            (G2.addUp ys fun y => -(w y * log (w y))) +
+              G2.addUp ys fun y => w y / a * G2.addUp steps fun s => log (s.ρ y))
+        (Eq.mp
+          (congrArg (fun _a => (log N + G2.addUp steps fun s => s.delta log) = _a)
+            (G2.swap steps ys fun s y => w y / a * (log (s.ρ y) - log (w y))))
+          t)))
+    (Eq.mpr
+      (id
+        (congrArg (fun _a => (G2.addUp ys fun j => G2.addUp steps fun i => w j / a * (log (i.ρ j) - log (w j))) = _a)
+          (Eq.symm
+            (G2.sumPlus ys (fun y => -(w y * log (w y))) fun y => w y / a * G2.addUp steps fun s => log (s.ρ y)))))
+      (G2.sumEq ys (G2.Chain.splitObject steps ha count log)))
+theorem G2.Ordinary.placement_iff : ∀ {n : Nat} (σ : Fin n → Fin n),
+  Function.Injective σ →
+    (((Function.Injective fun i => ↑↑(σ i) - ↑↑i) ∧ Function.Injective fun i => ↑↑(σ i) + ↑↑i) ↔
+      ∀ (i r : Fin n), i ≠ r → ∀ (a : Bool × Bool), G2.Ordinary.line a i (σ i) ≠ G2.Ordinary.line a r (σ r)) :=
+fun {n} σ cols =>
+  Eq.mpr
+    (id
+      (congrArg
+        (fun _a =>
+          _a ↔ ∀ (i r : Fin n), i ≠ r → ∀ (a : Bool × Bool), G2.Ordinary.line a i (σ i) ≠ G2.Ordinary.line a r (σ r))
+        (propext (G2.Ordinary.diagonals_iff σ))))
+    {
+      mp := fun h i r hir a =>
+        Prod.casesOn a fun a b eq =>
+          Bool.casesOn (motive := fun t => a = t → False) a
+            (fun h =>
+              Eq.ndrec (motive := fun a => G2.Ordinary.line (a, b) i (σ i) = G2.Ordinary.line (a, b) r (σ r) → False)
+                (fun eq =>
+                  Bool.casesOn (motive := fun t => b = t → False) b
+                    (fun h =>
+                      Eq.ndrec (motive := fun b =>
+                        G2.Ordinary.line (false, b) i (σ i) = G2.Ordinary.line (false, b) r (σ r) → False)
+                        (fun eq =>
+                          hir
+                            (Fin.ext
+                              (Decidable.byContradiction fun a =>
+                                G2.Ordinary.placement_iff._proof_1_2 i r
+                                  (Eq.mp
+                                    (congr
+                                      (congrArg Eq
+                                        (Eq.trans
+                                          (ite_cond_eq_false (G2.Queens.label (false, false).snd ↑i ↑(σ i))
+                                            (if (false, false).snd = true then ↑↑(σ i) else ↑↑i) Bool.false_eq_true)
+                                          (ite_cond_eq_false (↑↑(σ i)) (↑↑i) Bool.false_eq_true)))
+                                      (Eq.trans
+                                        (ite_cond_eq_false (G2.Queens.label (false, false).snd ↑r ↑(σ r))
+                                          (if (false, false).snd = true then ↑↑(σ r) else ↑↑r) Bool.false_eq_true)
+                                        (ite_cond_eq_false (↑↑(σ r)) (↑↑r) Bool.false_eq_true)))
+                                    eq)
+                                  a)))
+                        (Eq.symm h) eq)
+                    (fun h =>
+                      Eq.ndrec (motive := fun b =>
+                        G2.Ordinary.line (false, b) i (σ i) = G2.Ordinary.line (false, b) r (σ r) → False)
+                        (fun eq =>
+                          hir
+                            (cols
+                              (Fin.ext
+                                (Decidable.byContradiction fun a =>
+                                  G2.Ordinary.placement_iff._proof_1_3 σ i r
+                                    (Eq.mp
+                                      (congr
+                                        (congrArg Eq
+                                          (Eq.trans
+                                            (ite_cond_eq_false (G2.Queens.label (false, true).snd ↑i ↑(σ i))
+                                              (if (false, true).snd = true then ↑↑(σ i) else ↑↑i) Bool.false_eq_true)
+                                            (ite_cond_eq_true (↑↑(σ i)) (↑↑i) (eq_self true))))
+                                        (Eq.trans
+                                          (ite_cond_eq_false (G2.Queens.label (false, true).snd ↑r ↑(σ r))
+                                            (if (false, true).snd = true then ↑↑(σ r) else ↑↑r) Bool.false_eq_true)
+                                          (ite_cond_eq_true (↑↑(σ r)) (↑↑r) (eq_self true))))
+                                      eq)
+                                    a))))
+                        (Eq.symm h) eq)
+                    (Eq.refl b))
+                (Eq.symm h) eq)
+            (fun h_1 =>
+              Eq.ndrec (motive := fun a => G2.Ordinary.line (a, b) i (σ i) = G2.Ordinary.line (a, b) r (σ r) → False)
+                (fun eq => h i r hir b eq) (Eq.symm h_1) eq)
+            (Eq.refl a),
+      mpr := fun h i r hir c => h i r hir (true, c) }
+theorem G2.Ordinary.noTwoOwners : ∀ {n : Nat} (σ : Fin n → Fin n),
+  (Function.Injective fun i => ↑↑(σ i) - ↑↑i) →
+    (Function.Injective fun i => ↑↑(σ i) + ↑↑i) →
+      ∀ (i r : Fin n), i ≠ r → ∀ (c : Bool), G2.Queens.label c ↑i ↑(σ r) ≠ G2.Queens.label c ↑r ↑(σ i) :=
+fun {n} σ hd hs i r hir c eq =>
+  (G2.Ordinary.diagonals_iff σ).mp ⟨hd, hs⟩ i r hir (!c) ((G2.Ordinary.crossing i (σ i) r (σ r) c).mp eq)
+theorem G2.Limit.transfer : ∀ {R : Type} [inst : Lean.Grind.Field R] [inst_1 : LE R] [inst_2 : LT R]
+  [Std.LawfulOrderLT R] [inst_4 : Std.IsLinearOrder R] [Lean.Grind.OrderedRing R] [inst_6 : DecidableLE R]
+  {Q W F S a u h : Nat → R},
+  G2.Limit.Vanishes h →
+    (∃ N, ∀ (n : Nat), N ≤ n → G2.Limit.TransferAt (Q n) (W n) (F n) (S n) (a n) (u n) (h n)) →
+      G2.Limit.RelativeAtInfinity Q S :=
+fun {R} [Lean.Grind.Field R] [LE R] [LT R] [Std.LawfulOrderLT R] [Std.IsLinearOrder R] [Lean.Grind.OrderedRing R]
+    [DecidableLE R] {Q W F S a u h} small data ε he =>
+  Exists.casesOn (G2.Limit.scaledTolerance 1 2 G2.Limit.transfer._proof_1_4 G2.Limit.transfer._proof_1_5) fun x h_1 =>
+    And.casesOn h_1 fun hx cx =>
+      Exists.casesOn (G2.Limit.scaledTolerance ε 14 he G2.Limit.transfer._proof_1_6) fun y h_2 =>
+        And.casesOn h_2 fun hy cy =>
+          Exists.casesOn (small x hx) fun i hi =>
+            Exists.casesOn (small y hy) fun j hj =>
+              Exists.casesOn data fun k hk =>
+                Exists.intro (i + j + k) fun n hn =>
+                  have h1 :=
+                    (G2.twoSides.mp
+                        (hi n (Decidable.byContradiction fun a => G2.Limit.transfer._proof_1_7 i j k n hn a))).right;
+                  have h2 :=
+                    (G2.twoSides.mp
+                        (hj n (Decidable.byContradiction fun a => G2.Limit.transfer._proof_1_8 i j k n hn a))).right;
+                  have lim := G2.Limit.transfer._proof_1_9 x cx n h1;
+                  have scale := G2.Limit.transfer._proof_1_10 ε y cy n h2;
+                  Std.le_trans
+                    (G2.Limit.finiteError
+                        (hk n (Decidable.byContradiction fun a => G2.Limit.transfer._proof_1_11 i j k n hn a))
+                        lim).right
+                    (Lean.Grind.OrderedRing.mul_le_mul_of_nonneg_right scale (G2.positive (S n)))
+theorem G2.Envelope.transfer : ∀ {R : Type} [inst : Lean.Grind.Field R] [inst_1 : LE R] [inst_2 : LT R]
+  [Std.LawfulOrderLT R] [inst_4 : Std.IsLinearOrder R] [Lean.Grind.OrderedRing R] [inst_6 : DecidableLE R]
+  {Q W F S a u e b E c t : Nat → R},
+  G2.Limit.Vanishes t →
+    (∃ N, ∀ (n : Nat), N ≤ n → G2.Envelope.Sandwich (Q n) (W n) (F n) (S n) (a n) (u n) (e n) (b n) (E n) (c n) (t n)) →
+      G2.Limit.RelativeAtInfinity Q S :=
+fun {R} [Lean.Grind.Field R] [LE R] [LT R] [Std.LawfulOrderLT R] [Std.IsLinearOrder R] [Lean.Grind.OrderedRing R]
+    [DecidableLE R] {Q W F S a u e b E c t} small data =>
+  have triple := fun ε he =>
+    Exists.casesOn (G2.Limit.scaledTolerance ε 3 he G2.Envelope.transfer._proof_1_3) fun x h =>
+      And.casesOn h fun hx cx =>
+        Exists.casesOn (small x hx) fun i hi =>
+          Exists.intro i fun n hn =>
+            And.casesOn (G2.twoSides.mp (hi n hn)) fun h1 h2 =>
+              G2.twoSides.mpr (G2.Envelope.transfer._proof_1_4 data ε x cx n h1 h2);
+  G2.Limit.transfer triple (Exists.casesOn data fun k hk => Exists.intro k fun n hn => G2.Envelope.toTransfer (hk n hn))

@@ -1,0 +1,7 @@
+n d solutions subsets label_checks row_pair_checks
+4 1 16 240 1024 288
+4 2 16 240 2048 288
+4 3 16 240 3072 288
+6 2 180 11340 64800 13500
+sum 228 12060 70944 14364
+PASS

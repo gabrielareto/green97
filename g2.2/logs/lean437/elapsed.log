@@ -1,0 +1,44 @@
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+G2.Base   12 theorems   compiled
+G2.Lists   8 theorems   compiled
+G2.Markers   33 theorems   compiled
+G2.Pinsker   11 theorems   compiled
+G2.Occurrence   6 theorems   compiled
+G2.Cost   5 theorems   compiled
+G2.Middle   7 theorems   compiled
+G2.Tail   7 theorems   compiled
+G2.Exposure   4 theorems   compiled
+G2.Uniform   10 theorems   compiled
+G2.Chain   8 theorems   compiled
+G2.Budget   23 theorems   compiled
+G2.Endpoint   6 theorems   compiled
+G2.Queens   21 theorems   compiled
+G2.Ordinary   7 theorems   compiled
+G2.Limit   4 theorems   compiled
+G2.Envelope   4 theorems   compiled
+G2.Tests   6 theorems   compiled
+Targets   4 theorems   compiled
+186 theorem roots across 19 modules
+2 roots with axioms ()
+178 roots with axioms ('Classical.choice', 'Quot.sound', 'propext')
+1 roots with axioms ('Quot.sound',)
+2 roots with axioms ('Quot.sound', 'propext')
+3 roots with axioms ('propext',)
+replaying ProjectAudit with --fresh
+{"exporter": {"name": "lean4export", "version": "3.1.0"}, "format": {"version": "3.1.0"}, "lean": {"githash": "6be762c4573d467cf3159beda61a8e74cc269a36", "version": "4.37.1"}}
+All 186 named theorem roots occur as theorem declarations in this export.
+Exported axioms match ['propext', 'Classical.choice', 'Quot.sound'].
+Lean default kernel accepts the solution
+nanoda_bin 0.4.31
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+Checked 6004 declarations with no errors
+PASS
+
+real	1m10.051s
+user	1m17.378s
+sys	0m3.113s

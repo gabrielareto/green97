@@ -1,0 +1,6 @@
+All ordered draws and available-square incidences 4096 103904
+Legal ordered draws and available-square incidences 2576 61920
+Legal unordered pairs and triples 1288 10320
+Full solutions and legal pairs in none of them 92 236
+Pair ((1, 1), (2, 3)) free by frame (9, 10, 5, 1) completions 0
+Pair ((1, 1), (2, 5)) free by frame (9, 10, 5, 1) completions 1

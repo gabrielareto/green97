@@ -1,0 +1,4 @@
+n 4 Q 16 good ordered prefixes 64 branch patterns 1
+P_A 1/2 P_U 2/3 weighted 4/9 Q/F 2/3
+n 6 Q 180 good ordered prefixes 7776 branch patterns 3
+P_A 459/4508 P_U 6/25 weighted 3/50 Q/F 1/4

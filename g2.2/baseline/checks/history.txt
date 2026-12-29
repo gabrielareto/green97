@@ -1,0 +1,6 @@
+sum 4 all solutions 7 objects 7 marker tests 42 loss 2.43622221 identity error < 1e-11
+sum 4 conditioned solutions 3 objects 7 marker tests 20 loss 1.45812985 identity error < 1e-11
+sum 5 all solutions 23 objects 9 marker tests 72 loss 3.12335978 identity error < 1e-11
+sum 5 conditioned solutions 7 objects 9 marker tests 56 loss 2.46519367 identity error < 1e-11
+queens 5 all solutions 10 objects 13 marker tests 9200 loss 5.0220063 identity error < 1e-11
+queens 5 conditioned solutions 2 objects 13 marker tests 504 loss 0.08836276 identity error < 1e-11

@@ -1,0 +1,32 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+G2.Base   12 theorems   compiled
+G2.Lists   8 theorems   compiled
+G2.Markers   33 theorems   compiled
+G2.Pinsker   11 theorems   compiled
+G2.Occurrence   6 theorems   compiled
+G2.Cost   5 theorems   compiled
+G2.Middle   7 theorems   compiled
+G2.Tail   7 theorems   compiled
+G2.Exposure   4 theorems   compiled
+G2.Uniform   10 theorems   compiled
+G2.Chain   8 theorems   compiled
+G2.Budget   23 theorems   compiled
+G2.Endpoint   6 theorems   compiled
+G2.Queens   21 theorems   compiled
+G2.Ordinary   7 theorems   compiled
+G2.Limit   4 theorems   compiled
+G2.Envelope   4 theorems   compiled
+G2.Tests   6 theorems   compiled
+Targets   4 theorems   compiled
+186 theorem roots across 19 modules
+2 roots with axioms ()
+171 roots with axioms ('Classical.choice', 'Quot.sound', 'propext')
+1 roots with axioms ('Quot.sound',)
+9 roots with axioms ('Quot.sound', 'propext')
+3 roots with axioms ('propext',)
+Source compilation, target and axiom checks only.
+PASS
+
+real	0m20.935s
+user	0m30.437s
+sys	0m1.991s

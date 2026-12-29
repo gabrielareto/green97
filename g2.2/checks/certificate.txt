@@ -1,0 +1,7 @@
+n 30 input count 337398182595093939472 trial weights 178
+Hessian gap at least 22841 x 10^-6
+Euclidean residual at most 34151 x 10^-18
+abs(log(F_trial/F_balanced)) at most 1137238 x 10^-15
+axis minor enclosed by 177 positive pivots, relative width below 10^-30
+N/F_balanced in [1.0101149504, 1.0101149528]
+PASS conditional on the supplied N, independently of the asymptotic

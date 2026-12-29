@@ -1,0 +1,645 @@
+structure G2.Envelope.Sandwich {R : Type} [Lean.Grind.Field R] [LE R] [LT R] [DecidableLE R]
+  (Q W F S a u e b E c t : R) : Prop
+number of parameters: 16
+fields:
+  G2.Envelope.Sandwich.pos : 0 < F
+  G2.Envelope.Sandwich.actual : W = Q * u
+  G2.Envelope.Sandwich.prob : 0 ≤ a ∧ a ≤ 1
+  G2.Envelope.Sandwich.lower : (1 - e) * (1 - b) * a * F ≤ W
+  G2.Envelope.Sandwich.upper : W ≤ (1 + e) * E * a * F
+  G2.Envelope.Sandwich.excess : E ≤ 1 + c
+  G2.Envelope.Sandwich.terminal : 0 ≤ e ∧ e ≤ t
+  G2.Envelope.Sandwich.accumulated : 0 ≤ b ∧ b ≤ t
+  G2.Envelope.Sandwich.surplus : 0 ≤ c ∧ c ≤ t
+  G2.Envelope.Sandwich.size : 0 ≤ t ∧ t ≤ 1
+  G2.Envelope.Sandwich.goodA : G2.mag (1 - a) ≤ t
+  G2.Envelope.Sandwich.goodU : G2.mag (1 - u) ≤ t
+  G2.Envelope.Sandwich.surrogate : G2.mag (S - F) ≤ t * F
+constructor:
+  G2.Envelope.Sandwich.mk {R : Type} [Lean.Grind.Field R] [LE R] [LT R] [DecidableLE R] {Q W F S a u e b E c t : R}
+    (pos : 0 < F) (actual : W = Q * u) (prob : 0 ≤ a ∧ a ≤ 1) (lower : (1 - e) * (1 - b) * a * F ≤ W)
+    (upper : W ≤ (1 + e) * E * a * F) (excess : E ≤ 1 + c) (terminal : 0 ≤ e ∧ e ≤ t) (accumulated : 0 ≤ b ∧ b ≤ t)
+    (surplus : 0 ≤ c ∧ c ≤ t) (size : 0 ≤ t ∧ t ≤ 1) (goodA : G2.mag (1 - a) ≤ t) (goodU : G2.mag (1 - u) ≤ t)
+    (surrogate : G2.mag (S - F) ≤ t * F) : G2.Envelope.Sandwich Q W F S a u e b E c t
+def G2.Ordinary.line : {n : Nat} → Bool × Bool → Fin n → Fin n → Int :=
+fun {n} a i j => if a.fst = true then G2.Queens.label a.snd ↑i ↑j else if a.snd = true then ↑↑j else ↑↑i
+structure G2.Limit.TransferAt {R : Type} [Lean.Grind.Field R] [LE R] [LT R] [DecidableLE R] (Q W F S a u h : R) : Prop
+number of parameters: 12
+fields:
+  G2.Limit.TransferAt.pos : 0 < F
+  G2.Limit.TransferAt.actual : W = Q * u
+  G2.Limit.TransferAt.auxiliary : G2.mag (W - F * a) ≤ h * F
+  G2.Limit.TransferAt.goodA : G2.mag (1 - a) ≤ h
+  G2.Limit.TransferAt.goodU : G2.mag (1 - u) ≤ h
+  G2.Limit.TransferAt.surrogate : G2.mag (S - F) ≤ h * F
+constructor:
+  G2.Limit.TransferAt.mk {R : Type} [Lean.Grind.Field R] [LE R] [LT R] [DecidableLE R] {Q W F S a u h : R} (pos : 0 < F)
+    (actual : W = Q * u) (auxiliary : G2.mag (W - F * a) ≤ h * F) (goodA : G2.mag (1 - a) ≤ h)
+    (goodU : G2.mag (1 - u) ≤ h) (surrogate : G2.mag (S - F) ≤ h * F) : G2.Limit.TransferAt Q W F S a u h
+def G2.Limit.Vanishes : {R : Type} →
+  [Lean.Grind.Field R] → [inst : LE R] → [LT R] → [DecidableLE R] → (Nat → R) → Prop :=
+fun {R} [Lean.Grind.Field R] [LE R] [LT R] [DecidableLE R] h =>
+  ∀ (ε : R), 0 < ε → ∃ N, ∀ (n : Nat), N ≤ n → G2.mag (h n) ≤ ε
+def G2.Limit.RelativeAtInfinity : {R : Type} →
+  [Lean.Grind.Field R] → [inst : LE R] → [LT R] → [DecidableLE R] → (Nat → R) → (Nat → R) → Prop :=
+fun {R} [Lean.Grind.Field R] [LE R] [LT R] [DecidableLE R] Q S =>
+  ∀ (ε : R), 0 < ε → ∃ N, ∀ (n : Nat), N ≤ n → G2.mag (Q n - S n) ≤ ε * G2.mag (S n)
+def G2.Endpoint.gap : {R I : Type} → [Lean.Grind.Field R] → [LE R] → List I → (I → I → R) → R → Prop :=
+fun {R I} [Lean.Grind.Field R] [LE R] s p δ =>
+  ∀ (u v : I → R),
+    G2.addUp s u = G2.addUp s v → δ * (G2.Endpoint.sq s u + G2.Endpoint.sq s v) ≤ G2.Endpoint.block s p u v
+def G2.Endpoint.block : {R I : Type} → [Lean.Grind.Field R] → List I → (I → I → R) → (I → R) → (I → R) → R :=
+fun {R I} [Lean.Grind.Field R] s p u v =>
+  G2.Endpoint.sq s u + G2.Endpoint.sq s v + 2 * G2.addUp s fun i => u i * G2.Endpoint.act s p v i
+def G2.Budget.constant7 : {R : Type} → [Lean.Grind.Field R] → R → R → R → R :=
+fun {R} [Lean.Grind.Field R] A C L => 2 * (A + C * L + 1)
+def G2.word : {R I : Type} → [Lean.Grind.Field R] → (I → R) → List I → R :=
+fun {R I} [Lean.Grind.Field R] f x => List.brecOn x (G2.word._f f)
+def G2.joint : {R I Ω : Type} → [Lean.Grind.Field R] → List Ω → (Ω → R) → (Ω → I → R) → List I → R :=
+fun {R I Ω} [Lean.Grind.Field R] s w bit D => G2.addUp s fun ω => w ω * G2.word (bit ω) D
+def G2.raw : {R I : Type} → [Lean.Grind.Field R] → List (R × List I) → (List I → R) → R :=
+fun {R I} [Lean.Grind.Field R] L V => G2.addUp L fun e => e.fst * V e.snd
+def G2.occ : {R I : Type} → [Lean.Grind.Field R] → [DecidableEq I] → List (R × List I) → I → R :=
+fun {R I} [Lean.Grind.Field R] [DecidableEq I] L i => G2.addUp L fun e => G2.addUp e.snd fun j => G2.hit i j
+structure G2.Sparse {R I : Type} [Lean.Grind.Field R] [LE R] [DecidableLE R] [DecidableEq I] (L : List (R × List I))
+  (idx : List I) (k : Nat) (K H : R) : Prop
+number of parameters: 11
+fields:
+  G2.Sparse.once : idx.Nodup
+  G2.Sparse.inside : ∀ (e : R × List I), e ∈ L → ∀ (i : I), i ∈ e.snd → i ∈ idx
+  G2.Sparse.simple : ∀ (e : R × List I), e ∈ L → e.snd.Nodup
+  G2.Sparse.width : ∀ (e : R × List I), e ∈ L → e.snd.length ≤ k
+  G2.Sparse.coeff : ∀ (e : R × List I), e ∈ L → G2.mag e.fst ≤ K
+  G2.Sparse.times : ∀ (i : I), i ∈ idx → G2.occ L i ≤ H
+constructor:
+  G2.Sparse.mk {R I : Type} [Lean.Grind.Field R] [LE R] [DecidableLE R] [DecidableEq I] {L : List (R × List I)}
+    {idx : List I} {k : Nat} {K H : R} (once : idx.Nodup)
+    (inside : ∀ (e : R × List I), e ∈ L → ∀ (i : I), i ∈ e.snd → i ∈ idx)
+    (simple : ∀ (e : R × List I), e ∈ L → e.snd.Nodup) (width : ∀ (e : R × List I), e ∈ L → e.snd.length ≤ k)
+    (coeff : ∀ (e : R × List I), e ∈ L → G2.mag e.fst ≤ K) (times : ∀ (i : I), i ∈ idx → G2.occ L i ≤ H) :
+    G2.Sparse L idx k K H
+structure G2.LogLaw {R : Type} [Lean.Grind.Field R] [LE R] [LT R] (log : R → R) : Prop
+number of parameters: 5
+fields:
+  G2.LogLaw.quot : ∀ (x y : R), 0 < x → 0 < y → log (x / y) = log x - log y
+  G2.LogLaw.tangent : ∀ (x : R), 0 < x → log x ≤ x - 1
+constructor:
+  G2.LogLaw.mk {R : Type} [Lean.Grind.Field R] [LE R] [LT R] {log : R → R}
+    (quot : ∀ (x y : R), 0 < x → 0 < y → log (x / y) = log x - log y) (tangent : ∀ (x : R), 0 < x → log x ≤ x - 1) :
+    G2.LogLaw log
+structure G2.ExpLink {R : Type} [Lean.Grind.Field R] [LE R] [LT R] (log exp : R → R) : Prop
+number of parameters: 6
+fields:
+  G2.ExpLink.nn : ∀ (x : R), 0 ≤ exp x
+  G2.ExpLink.upper : ∀ (p x : R), 0 < p → log p ≤ x → p ≤ exp x
+constructor:
+  G2.ExpLink.mk {R : Type} [Lean.Grind.Field R] [LE R] [LT R] {log exp : R → R} (nn : ∀ (x : R), 0 ≤ exp x)
+    (upper : ∀ (p x : R), 0 < p → log p ≤ x → p ≤ exp x) : G2.ExpLink log exp
+structure G2.History {R I Ω : Type} [Lean.Grind.Field R] [LE R] [LT R] (sol : List Ω) (w : Ω → R) (bit : Ω → I → R)
+  (i : I) (a r : R) : Type 1
+number of parameters: 12
+fields:
+  G2.History.O : Type
+  G2.History.T : Type
+  G2.History.J : Type
+  G2.History.dec : DecidableEq self.O
+  G2.History.ord : Ω → G2.Marker.Stage self.O self.T a r
+  G2.History.slot : Ω → I → self.O
+  G2.History.inj : ∀ (ω : Ω) (x y : I),
+      x ≠ i → y ≠ i → bit ω x ≠ 0 → bit ω y ≠ 0 → self.slot ω x = self.slot ω y → x = y
+  G2.History.states : List self.J
+  G2.History.trace : Ω → self.T → self.J
+  G2.History.seen : self.J → I → R
+  G2.History.boolean : ∀ (j : self.J) (x : I), self.seen j x = 0 ∨ self.seen j x = 1
+  G2.History.observation : ∀ (ω : Ω) (h : self.T) (x : I),
+      x ≠ i → self.seen (self.trace ω h) x = bit ω x * (self.ord ω).earlier h (some (self.slot ω x))
+  G2.History.dist : Bool → self.J → R
+  G2.History.nn : ∀ (m : Bool) (j : self.J), 0 ≤ self.dist m j
+  G2.History.unit : ∀ (m : Bool), G2.addUp self.states (self.dist m) = 1
+  G2.History.support : ∀ (j : self.J), 0 < self.dist true j → 0 < self.dist false j
+  G2.History.push : ∀ (m : Bool) (f : self.J → R),
+      (G2.addUp self.states fun j => self.dist m j * f j) =
+        (G2.addUp sol fun ω =>
+            w ω * G2.word (bit ω) (G2.Marker.Stage.gate m i) *
+              G2.addUp (self.ord ω).hist fun h =>
+                (self.ord ω).mass h * (self.ord ω).status m h none * f (self.trace ω h)) /
+          G2.addUp sol fun ω => w ω * G2.word (bit ω) (G2.Marker.Stage.gate m i) * (self.ord ω).prob m none
+constructor:
+  G2.History.mk {R I Ω : Type} [Lean.Grind.Field R] [LE R] [LT R] {sol : List Ω} {w : Ω → R} {bit : Ω → I → R} {i : I}
+    {a r : R} (O T J : Type) (dec : DecidableEq O) (ord : Ω → G2.Marker.Stage O T a r) (slot : Ω → I → O)
+    (inj : ∀ (ω : Ω) (x y : I), x ≠ i → y ≠ i → bit ω x ≠ 0 → bit ω y ≠ 0 → slot ω x = slot ω y → x = y)
+    (states : List J) (trace : Ω → T → J) (seen : J → I → R) (boolean : ∀ (j : J) (x : I), seen j x = 0 ∨ seen j x = 1)
+    (observation :
+      ∀ (ω : Ω) (h : T) (x : I), x ≠ i → seen (trace ω h) x = bit ω x * (ord ω).earlier h (some (slot ω x)))
+    (dist : Bool → J → R) (nn : ∀ (m : Bool) (j : J), 0 ≤ dist m j) (unit : ∀ (m : Bool), G2.addUp states (dist m) = 1)
+    (support : ∀ (j : J), 0 < dist true j → 0 < dist false j)
+    (push :
+      ∀ (m : Bool) (f : J → R),
+        (G2.addUp states fun j => dist m j * f j) =
+          (G2.addUp sol fun ω =>
+              w ω * G2.word (bit ω) (G2.Marker.Stage.gate m i) *
+                G2.addUp (ord ω).hist fun h => (ord ω).mass h * (ord ω).status m h none * f (trace ω h)) /
+            G2.addUp sol fun ω => w ω * G2.word (bit ω) (G2.Marker.Stage.gate m i) * (ord ω).prob m none) :
+    G2.History sol w bit i a r
+structure G2.Marker.Stage {R : Type} [Lean.Grind.Field R] [LE R] (O H : Type) (a r : R) : Type
+number of parameters: 7
+fields:
+  G2.Marker.Stage.pop : List O
+  G2.Marker.Stage.hist : List H
+  G2.Marker.Stage.mass : H → R
+  G2.Marker.Stage.earlier : H → Option O → R
+  G2.Marker.Stage.next : H → Option O → R
+  G2.Marker.Stage.once : self.pop.Nodup
+  G2.Marker.Stage.full : ∀ (i : O), i ∈ self.pop
+  G2.Marker.Stage.size : G2.Marker.num self.pop.length = a - 1
+  G2.Marker.Stage.norm : G2.addUp self.hist self.mass = 1
+  G2.Marker.Stage.nonneg : ∀ (h : H), 0 ≤ self.mass h
+  G2.Marker.Stage.earlyBit : ∀ (h : H) (i : Option O), self.earlier h i = 0 ∨ self.earlier h i = 1
+  G2.Marker.Stage.nextBit : ∀ (h : H) (i : Option O), self.next h i = 0 ∨ self.next h i = 1
+  G2.Marker.Stage.apart : ∀ (h : H) (i : Option O), self.earlier h i * self.next h i = 0
+  G2.Marker.Stage.earlyCount : ∀ (h : H), (self.earlier h none + G2.addUp self.pop fun i => self.earlier h (some i)) = r
+  G2.Marker.Stage.nextCount : ∀ (h : H), (self.next h none + G2.addUp self.pop fun i => self.next h (some i)) = 1
+  G2.Marker.Stage.symm : ∀ (i j : Option O),
+      ∃ σ,
+        (List.map σ self.hist).Perm self.hist ∧
+          ∀ (h : H),
+            self.mass (σ h) = self.mass h ∧
+              self.earlier (σ h) i = self.earlier h j ∧
+                self.next (σ h) i = self.next h j ∧
+                  ∀ (k : Option O),
+                    k ≠ i → k ≠ j → self.earlier (σ h) k = self.earlier h k ∧ self.next (σ h) k = self.next h k
+constructor:
+  G2.Marker.Stage.mk {R : Type} [Lean.Grind.Field R] [LE R] {O H : Type} {a r : R} (pop : List O) (hist : List H)
+    (mass : H → R) (earlier next : H → Option O → R) (once : pop.Nodup) (full : ∀ (i : O), i ∈ pop)
+    (size : G2.Marker.num pop.length = a - 1) (norm : G2.addUp hist mass = 1) (nonneg : ∀ (h : H), 0 ≤ mass h)
+    (earlyBit : ∀ (h : H) (i : Option O), earlier h i = 0 ∨ earlier h i = 1)
+    (nextBit : ∀ (h : H) (i : Option O), next h i = 0 ∨ next h i = 1)
+    (apart : ∀ (h : H) (i : Option O), earlier h i * next h i = 0)
+    (earlyCount : ∀ (h : H), (earlier h none + G2.addUp pop fun i => earlier h (some i)) = r)
+    (nextCount : ∀ (h : H), (next h none + G2.addUp pop fun i => next h (some i)) = 1)
+    (symm :
+      ∀ (i j : Option O),
+        ∃ σ,
+          (List.map σ hist).Perm hist ∧
+            ∀ (h : H),
+              mass (σ h) = mass h ∧
+                earlier (σ h) i = earlier h j ∧
+                  next (σ h) i = next h j ∧
+                    ∀ (k : Option O), k ≠ i → k ≠ j → earlier (σ h) k = earlier h k ∧ next (σ h) k = next h k) :
+    G2.Marker.Stage O H a r
+def G2.Marker.Stage.condEvent : {R I O H Ω : Type} →
+  [inst : Lean.Grind.Field R] →
+    [inst_1 : LE R] →
+      {a r : R} →
+        List Ω → (Ω → R) → (Ω → I → R) → (Ω → G2.Marker.Stage O H a r) → (Ω → I → O) → I → List I → Bool → R :=
+fun {R I O H Ω} [Lean.Grind.Field R] [LE R] {a r} sol w bit ord slot i d m =>
+  (G2.addUp sol fun ω =>
+      w ω * G2.word (bit ω) (G2.Marker.Stage.gate m i) * G2.word (bit ω) d * (ord ω).raw m (List.map (slot ω) d)) /
+    G2.addUp sol fun ω => w ω * G2.word (bit ω) (G2.Marker.Stage.gate m i) * (ord ω).prob m none
+def G2.Ledger : {R I Ω : Type} →
+  [Lean.Grind.Field R] →
+    [LE R] → [LT R] → (R → R) → List Ω → (Ω → R) → (Ω → I → R) → (I → R) → List I → Nat → R → Prop :=
+fun {R I Ω} [Lean.Grind.Field R] [LE R] [LT R] log sol w bit ref idx k budget =>
+  ∃ a ds stages delta rows g,
+    2 ≤ a ∧
+      6 * G2.Marker.num k ≤ a ∧
+        0 ≤ ds ∧
+          a ≤ 6 * G2.sizeR stages ∧
+            ds + G2.addUp stages delta ≤ budget ∧
+              (G2.addUp idx fun i => G2.info log (G2.joint sol w bit [i]) (ref i)) ≤ ds ∧
+                ∀ (j : Nat),
+                  j ∈ stages →
+                    0 ≤ delta j ∧
+                      a ≤ 3 * rows j ∧
+                        rows j < a ∧
+                          G2.addUp idx (g j) ≤ a * delta j ∧
+                            ∀ (i : I),
+                              i ∈ idx →
+                                0 ≤ g j i ∧
+                                  (0 < G2.joint sol w bit [i] →
+                                    ∃ h,
+                                      G2.joint sol w bit [i] * G2.kl log h.states (h.dist true) (h.dist false) ≤ g j i)
+def G2.OnFamilies : {R I Ω : Type} →
+  [Lean.Grind.Field R] →
+    [LE R] → [LT R] → (R → R) → List Ω → (Ω → R) → (Ω → I → R) → (I → R) → List I → Nat → R → R → R → Prop :=
+fun {R I Ω} [Lean.Grind.Field R] [LE R] [LT R] log s w bit ref idx k D n h =>
+  ∀ (E : Ω → Bool),
+    have u := List.filter E s;
+    have p := G2.addUp u w;
+    0 < p → G2.Ledger log u (G2.norm w p) bit ref idx k (D * (n * h - log p))
+def G2.Admissible : {R I Ω : Type} →
+  [Lean.Grind.Field R] →
+    [inst : LE R] →
+      [LT R] →
+        [DecidableLE R] →
+          [DecidableEq I] →
+            (R → R) →
+              List Ω → (Ω → R) → (Ω → I → R) → (I → R) → Nat → R → R → R → R → R → R → List (R × List I) → Prop :=
+fun {R I Ω} [Lean.Grind.Field R] [LE R] [LT R] [DecidableLE R] [DecidableEq I] log s w bit ref k K H A D n h L =>
+  ∃ idx, G2.Sparse L idx k K H ∧ G2.sizeR idx ≤ A * n ∧ G2.OnFamilies log s w bit ref idx k D n h
+structure G2.Setting {R I Ω : Type} [Lean.Grind.Field R] [LE R] [LT R] (log exp : R → R) (s : List Ω) (w : Ω → R)
+  (bit : Ω → I → R) (ref : I → R) (k : Nat) (K H A B D n : R) : Prop
+number of parameters: 19
+fields:
+  G2.Setting.law : G2.LogLaw log
+  G2.Setting.link : G2.ExpLink log exp
+  G2.Setting.positive : 0 < n
+  G2.Setting.coeff : 0 < K
+  G2.Setting.times : 0 < H
+  G2.Setting.labels : 0 < A
+  G2.Setting.invBound : 1 ≤ B
+  G2.Setting.factor : 1 ≤ B * G2.Marker.beta k
+  G2.Setting.cost : 0 < D
+  G2.Setting.nn : ∀ (ω : Ω), 0 ≤ w ω
+  G2.Setting.unit : G2.addUp s w = 1
+  G2.Setting.boolean : ∀ (ω : Ω) (i : I), bit ω i = 0 ∨ bit ω i = 1
+  G2.Setting.reference : ∀ (i : I), 0 < ref i ∧ ref i ≤ 1
+constructor:
+  G2.Setting.mk {R I Ω : Type} [Lean.Grind.Field R] [LE R] [LT R] {log exp : R → R} {s : List Ω} {w : Ω → R}
+    {bit : Ω → I → R} {ref : I → R} {k : Nat} {K H A B D n : R} (law : G2.LogLaw log) (link : G2.ExpLink log exp)
+    (positive : 0 < n) (coeff : 0 < K) (times : 0 < H) (labels : 0 < A) (invBound : 1 ≤ B)
+    (factor : 1 ≤ B * G2.Marker.beta k) (cost : 0 < D) (nn : ∀ (ω : Ω), 0 ≤ w ω) (unit : G2.addUp s w = 1)
+    (boolean : ∀ (ω : Ω) (i : I), bit ω i = 0 ∨ bit ω i = 1) (reference : ∀ (i : I), 0 < ref i ∧ ref i ≤ 1) :
+    G2.Setting log exp s w bit ref k K H A B D n
+def G2.constant8 : {R : Type} → [Lean.Grind.Field R] → R → R → R → R → R → R :=
+fun {R} [Lean.Grind.Field R] K H A B D => K * H * (K * H * A) * (8 * B * B * 6 * D)
+def G2.tailMass : {R Ω : Type} →
+  [Lean.Grind.Field R] → [inst : LE R] → [DecidableLE R] → List Ω → (Ω → R) → (Ω → R) → R → R :=
+fun {R Ω} [Lean.Grind.Field R] [LE R] [DecidableLE R] s w d t =>
+  G2.addUp (List.filter (fun ω => decide (t ≤ G2.mag (d ω))) s) w
+structure G2.Chain.Step {R I : Type} [Lean.Grind.Field R] [LE R] [LT R] (ys : List I) (w : I → R) (a : R) : Type
+number of parameters: 8
+fields:
+  G2.Chain.Step.mSize : Nat
+  G2.Chain.Step.states : List (Fin self.mSize)
+  G2.Chain.Step.j : R
+  G2.Chain.Step.pending : 0 < self.j
+  G2.Chain.Step.m : Fin self.mSize → R
+  G2.Chain.Step.count : Fin self.mSize → R
+  G2.Chain.Step.extend : I → Fin self.mSize → R
+  G2.Chain.Step.u : I → Fin self.mSize → R
+  G2.Chain.Step.P : I → Fin self.mSize → R
+  G2.Chain.Step.Q : I → Fin self.mSize → R
+  G2.Chain.Step.ρ : I → R
+  G2.Chain.Step.avail : I → Fin self.mSize → Bool
+  G2.Chain.Step.start : G2.addUp self.states self.m = 1
+  G2.Chain.Step.mass : ∀ (h : Fin self.mSize), 0 < self.m h
+  G2.Chain.Step.counts : ∀ (h : Fin self.mSize), 0 < self.count h
+  G2.Chain.Step.counts' : ∀ (y : I) (h : Fin self.mSize), 0 ≤ self.extend y h
+  G2.Chain.Step.positive : ∀ (y : I), 0 < self.ρ y
+  G2.Chain.Step.nn : ∀ (y : I) (h : Fin self.mSize), 0 ≤ self.P y h ∧ 0 ≤ self.Q y h
+  G2.Chain.Step.norm : ∀ (y : I), G2.addUp self.states (self.P y) = 1 ∧ G2.addUp self.states (self.Q y) = 1
+  G2.Chain.Step.total : ∀ (h : Fin self.mSize), (G2.addUp ys fun y => self.u y h) = self.m h
+  G2.Chain.Step.given : ∀ (y : I) (h : Fin self.mSize), self.P y h * w y = self.u y h * a
+  G2.Chain.Step.branch : ∀ (y : I) (h : Fin self.mSize), self.u y h * self.j * self.count h = self.m h * self.extend y h
+  G2.Chain.Step.possible : ∀ (y : I) (h : Fin self.mSize), 0 < self.P y h → self.avail y h = true
+  G2.Chain.Step.available : ∀ (y : I) (h : Fin self.mSize),
+      self.Q y h * self.j * self.ρ y = if self.avail y h = true then self.m h * a else 0
+constructor:
+  G2.Chain.Step.mk {R I : Type} [Lean.Grind.Field R] [LE R] [LT R] {ys : List I} {w : I → R} {a : R} (mSize : Nat)
+    (states : List (Fin mSize)) (j : R) (pending : 0 < j) (m count : Fin mSize → R) (extend u P Q : I → Fin mSize → R)
+    (ρ : I → R) (avail : I → Fin mSize → Bool) (start : G2.addUp states m = 1) (mass : ∀ (h : Fin mSize), 0 < m h)
+    (counts : ∀ (h : Fin mSize), 0 < count h) (counts' : ∀ (y : I) (h : Fin mSize), 0 ≤ extend y h)
+    (positive : ∀ (y : I), 0 < ρ y) (nn : ∀ (y : I) (h : Fin mSize), 0 ≤ P y h ∧ 0 ≤ Q y h)
+    (norm : ∀ (y : I), G2.addUp states (P y) = 1 ∧ G2.addUp states (Q y) = 1)
+    (total : ∀ (h : Fin mSize), (G2.addUp ys fun y => u y h) = m h)
+    (given : ∀ (y : I) (h : Fin mSize), P y h * w y = u y h * a)
+    (branch : ∀ (y : I) (h : Fin mSize), u y h * j * count h = m h * extend y h)
+    (possible : ∀ (y : I) (h : Fin mSize), 0 < P y h → avail y h = true)
+    (available : ∀ (y : I) (h : Fin mSize), Q y h * j * ρ y = if avail y h = true then m h * a else 0) :
+    G2.Chain.Step ys w a
+def G2.Chain.Flow : {R I : Type} →
+  [inst : Lean.Grind.Field R] →
+    [inst_1 : LE R] →
+      [inst_2 : LT R] → {ys : List I} → {w : I → R} → {a : R} → ((R → R) → R) → List (G2.Chain.Step ys w a) → Prop :=
+fun {R I} [Lean.Grind.Field R] [LE R] [LT R] {ys} {w} {a} initial x =>
+  List.brecOn (motive := fun x => ((R → R) → R) → Prop) x G2.Chain.Flow._f initial
+def G2.Chain.Step.delta : {R I : Type} →
+  [inst : Lean.Grind.Field R] →
+    [inst_1 : LE R] → [inst_2 : LT R] → {ys : List I} → {w : I → R} → {a : R} → G2.Chain.Step ys w a → (R → R) → R :=
+fun {R I} [Lean.Grind.Field R] [LE R] [LT R] {ys} {w} {a} s log =>
+  G2.addUp ys fun y => w y / a * G2.kl log s.states (s.P y) (s.Q y)
+def G2.Queens.a : Nat → Nat → Int :=
+fun n i =>
+  have m := n / 4;
+  if i < m then 1 else if i < 2 * m then -1 else if i < n - 2 * m then 0 else if i < n - m then -1 else 1
+def G2.Queens.label : Bool → Nat → Nat → Int :=
+fun c x y => if c = true then ↑y + ↑x else ↑y - ↑x
+def G2.Queens.along : Nat → Nat → Nat → Bool → Bool → Nat × Nat :=
+fun n h i b c =>
+  have x := if b = true then i + h else i;
+  have y := if b = true then i else i + h;
+  (x, if c = true then n - 1 - y else y)
+def G2.Queens.weight : Nat → Nat → Nat → Int :=
+fun n i j => 16 - G2.Queens.a n i * G2.Queens.a n j
+G2.Envelope.factors {R : Type} [Lean.Grind.Field R] [LE R] [LT R] [Std.LawfulOrderLT R] [Std.IsLinearOrder R]
+  [Lean.Grind.OrderedRing R] {e b E c t : R} (ex : E ≤ 1 + c) (he : 0 ≤ e ∧ e ≤ t) (hb : 0 ≤ b ∧ b ≤ t)
+  (hc : 0 ≤ c ∧ c ≤ t) (ht : 0 ≤ t ∧ t ≤ 1) : 1 - 2 * t ≤ (1 - e) * (1 - b) ∧ (1 + e) * E ≤ 1 + 3 * t
+G2.Envelope.toTransfer {R : Type} [Lean.Grind.Field R] [LE R] [LT R] [Std.LawfulOrderLT R] [Std.IsLinearOrder R]
+  [Lean.Grind.OrderedRing R] [DecidableLE R] {Q W F S a u e b E c t : R}
+  (d : G2.Envelope.Sandwich Q W F S a u e b E c t) : G2.Limit.TransferAt Q W F S a u (3 * t)
+G2.Envelope.finiteError {R : Type} [Lean.Grind.Field R] [LE R] [LT R] [Std.LawfulOrderLT R] [Std.IsLinearOrder R]
+  [Lean.Grind.OrderedRing R] [DecidableLE R] {Q W F S a u e b E c t : R}
+  (d : G2.Envelope.Sandwich Q W F S a u e b E c t) (small : 6 * t ≤ 1) : 0 < S ∧ G2.mag (Q - S) ≤ 42 * t * G2.mag S
+G2.Envelope.transfer {R : Type} [Lean.Grind.Field R] [LE R] [LT R] [Std.LawfulOrderLT R] [Std.IsLinearOrder R]
+  [Lean.Grind.OrderedRing R] [DecidableLE R] {Q W F S a u e b E c t : Nat → R} (small : G2.Limit.Vanishes t)
+  (data :
+    ∃ N, ∀ (n : Nat), N ≤ n → G2.Envelope.Sandwich (Q n) (W n) (F n) (S n) (a n) (u n) (e n) (b n) (E n) (c n) (t n)) :
+  G2.Limit.RelativeAtInfinity Q S
+G2.Ordinary.linearity {n : Nat} (i j r s : Fin n) (distinct : (i, j) ≠ (r, s)) (a b : Bool × Bool)
+  (ha : G2.Ordinary.line a i j = G2.Ordinary.line a r s) (hb : G2.Ordinary.line b i j = G2.Ordinary.line b r s) : a = b
+G2.Ordinary.orientation {n : Nat} (c : Bool) (i j r s : Fin n) :
+  G2.Queens.label c ↑i ↑j = G2.Queens.label c ↑r ↑s ↔ G2.Queens.label c ↑j ↑i = G2.Queens.label c ↑s ↑r
+G2.Ordinary.diagonals_iff {n : Nat} (σ : Fin n → Fin n) :
+  ((Function.Injective fun i => ↑↑(σ i) - ↑↑i) ∧ Function.Injective fun i => ↑↑(σ i) + ↑↑i) ↔
+    ∀ (i r : Fin n), i ≠ r → ∀ (c : Bool), G2.Queens.label c ↑i ↑(σ i) ≠ G2.Queens.label c ↑r ↑(σ r)
+G2.Ordinary.placement_iff {n : Nat} (σ : Fin n → Fin n) (cols : Function.Injective σ) :
+  ((Function.Injective fun i => ↑↑(σ i) - ↑↑i) ∧ Function.Injective fun i => ↑↑(σ i) + ↑↑i) ↔
+    ∀ (i r : Fin n), i ≠ r → ∀ (a : Bool × Bool), G2.Ordinary.line a i (σ i) ≠ G2.Ordinary.line a r (σ r)
+G2.Ordinary.crossing {n : Nat} (i j r s : Fin n) (c : Bool) :
+  G2.Queens.label c ↑i ↑s = G2.Queens.label c ↑r ↑j ↔ G2.Queens.label (!c) ↑i ↑j = G2.Queens.label (!c) ↑r ↑s
+G2.Ordinary.noTwoOwners {n : Nat} (σ : Fin n → Fin n) (hd : Function.Injective fun i => ↑↑(σ i) - ↑↑i)
+  (hs : Function.Injective fun i => ↑↑(σ i) + ↑↑i) (i r : Fin n) (hir : i ≠ r) (c : Bool) :
+  G2.Queens.label c ↑i ↑(σ r) ≠ G2.Queens.label c ↑r ↑(σ i)
+G2.Ordinary.classWitness {n : Nat} (hn : 4 ≤ n) (c : Bool) (i j : Fin n) :
+  ∃ h b,
+    h < n ∧
+      (∀ (r s : Fin n),
+          G2.Ordinary.line (true, c) r s = G2.Ordinary.line (true, c) i j ↔
+            ∃ t, t < n - h ∧ G2.Queens.along n h t b c = (↑r, ↑s)) ∧
+        (∀ (t u : Nat), t < n - h → u < n - h → G2.Queens.along n h t b c = G2.Queens.along n h u b c → t = u) ∧
+          (2 *
+              G2.Queens.total (n - h) fun t =>
+                G2.Queens.weight n (G2.Queens.along n h t b c).fst (G2.Queens.along n h t b c).snd) ≤
+            31 * ↑n
+G2.Limit.weightedGap {R : Type} [Lean.Grind.Field R] [LE R] [LT R] [Std.LawfulOrderLT R] [Std.IsLinearOrder R]
+  [Lean.Grind.OrderedRing R] [DecidableLE R] {Q W F S a u h : R} (data : G2.Limit.TransferAt Q W F S a u h) :
+  G2.mag ((Q - F) * u) ≤ 3 * h * F
+G2.Limit.finiteError {R : Type} [Lean.Grind.Field R] [LE R] [LT R] [Std.LawfulOrderLT R] [Std.IsLinearOrder R]
+  [Lean.Grind.OrderedRing R] [DecidableLE R] {Q W F S a u h : R} (data : G2.Limit.TransferAt Q W F S a u h)
+  (small : 2 * h ≤ 1) : 0 < S ∧ G2.mag (Q - S) ≤ 14 * h * G2.mag S
+G2.Limit.scaledTolerance {R : Type} [Lean.Grind.Field R] [LE R] [LT R] [Std.LawfulOrderLT R] [Std.IsLinearOrder R]
+  [Lean.Grind.OrderedRing R] (ε c : R) (he : 0 < ε) (hc : 0 < c) : ∃ t, 0 < t ∧ c * t = ε
+G2.Limit.transfer {R : Type} [Lean.Grind.Field R] [LE R] [LT R] [Std.LawfulOrderLT R] [Std.IsLinearOrder R]
+  [Lean.Grind.OrderedRing R] [DecidableLE R] {Q W F S a u h : Nat → R} (small : G2.Limit.Vanishes h)
+  (data : ∃ N, ∀ (n : Nat), N ≤ n → G2.Limit.TransferAt (Q n) (W n) (F n) (S n) (a n) (u n) (h n)) :
+  G2.Limit.RelativeAtInfinity Q S
+G2.Budget.upperFromChain {R I : Type} [Lean.Grind.Field R] [LE R] [LT R] [Std.LawfulOrderLT R] [Std.IsLinearOrder R]
+  [Lean.Grind.OrderedRing R] {log : R → R} {ys : List I} {w : I → R} {a : R} (law : G2.LogLaw log) (ha : 0 < a)
+  (hw : ∀ (y : I), 0 < w y) (steps : List (G2.Chain.Step ys w a)) (count : G2.sizeR steps = a) (N : R)
+  (positive : 0 < N) (flow : G2.Chain.Flow (fun f => f N) steps) (cell : I → Bool) (t : R → R)
+  (avail :
+    ∀ (s : G2.Chain.Step ys w a), s ∈ steps → ∀ (y : I), s.ρ y = if cell y = true then w y + (1 - w y) * t s.j else 1)
+  (p : I → R) (r : R → R) {n K C₀ C L h Dq Ds z b : R} (hn : 0 < n) (hk : 0 < K) (hc : 0 ≤ C) (hl : 0 ≤ L * h)
+  (cut : 1 + 2 * C ≤ log (K / C₀)) (total : G2.addUp (List.filter cell ys) w = n)
+  (bounds : ∀ (e : I), e ∈ List.filter cell ys → 0 < p e ∧ n * p e ≤ C₀ ∧ r (w e) ≤ 1 ∧ (n * w e ≤ K → r (w e) ≤ L * h))
+  (cost : (G2.addUp (List.filter cell ys) fun e => G2.info log (w e) (p e)) ≤ Dq)
+  (ref : (G2.addUp ys fun y => -(w y * log (w y))) + Dq + Ds ≤ z)
+  (avg :
+    ∀ (e : I),
+      e ∈ List.filter cell ys → (G2.addUp steps fun s => log (w e + (1 - w e) * t s.j)) ≤ a * (-b + C * r (w e))) :
+  2 * (log N + Ds + G2.addUp steps fun s => s.delta log) + Dq ≤ 2 * (z - b * n + C * L * (n * h))
+Targets.spectral {R : Type} [Lean.Grind.Field R] [LE R] [LT R] [Std.LawfulOrderLT R] [Std.IsLinearOrder R]
+  [Lean.Grind.OrderedRing R] {J : Type} (ix : List J) (p : J → J → R) (u δ : R) (hu : (G2.addUp ix fun x => u) = 1)
+  (row : ∀ (i : J), G2.addUp ix (p i) = 1) (col : ∀ (j : J), (G2.addUp ix fun i => p i j) = 1) (small : δ < 1)
+  (lower :
+    ∀ (v w : J → R),
+      G2.addUp ix v = G2.addUp ix w →
+        δ * ((G2.addUp ix fun i => v i * v i) + G2.addUp ix fun j => w j * w j) ≤
+          ((G2.addUp ix fun i => v i * v i) + G2.addUp ix fun j => w j * w j) +
+            2 * G2.addUp ix fun i => v i * G2.addUp ix fun j => p i j * w j)
+  (x : J → R) :
+  (G2.addUp ix fun i => (G2.addUp ix fun j => (p i j - u) * x j) * G2.addUp ix fun j => (p i j - u) * x j) ≤
+    (1 - δ) * (1 - δ) * G2.addUp ix fun j => x j * x j
+G2.Endpoint.contraction {R I : Type} [Lean.Grind.Field R] [LE R] [LT R] [Std.LawfulOrderLT R] [Std.IsLinearOrder R]
+  [Lean.Grind.OrderedRing R] (s : List I) (t : R) (ht : (G2.addUp s fun x => t) = 1) (p : I → I → R)
+  (row : ∀ (i : I), G2.addUp s (p i) = 1) (col : ∀ (j : I), (G2.addUp s fun i => p i j) = 1) (δ : R) (lt : δ < 1)
+  (bound : G2.Endpoint.gap s p δ) (x : I → R) :
+  G2.Endpoint.sq s (G2.Endpoint.act s (fun i j => p i j - t) x) ≤ (1 - δ) * (1 - δ) * G2.Endpoint.sq s x
+G2.Budget.lemma7Scaled {R I : Type} [Lean.Grind.Field R] [LE R] [LT R] [Std.LawfulOrderLT R] [Std.IsLinearOrder R]
+  [Lean.Grind.OrderedRing R] {log : R → R} {ys : List I} {w : I → R} {a : R} {J : Type} (law : G2.LogLaw log)
+  (ha : 0 < a) (hw : ∀ (e : I), 0 < w e) (steps : List (G2.Chain.Step ys w a)) (count : G2.sizeR steps = a) (N : R)
+  (positive : 0 < N) (flow : G2.Chain.Flow (fun f => f N) steps) (cell : I → Bool) (t : R → R)
+  (avail :
+    ∀ (s : G2.Chain.Step ys w a), s ∈ steps → ∀ (e : I), s.ρ e = if cell e = true then w e + (1 - w e) * t s.j else 1)
+  (p : I → R) (hp : ∀ (e : I), 0 < p e) (labels : List J) (z : J → R) (inc : I → J → R)
+  (repr : ∀ (e : I), log (p e) = G2.addUp labels fun i => inc e i * z i)
+  (cover : ∀ (i : J), (G2.addUp ys fun e => w e * inc e i) = 1) {Dq Ds uQ uS : R} (hq : 0 ≤ uQ) (hs : 0 ≤ uS)
+  (mass : G2.addUp ys p + (uQ + uS) = G2.addUp ys w)
+  (dq : Dq = (G2.addUp (List.filter cell ys) fun e => G2.info log (w e) (p e)) + uQ)
+  (ds : Ds = (G2.addUp (List.filter (fun e => !cell e) ys) fun e => G2.info log (w e) (p e)) + uS)
+  {n K C₀ A C h τ y : R} {m : Nat} (r : R → R) (hy : 1 ≤ y) (hn : n = G2.powN y (m + 2)) (hh : h * y = 1) (hA : 0 ≤ A)
+  (hc : 0 ≤ C) (ht : 0 ≤ τ) (hk : 0 < K) (cut : 1 + 2 * C ≤ log (K / C₀)) (total : G2.addUp (List.filter cell ys) w = n)
+  (bounds : ∀ (e : I), e ∈ List.filter cell ys → w e ≤ 1 ∧ n * p e ≤ C₀ ∧ G2.powN (r (w e)) (m + 2) = w e)
+  (lower : -G2.addUp labels z - G2.Marker.num (m + 2) * n - A * (n * h) - τ ≤ log N)
+  (avg :
+    ∀ (e : I),
+      e ∈ List.filter cell ys →
+        (G2.addUp steps fun s => log (w e + (1 - w e) * t s.j)) ≤ a * (-G2.Marker.num (m + 2) + C * r (w e))) :
+  (Dq + Ds + G2.addUp steps fun s => s.delta log) ≤ G2.Budget.constant7 A C (1 + K) * (n * h + τ)
+G2.Budget.lemma7 {R I : Type} [Lean.Grind.Field R] [LE R] [LT R] [Std.LawfulOrderLT R] [Std.IsLinearOrder R]
+  [Lean.Grind.OrderedRing R] {log : R → R} {ys : List I} {w : I → R} {a : R} {J : Type} (law : G2.LogLaw log)
+  (ha : 0 < a) (hw : ∀ (e : I), 0 < w e) (steps : List (G2.Chain.Step ys w a)) (count : G2.sizeR steps = a) (N : R)
+  (positive : 0 < N) (flow : G2.Chain.Flow (fun f => f N) steps) (cell : I → Bool) (t : R → R)
+  (avail :
+    ∀ (s : G2.Chain.Step ys w a), s ∈ steps → ∀ (e : I), s.ρ e = if cell e = true then w e + (1 - w e) * t s.j else 1)
+  (p : I → R) (hp : ∀ (e : I), 0 < p e) (labels : List J) (z : J → R) (inc : I → J → R)
+  (repr : ∀ (e : I), log (p e) = G2.addUp labels fun i => inc e i * z i)
+  (cover : ∀ (i : J), (G2.addUp ys fun e => w e * inc e i) = 1) {Dq Ds uQ uS : R} (hq : 0 ≤ uQ) (hs : 0 ≤ uS)
+  (mass : G2.addUp ys p + (uQ + uS) = G2.addUp ys w)
+  (dq : Dq = (G2.addUp (List.filter cell ys) fun e => G2.info log (w e) (p e)) + uQ)
+  (ds : Ds = (G2.addUp (List.filter (fun e => !cell e) ys) fun e => G2.info log (w e) (p e)) + uS)
+  {n K C₀ A C h τ y : R} {m : Nat} (r : R → R) (hy : 1 ≤ y) (hn : n = G2.powN y (m + 2)) (hh : h * y = 1) (hA : 0 ≤ A)
+  (hc : 0 ≤ C) (ht : 0 ≤ τ) (hk : 0 < K) (cut : 1 + 2 * C ≤ log (K / C₀)) (total : G2.addUp (List.filter cell ys) w = n)
+  (bounds : ∀ (e : I), e ∈ List.filter cell ys → w e ≤ 1 ∧ n * p e ≤ C₀ ∧ G2.powN (r (w e)) (m + 2) = w e)
+  (lower : -G2.addUp labels z - G2.Marker.num (m + 2) * n - A * log n - τ ≤ log N)
+  (avg :
+    ∀ (e : I),
+      e ∈ List.filter cell ys →
+        (G2.addUp steps fun s => log (w e + (1 - w e) * t s.j)) ≤ a * (-G2.Marker.num (m + 2) + C * r (w e))) :
+  (Dq + Ds + G2.addUp steps fun s => s.delta log) ≤
+    G2.Budget.constant7 (A * G2.Marker.num (m + 2)) C (1 + K) * (n * h + τ)
+G2.Budget.ledger {R I : Type} [Lean.Grind.Field R] [LE R] [LT R] [Std.LawfulOrderLT R] [Std.IsLinearOrder R]
+  [Lean.Grind.OrderedRing R] {log : R → R} {ys : List I} {w : I → R} {a : R} {Ω J : Type} (law : G2.LogLaw log)
+  (hw : ∀ (e : I), 0 < w e) (steps : List (G2.Chain.Step ys w a)) {Dq Ds B : R} (dq : 0 ≤ Dq) (ds : 0 ≤ Ds)
+  (pay : (Dq + Ds + G2.addUp steps fun s => s.delta log) ≤ B) (stages : List Nat) (atStage : Nat → G2.Chain.Step ys w a)
+  (sub : (List.map atStage stages).Sublist steps) (rows : Nat → R) (g : Nat → J → R) (sol : List Ω) (prob : Ω → R)
+  (bit : Ω → J → R) (ref : J → R) (idx : List J) (k : Nat) (ha : 2 ≤ a) (hk : 6 * G2.Marker.num k ≤ a)
+  (size : a ≤ 6 * G2.sizeR stages) (fee : (G2.addUp idx fun i => G2.info log (G2.joint sol prob bit [i]) (ref i)) ≤ Ds)
+  (each :
+    ∀ (j : Nat),
+      j ∈ stages →
+        a ≤ 3 * rows j ∧
+          rows j < a ∧
+            G2.addUp idx (g j) ≤ a * (atStage j).delta log ∧
+              ∀ (i : J),
+                i ∈ idx →
+                  0 ≤ g j i ∧
+                    (0 < G2.joint sol prob bit [i] →
+                      ∃ h, G2.joint sol prob bit [i] * G2.kl log h.states (h.dist true) (h.dist false) ≤ g j i)) :
+  G2.Ledger log sol prob bit ref idx k B
+G2.Budget.absorb {R I : Type} [Lean.Grind.Field R] [LE R] [LT R] [Std.LawfulOrderLT R] [Std.IsLinearOrder R]
+  [Lean.Grind.OrderedRing R] {log : R → R} (law : G2.LogLaw log) (cells : List I) (q p r : I → R) {n K C₀ C L h : R}
+  (hn : 0 < n) (hk : 0 < K) (hc : 0 ≤ C) (hl : 0 ≤ L * h) (cut : 1 + 2 * C ≤ log (K / C₀))
+  (total : G2.addUp cells q = n)
+  (bounds : ∀ (e : I), e ∈ cells → 0 ≤ q e ∧ 0 < p e ∧ n * p e ≤ C₀ ∧ r e ≤ 1 ∧ (n * q e ≤ K → r e ≤ L * h)) :
+  (2 * C * G2.addUp cells fun e => q e * r e) ≤ (G2.addUp cells fun e => G2.info log (q e) (p e)) + 2 * C * L * (n * h)
+Targets.oneList {R I Ω : Type} [Lean.Grind.Field R] [LE R] [LT R] [Std.LawfulOrderLT R] [Std.IsLinearOrder R]
+  [Lean.Grind.OrderedRing R] [DecidableLE R] [DecidableEq I] {log exp : R → R} {s : List Ω} {w : Ω → R}
+  {bit : Ω → I → R} {ref : I → R} {k : Nat} {K H A B D n h t : R} (cfg : G2.Setting log exp s w bit ref k K H A B D n)
+  (L : List (R × List I)) (ok : G2.Admissible log s w bit ref k K H A D n h L) (ht : 0 ≤ t)
+  (cut : 2 * G2.constant8 K H A B D * h ≤ t * t) :
+  G2.addUp (List.filter (fun ω => decide (t ≤ G2.mag (G2.raw L (G2.word (bit ω)) / n - G2.raw L (G2.word ref) / n))) s)
+      w ≤
+    2 * exp (-(n * t * t) / (2 * G2.constant8 K H A B D))
+Targets.manyLists {R I Ω : Type} [Lean.Grind.Field R] [LE R] [LT R] [Std.LawfulOrderLT R] [Std.IsLinearOrder R]
+  [Lean.Grind.OrderedRing R] [DecidableLE R] [DecidableEq I] {log exp : R → R} {s : List Ω} {w : Ω → R}
+  {bit : Ω → I → R} {ref : I → R} {k : Nat} {K H A B D n t : R} (cfg : G2.Setting log exp s w bit ref k K H A B D n)
+  (pos : ∀ (x : R), 0 < exp x) (inv : ∀ (x : R), log (exp x) = x) (batch : List (List (R × List I)))
+  (data : ∀ (L : List (R × List I)), L ∈ batch → G2.Admissible log s w bit ref k K H A D n (t * t * (t * t)) L)
+  {m q b : Nat} {y : R} (hy : 1 ≤ y) (hn : n = G2.powN y (q + 4)) (ht : t * y = 1)
+  (threshold : 2 * G2.constant8 K H A B D ≤ y)
+  (large : 2 * G2.constant8 K H A B D * G2.Marker.num m * G2.Marker.num (q + 4) ≤ y)
+  (poly : 2 * G2.sizeR batch * G2.powN n b ≤ G2.powN n m) :
+  G2.powN n b *
+      G2.addUp
+        (List.filter
+          (fun ω =>
+            batch.any fun L => decide (t ≤ G2.mag (G2.raw L (G2.word (bit ω)) / n - G2.raw L (G2.word ref) / n)))
+          s)
+        w ≤
+    1
+Targets.feasibility (n : Nat) (hn : 4 ≤ n) :
+  (∀ (i j : Nat), 15 ≤ G2.Queens.weight n i j ∧ G2.Queens.weight n i j ≤ 17) ∧
+    (∀ (i : Nat),
+        G2.Queens.total n (G2.Queens.weight n i) = 16 * ↑n ∧
+          (G2.Queens.total n fun j => G2.Queens.weight n j i) = 16 * ↑n) ∧
+      ∀ (c : Bool) (l : Int),
+        (∃ x y, x < n ∧ y < n ∧ G2.Queens.label c x y = l) →
+          ∃ h b,
+            h < n ∧
+              (∀ (x y : Nat),
+                  x < n ∧ y < n ∧ G2.Queens.label c x y = l ↔ ∃ i, i < n - h ∧ G2.Queens.along n h i b c = (x, y)) ∧
+                (∀ (i j : Nat), i < n - h → j < n - h → G2.Queens.along n h i b c = G2.Queens.along n h j b c → i = j) ∧
+                  (2 *
+                      G2.Queens.total (n - h) fun i =>
+                        G2.Queens.weight n (G2.Queens.along n h i b c).fst (G2.Queens.along n h i b c).snd) ≤
+                    31 * ↑n
+G2.lemma8Exposure {R I Ω : Type} [Lean.Grind.Field R] [LE R] [LT R] [Std.LawfulOrderLT R] [Std.IsLinearOrder R]
+  [Lean.Grind.OrderedRing R] [DecidableLE R] [DecidableEq I] {log exp : R → R} {s : List Ω} {w : Ω → R}
+  {bit : Ω → I → R} {ref : I → R} {k : Nat} {K H A B D n h t : R} (cfg : G2.Setting log exp s w bit ref k K H A B D n)
+  {L : List (R × List I)} (data : G2.Admissible log s w bit ref k K H A D n h L) (ht : 0 ≤ t)
+  (cut : 2 * G2.constant8 K H A B D * h ≤ t * t) :
+  G2.tailMass s w (fun ω => G2.observe n L (bit ω) - G2.observe n L ref) t ≤
+    2 * exp (-(n * t * t) / (2 * G2.constant8 K H A B D))
+G2.lemma8Polynomial {R I Ω : Type} [Lean.Grind.Field R] [LE R] [LT R] [Std.LawfulOrderLT R] [Std.IsLinearOrder R]
+  [Lean.Grind.OrderedRing R] [DecidableLE R] [DecidableEq I] {log exp : R → R} {s : List Ω} {w : Ω → R}
+  {bit : Ω → I → R} {ref : I → R} {k : Nat} {K H A B D n t : R} (cfg : G2.Setting log exp s w bit ref k K H A B D n)
+  (pos : ∀ (x : R), 0 < exp x) (inv : ∀ (x : R), log (exp x) = x) (batch : List (List (R × List I)))
+  (data : ∀ (L : List (R × List I)), L ∈ batch → G2.Admissible log s w bit ref k K H A D n (t * t * (t * t)) L)
+  {m q b : Nat} {y : R} (hy : 1 ≤ y) (hn : n = G2.powN y (q + 4)) (ht : t * y = 1)
+  (threshold : 2 * G2.constant8 K H A B D ≤ y)
+  (large : 2 * G2.constant8 K H A B D * G2.Marker.num m * G2.Marker.num (q + 4) ≤ y)
+  (poly : 2 * G2.sizeR batch * G2.powN n b ≤ G2.powN n m) : G2.powN n b * G2.failure n t s w bit ref batch ≤ 1
+G2.Chain.identity15 {R I : Type} [Lean.Grind.Field R] [LE R] [LT R] [Std.LawfulOrderLT R] [Std.IsLinearOrder R]
+  [Lean.Grind.OrderedRing R] {log : R → R} {ys : List I} {w : I → R} {a : R} (law : G2.LogLaw log) (ha : 0 < a)
+  (hw : ∀ (y : I), 0 < w y) (steps : List (G2.Chain.Step ys w a)) (count : G2.sizeR steps = a) (N : R)
+  (_positive : 0 < N) (flow : G2.Chain.Flow (fun f => f N) steps) :
+  (log N + G2.addUp steps fun s => s.delta log) =
+    (G2.addUp ys fun y => -(w y * log (w y))) + G2.addUp ys fun y => w y / a * G2.addUp steps fun s => log (s.ρ y)
+G2.Chain.cells15 {R I : Type} [Lean.Grind.Field R] [LE R] [LT R] [Std.LawfulOrderLT R] [Std.IsLinearOrder R]
+  [Lean.Grind.OrderedRing R] {log : R → R} {ys : List I} {w : I → R} {a : R} (law : G2.LogLaw log) (ha : 0 < a)
+  (hw : ∀ (y : I), 0 < w y) (steps : List (G2.Chain.Step ys w a)) (count : G2.sizeR steps = a) (N : R)
+  (positive : 0 < N) (flow : G2.Chain.Flow (fun f => f N) steps) (cell : I → Bool) (t : R → R)
+  (avail :
+    ∀ (s : G2.Chain.Step ys w a), s ∈ steps → ∀ (y : I), s.ρ y = if cell y = true then w y + (1 - w y) * t s.j else 1) :
+  (log N + G2.addUp steps fun s => s.delta log) =
+    (G2.addUp ys fun y => -(w y * log (w y))) +
+      G2.addUp ys fun y => if cell y = true then w y / a * G2.addUp steps fun s => log (w y + (1 - w y) * t s.j) else 0
+G2.Chain.Step.bayes {R I : Type} [Lean.Grind.Field R] [LE R] [LT R] [Std.LawfulOrderLT R] [Std.IsLinearOrder R]
+  [Lean.Grind.OrderedRing R] {log : R → R} {ys : List I} {w : I → R} {a : R} (s : G2.Chain.Step ys w a)
+  (law : G2.LogLaw log) (ha : 0 < a) (hw : ∀ (y : I), 0 < w y) (y : I) (h : Fin s.mSize) (hp : 0 < s.P y h) :
+  0 < s.Q y h ∧ log (s.P y h / s.Q y h) = log (s.extend y h) - log (s.count h) + (log (s.ρ y) - log (w y))
+G2.Chain.Example.twoFlow : G2.Chain.Flow (fun f => f 2) [G2.Chain.Example.two]
+G2.History.tests {R I Ω : Type} [Lean.Grind.Field R] [LE R] [LT R] [Std.LawfulOrderLT R] [Std.IsLinearOrder R]
+  [Lean.Grind.OrderedRing R] {sol : List Ω} {w : Ω → R} {bit : Ω → I → R} {i : I} {a r : R} [DecidableLE R]
+  (h : G2.History sol w bit i a r) {k : Nat} {B : R} (hn : G2.addUp sol w = 1) (hv : 0 < G2.joint sol w bit [i])
+  (ha : 2 ≤ a) (hr : a ≤ 3 * r) (hr' : r < a) (hk : 6 * G2.Marker.num k ≤ a) (hB : 0 ≤ B)
+  (hβ : 1 ≤ B * G2.Marker.beta k) : G2.Tests (G2.joint sol w bit) i k B h.states (h.dist true) (h.dist false)
+G2.Marker.owner_tests {R I O H Ω : Type} [Lean.Grind.Field R] [LE R] [LT R] [Std.LawfulOrderLT R] [Std.IsLinearOrder R]
+  [Lean.Grind.OrderedRing R] {a r : R} [DecidableEq O] {sol : List Ω} {w : Ω → R} {bit : Ω → I → R}
+  (ord : Ω → G2.Marker.Stage O H a r) (slot : Ω → I → O) (i : I) (d : List I) (hn : G2.addUp sol w = 1)
+  (hv : 0 < G2.joint sol w bit [i]) (ha : 2 ≤ a) (hr : a ≤ 3 * r) (hr' : r < a) {b : Nat} (hb : 6 * G2.Marker.num b ≤ a)
+  (hk : d.length ≤ b) (hd : (i :: d).Nodup)
+  (inj : ∀ (ω : Ω) (x y : I), x ≠ i → y ≠ i → bit ω x ≠ 0 → bit ω y ≠ 0 → slot ω x = slot ω y → x = y) :
+  G2.Marker.beta b ≤ G2.Marker.factor a r d.length ∧
+    G2.Marker.factor a r d.length * G2.joint sol w bit (i :: d) =
+        G2.joint sol w bit [i] * G2.Marker.Stage.condEvent sol w bit ord slot i d true ∧
+      G2.Marker.factor a r d.length * G2.joint sol w bit d = G2.Marker.Stage.condEvent sol w bit ord slot i d false
+G2.eventKL {R I : Type} [Lean.Grind.Field R] [LE R] [LT R] [Std.LawfulOrderLT R] [Std.IsLinearOrder R]
+  [Lean.Grind.OrderedRing R] {log : R → R} (law : G2.LogLaw log) (s : List I) (p q : I → R) (E : I → Bool)
+  (hp : ∀ (i : I), 0 ≤ p i) (hq : ∀ (i : I), 0 ≤ q i) (hs : ∀ (i : I), 0 < p i → 0 < q i) (hP : G2.addUp s p = 1)
+  (hQ : G2.addUp s q = 1) : (G2.event s p E - G2.event s q E) * (G2.event s p E - G2.event s q E) ≤ G2.kl log s p q
+G2.infoBound {R : Type} [Lean.Grind.Field R] [LE R] [LT R] [Std.LawfulOrderLT R] [Std.IsLinearOrder R]
+  [Lean.Grind.OrderedRing R] {log : R → R} (law : G2.LogLaw log) {x y : R} (hx : 0 ≤ x) (hX : x ≤ 1) (hy : 0 < y)
+  (hY : y ≤ 1) : (x - y) * (x - y) ≤ 4 * G2.info log x y
+G2.localCost {R I : Type} [Lean.Grind.Field R] [LE R] [LT R] [Std.LawfulOrderLT R] [Std.IsLinearOrder R]
+  [Lean.Grind.OrderedRing R] {log : R → R} (law : G2.LogLaw log) {V : List I → R} {idx : List I} {k : Nat} {B total : R}
+  {ref : I → R} (fund : G2.Funded log V ref idx k B total) (h01 : ∀ (D : List I), 0 ≤ V D ∧ V D ≤ 1)
+  (head : ∀ (i : I) (D : List I), V (i :: D) ≤ V [i]) (href : ∀ (i : I), 0 < ref i ∧ ref i ≤ 1) (hb : 1 ≤ B) :
+  ∃ b, G2.LocalSq V ref b idx k ∧ (∀ (i : I), i ∈ idx → 0 ≤ b i) ∧ G2.addUp idx b ≤ 8 * B * B * total
+G2.conditional8 {R I Ω : Type} [Lean.Grind.Field R] [LE R] [LT R] [Std.LawfulOrderLT R] [Std.IsLinearOrder R]
+  [Lean.Grind.OrderedRing R] [DecidableLE R] [DecidableEq I] {L : List (R × List I)} {idx : List I} {k : Nat}
+  {log : R → R} (law : G2.LogLaw log) {ref : I → R} {s : List Ω} {w : Ω → R} {bit : Ω → I → R} {n t K H A B D v : R}
+  (sp : G2.Sparse L idx k K H) (hs : G2.sizeR idx ≤ A * n) (hK : 0 < K) (hH : 0 < H) (hA : 0 < A) (hB : 1 ≤ B)
+  (hn : 0 < n) (ht : 0 ≤ t) (hw : ∀ (ω : Ω), 0 ≤ w ω) (hone : G2.addUp s w = 1)
+  (hbit : ∀ (ω : Ω) (i : I), bit ω i = 0 ∨ bit ω i = 1) (href : ∀ (i : I), 0 < ref i ∧ ref i ≤ 1)
+  (st : G2.Middle log (G2.joint s w bit) ref idx k B (D * v))
+  (dev :
+    (∀ (ω : Ω), ω ∈ s → t ≤ G2.observe n L (bit ω) - G2.observe n L ref) ∨
+      ∀ (ω : Ω), ω ∈ s → t ≤ G2.observe n L ref - G2.observe n L (bit ω)) :
+  n * t * t ≤ G2.constant8 K H A B D * v
+G2.selectStage {R I : Type} [Lean.Grind.Field R] [LE R] [LT R] [Std.LawfulOrderLT R] [Std.IsLinearOrder R]
+  [Lean.Grind.OrderedRing R] {log : R → R} {V : List I → R} {ref : I → R} {idx : List I} {k : Nat} {B budget : R}
+  (st : G2.Middle log V ref idx k B budget) : G2.Funded log V ref idx k B (6 * budget)
+G2.Queens.witness (n : Nat) (hn : 4 ≤ n) :
+  (∀ (i j : Nat), 15 ≤ G2.Queens.weight n i j ∧ G2.Queens.weight n i j ≤ 17) ∧
+    (∀ (i : Nat),
+        G2.Queens.total n (G2.Queens.weight n i) = 16 * ↑n ∧
+          (G2.Queens.total n fun j => G2.Queens.weight n j i) = 16 * ↑n) ∧
+      ∀ (h : Nat),
+        h ≤ n →
+          ∀ (b c : Bool),
+            (2 *
+                G2.Queens.total (n - h) fun i =>
+                  have x := if b = true then i + h else i;
+                  have y := if b = true then i else i + h;
+                  G2.Queens.weight n x (if c = true then n - 1 - y else y)) ≤
+              31 * ↑n
+G2.Queens.diagonalClass (n : Nat) (hn : 4 ≤ n) (c : Bool) (l : Int)
+  (nonempty : ∃ x y, x < n ∧ y < n ∧ G2.Queens.label c x y = l) :
+  ∃ h b,
+    h < n ∧
+      (∀ (x y : Nat), x < n ∧ y < n ∧ G2.Queens.label c x y = l ↔ ∃ i, i < n - h ∧ G2.Queens.along n h i b c = (x, y)) ∧
+        (∀ (i j : Nat), i < n - h → j < n - h → G2.Queens.along n h i b c = G2.Queens.along n h j b c → i = j) ∧
+          (2 *
+              G2.Queens.total (n - h) fun i =>
+                G2.Queens.weight n (G2.Queens.along n h i b c).fst (G2.Queens.along n h i b c).snd) ≤
+            31 * ↑n
+G2.Example.zeroFamily {R : Type} [Lean.Grind.Field R] [LE R] [LT R] [Std.LawfulOrderLT R] [Std.IsLinearOrder R]
+  [Lean.Grind.OrderedRing R] (log : R → R) (law : G2.LogLaw log) :
+  G2.OnFamilies log [()] (fun x => 1) (fun x x_1 => 0) (fun x => 1) [true] 1 1 1 1
+G2.Example.supportTest {R : Type} [Lean.Grind.Field R] [LE R] [LT R] [Std.LawfulOrderLT R] [Std.IsLinearOrder R]
+  [Lean.Grind.OrderedRing R] (log : R → R) (law : G2.LogLaw log) (u : R) (hu : 0 < u) (hv : u < 1) :
+  (G2.event [0, 1, 2] G2.Example.pT G2.Example.eT - G2.event [0, 1, 2] (G2.Example.mix u) G2.Example.eT) *
+      (G2.event [0, 1, 2] G2.Example.pT G2.Example.eT - G2.event [0, 1, 2] (G2.Example.mix u) G2.Example.eT) ≤
+    G2.kl log [0, 1, 2] G2.Example.pT (G2.Example.mix u)
+G2.Example.repeatedCheck :
+  G2.occ G2.Example.repeated true = 4 ∧
+    G2.tailMass [false, true] (fun x => 1 / 2)
+        (fun x =>
+          (G2.observe 4 G2.Example.repeated fun x_1 => if x = true then 1 else 0) -
+            G2.observe 4 G2.Example.repeated fun x => 1 / 2)
+        (1 / 2) =
+      1
+G2.Marker.Example.test : G2.Marker.Example.p true = 1 / 2 ∧ G2.Marker.Example.p false = 1 / 4

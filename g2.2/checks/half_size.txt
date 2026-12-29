@@ -1,0 +1,44 @@
+All proper 4 by 4 partitions into pairs, modulo colour names only
+partitions 41409 centered matrices 17487 distinct determinants 35 distinct (determinant,count) pairs 49
+range of Gamma 1/4 21609/65536
+range of Q 8 16
+same Gamma 9/32 Q 8 pairs of 0-based row-major cell indices ((0, 5), (1, 4), (2, 7), (3, 6), (8, 14), (9, 15), (10, 12), (11, 13))
+same Gamma 9/32 Q 14 pairs of 0-based row-major cell indices ((0, 5), (1, 4), (2, 7), (3, 8), (6, 13), (9, 12), (10, 15), (11, 14))
+1/4 Q:multiplicity 16:9
+35/128 Q:multiplicity 12:144
+9/32 Q:multiplicity 8:36 12:72 14:288
+289/1024 Q:multiplicity 12:216
+147/512 Q:multiplicity 8:72 10:144 12:288
+1189/4096 Q:multiplicity 11:1728
+2425/8192 Q:multiplicity 10:1152
+4851/16384 Q:multiplicity 10:576
+19/64 Q:multiplicity 10:2304
+4865/16384 Q:multiplicity 10:1152
+609/2048 Q:multiplicity 11:1152
+4879/16384 Q:multiplicity 10:1152
+153/512 Q:multiplicity 8:864 10:864 12:576
+1225/4096 Q:multiplicity 9:288
+19695/65536 Q:multiplicity 10:1152
+2499/8192 Q:multiplicity 8:288
+10017/32768 Q:multiplicity 8:1152 9:1152 10:1152
+5019/16384 Q:multiplicity 10:1152
+10043/32768 Q:multiplicity 8:1152 10:1152
+10045/32768 Q:multiplicity 9:576
+629/2048 Q:multiplicity 10:2304
+315/1024 Q:multiplicity 10:288 12:288
+2535/8192 Q:multiplicity 8:576 9:576
+324675/1048576 Q:multiplicity 9:576
+82159/262144 Q:multiplicity 8:1152
+5145/16384 Q:multiplicity 8:288 10:288
+329371/1048576 Q:multiplicity 9:2304
+10311/32768 Q:multiplicity 9:1152
+330091/1048576 Q:multiplicity 9:1152
+2583/8192 Q:multiplicity 8:1152 10:1152
+81/256 Q:multiplicity 8:144 12:180
+334035/1048576 Q:multiplicity 9:2304
+83521/262144 Q:multiplicity 8:2304
+84525/262144 Q:multiplicity 8:1152
+21609/65536 Q:multiplicity 8:72
+cyclic splits 2 samples 4 mean trace(T^2) 1/2
+cyclic splits 4 samples 1296 mean trace(T^2) 1/3
+PASS parity through 16 and pairs for orders 4, 8, 12, 16
