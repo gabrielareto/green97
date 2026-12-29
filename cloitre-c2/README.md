@@ -1,9 +1,10 @@
 # A doubling test for Cloitre's strong queens conjecture
 
-**C2 · 29 December 2026 · Proof proposal with partial Lean verification**
-Gabriel Arellano, project contact. Primarily AI-generated. No part has been checked and understood by a human at the time of submission.
+**C2** · [Hexagon 2612.11386v1](https://hexagonmath.org/2612.11386v1) · Published 29 December 2026 · Proof proposal with partial Lean verification
 
-Hexagon submission `2612.11386` · [Read the 12-page note](Cloitre_C2.pdf) · [TeX](main.tex) · [Hexagon source archive](Cloitre_C2_Hexagon.zip) · [Lean guide](anc/README.md) · [Attribution](#technical-contribution-record)
+Gabriel Arellano is the listed contributor and project contact. The text is primarily AI-generated. At submission, no part had been checked and understood by a human.
+
+[Read the 12-page note](Cloitre_C2.pdf) · [TeX](main.tex) · [Submitted source ZIP](Cloitre_C2_Hexagon.zip) · [Lean guide](anc/README.md) · [Attribution](#technical-contribution-record) · [Publication and licence](#source-and-licence)
 
 Cloitre's strong conjecture for [OEIS A000170](https://oeis.org/A000170) would force a ratio at board sizes $n$ and $2n$ to tend to one. The proposed disproof gives
 
@@ -39,7 +40,7 @@ sha256sum -c SHA256SUMS
 (cd tests && bash run.sh)
 ```
 
-- [Build record](build.txt) covers the exact [source archive](Cloitre_C2_Hexagon.zip). Extract that ZIP separately. Run `pdflatex -no-shell-escape -halt-on-error main.tex` three times from its root. The locally reproduced PDF matched the supplied original byte for byte. The [build record](build.txt) gives the time settings for this local comparison. Different TeX versions or build timestamps can change PDF bytes.
+- [Build record](build.txt) covers the exact [source archive](Cloitre_C2_Hexagon.zip). Extract that ZIP separately. Run `pdflatex -no-shell-escape -halt-on-error main.tex` three times from its root. The locally reproduced PDF matched the [repository PDF](Cloitre_C2.pdf) byte for byte with the recorded time settings. Different TeX versions or build timestamps can change PDF bytes.
 - [Lean record](anc/verification.log) covers 26 selected roots and their dependencies. Six direct checkers accepted the exported terms. The two sandboxed Lake invocations failed during sandbox setup. The direct runs succeeded without that isolation. See [the build guide](anc/README.md) for executable names and scope. No exact-target comparison was run. The local build and replay took about 30 s with the tools already installed.
 - [Test record](tests.log) used Python 3.12.16, NumPy 2.3.5 and SymPy 1.14.0, about 24 s locally. Exact tests include n = 4 through 9 by enumeration, n = 1 through 20 for the lift, n = 4 through 12 for the projections, and 112 choices on five rational arrays. Forty leading terms were individually nonzero. Weighted means vanished on all five arrays. Dropping the square-mass correction broke each cancellation. Both exact minor checks detected omission of the shift correction.
 - The 4,758 floating-point choices on 16 states include the 3,878 choices in the eight ordinary states. Their totals must not be added. Synthetic tests include extra isolated labels. Finite tests can find errors and do not establish uniformity or asymptotic estimates. Timing excludes research and environment setup. Total model usage and financial cost were unavailable.
@@ -58,8 +59,10 @@ sha256sum -c SHA256SUMS
 
 ## Source and licence
 
-Hexagon received C2 on 29 December 2026 at 16:41 UTC under identifier `2612.11386`. Its returned upload matched [the archive in the original C2 commit](https://github.com/gabrielareto/green97/blob/cf6d4f463c61ad797d553b8d3b67826ce7291ddd/cloitre-c2/Cloitre_C2_Hexagon.zip) byte for byte. The archive SHA-256 is `0e35f531d207787187953dd2efd0de99f65c61810afc90582e543fb7b6db9f87`.
+**Citation.** Gabriel Arellano (contributor), *A doubling test for Cloitre's strong queens conjecture*. [Hexagon 2612.11386v1](https://hexagonmath.org/2612.11386v1), 29 December 2026.
 
-The [Hexagon upload](Cloitre_C2_Hexagon.zip) contains the manuscript source, eleven Lean files, the three Lake and toolchain files, a formalization map and a verification log. The reading guide, shell scripts, list of proof roots, numerical and exact tests and their logs are provided in this GitHub directory. See [SHA256SUMS](SHA256SUMS) for the file checksums.
+[Hexagon](https://hexagonmath.org/about) publishes the ancillary files without checking the proofs. The [Lean guide](anc/README.md) describes the local checks. The ZIP returned by Hexagon matched [the archive in the original C2 commit](https://github.com/gabrielareto/green97/blob/cf6d4f463c61ad797d553b8d3b67826ce7291ddd/cloitre-c2/Cloitre_C2_Hexagon.zip) byte for byte. The archive SHA-256 is `0e35f531d207787187953dd2efd0de99f65c61810afc90582e543fb7b6db9f87`.
 
-The materials in this C2 directory are distributed under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). This notice applies to C2 only. Please credit Gabriel Arellano as project contact, cite *A doubling test for Cloitre's strong queens conjecture*, include the source and licence links, and indicate any changes. Retain the AI and prior-work disclosures when describing the provenance. [Sums.lean](anc/Sums.lean) adapts the G2.2 [finite sums](../g2.2/formal/G2/Base.lean), and [audit.sh](anc/audit.sh) adapts the export checks in [verify.py](../g2.2/formal/verify.py). G2.2 is available as [Hexagon 2612.11312v1](https://hexagonmath.org/2612.11312v1).
+The [submitted archive](Cloitre_C2_Hexagon.zip) contains the manuscript source, eleven Lean files, the three Lake and toolchain files, a formalization map and a verification log. The reading guide, shell scripts, list of proof roots, numerical and exact tests and their logs are provided in this GitHub directory. See [SHA256SUMS](SHA256SUMS) for the file checksums.
+
+The C2 deposit and this GitHub directory are licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). Please credit Gabriel Arellano as project contact, cite *A doubling test for Cloitre's strong queens conjecture*, include the source and licence links, and indicate any changes. Retain the AI and prior-work disclosures when describing the provenance. [Sums.lean](anc/Sums.lean) adapts the G2.2 [finite sums](../g2.2/formal/G2/Base.lean), and [audit.sh](anc/audit.sh) adapts the export checks in [verify.py](../g2.2/formal/verify.py). G2.2 is available as [Hexagon 2612.11312v1](https://hexagonmath.org/2612.11312v1).

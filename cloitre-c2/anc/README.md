@@ -1,5 +1,7 @@
 # C2 · Selected Lean proofs
 
+Supplement to [*A doubling test for Cloitre's strong queens conjecture*, Hexagon 2612.11386v1](https://hexagonmath.org/2612.11386v1), published 29 December 2026. See the [companion guide](../README.md) for reproduction, attribution and [licence](../README.md#source-and-licence).
+
 Read the definitions and hypotheses of [C2.composite](Cloitre.lean), [C2.localDrift](Centered.lean) and [the scope map](formalization.yaml) first. These are conditional statements. C2 is not a formal proof about the actual number of placements.
 
 ## Build and verification
@@ -20,7 +22,7 @@ The separate sandboxed Lake checks could not start here. The project command hit
 | pp. 6–7 | [Centered.lean](Centered.lean) obtains unit response from the axis equations, exact mean zero and the drift bound given the three expansions with bounded residuals. The correspondence between separate finite lemmas and the analytic expansions is supplied in the manuscript. |
 | pp. 1, 3–4, 11 | [Bridge.lean](Bridge.lean) treats the positive-base equivalent and two prior local tests. [Cloitre.lean](Cloitre.lean) checks the predicate on Fin n and combines the scalar gain and contradiction. The parameters Q, fac, T, f are field-valued sequences. T and f stand for the two factorial-normalised logarithms, not raw counts. The argument uses a conservative eventual log gap of 1/60. Real logarithm facts, positivity, projection, counting and duplication estimates are supplied as assumptions. |
 
-No source file imports a conjecture with an unfinished proof. The actual asymptotic, the anchored count, probability estimates and external permanent theorem have not been formally discharged.
+No source file imports a conjecture with an unfinished proof. The proof for the actual queen count still requires the analytic estimates, probability bounds and external permanent theorem stated in the manuscript.
 
 ## Contributions
 

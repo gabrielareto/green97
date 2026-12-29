@@ -1,12 +1,16 @@
 # Green 97 · G2.2
 
-**29 December 2026 · Public research draft · No Hexagon, OEIS or Left to Solve submission by this project**
+**A deletion argument for counting permutations with extra exclusions**
 
-[Read the 32-page note](Green97_G2_2.pdf) · [Hexagon upload ZIP](Green97_G2_2_Hexagon.zip) · [Lean download](Green97_G2_2_Lean.zip) · [Inspect the formal targets](formal/Targets.lean) · [Inspect the checked assumptions](logs/lean437/statements.txt) · [Reproduce the evidence](#reproduction) · [Prepare a deposit](#hexagon-handoff)
+[Hexagon 2612.11312v1](https://hexagonmath.org/2612.11312v1) · Published 29 December 2026 · Proof proposal with partial Lean verification
+
+Gabriel Arellano is the listed contributor and project contact. The text is primarily AI-generated. At submission, no part had been checked and understood by a human.
+
+[Read the 32-page note](Green97_G2_2.pdf) · [Submitted source ZIP](Green97_G2_2_Hexagon.zip) · [Lean download](Green97_G2_2_Lean.zip) · [Formal targets](formal/Targets.lean) · [Assumptions](logs/lean437/statements.txt) · [Reproduction](#reproduction) · [Publication details](#hexagon-publication)
 
 **Scope.** The claim concerns a fixed number of extra labels. The ordinary board is the case $d=2$. The manuscript presents a proof proposal. Both targeted AI audits found the revised arguments consistent with their hypotheses. The primary value, if correct, is the relative count for the whole fixed-label class and the separation between coarse counting and precise transfer. It does not certify the full proof, priority, or anyone’s personal level of understanding. See the [formal target and remaining obligations](#ordinary-queens-and-left-to-solve), [sequence evidence](#sequence-evidence) and [contribution statement](#standalone-technical-contribution-and-authorship-statement). The [computational snapshot](https://github.com/gabrielareto/green97/tree/877ca73498198ac30a303079517bd434b87ef5d8/g2.2) is fixed independently of the typeset note.
 
-**Changes since 26 December.** The mathematical proposal in §§1–14 is unchanged. [Page 30](Green97_G2_2.pdf#page=30) gives the single-board answer, finite error implication and comparison with three other proposals. [Page 31](Green97_G2_2.pdf#page=31) records the contributions. The 15 new Lean declarations concern the ordinary board and the scalar conclusion. No result on the separate prefactor conjecture is claimed.
+**Changes since 26 December.** The mathematical proposal in §§1–14 is unchanged. [Page 30](Green97_G2_2.pdf#page=30) gives the single-board answer, finite error implication and comparison with three other proposals. [Page 31](Green97_G2_2.pdf#page=31) records the contributions. The 15 new Lean declarations concern the ordinary board and the scalar conclusion. G2.2 makes no claim about Cloitre’s unit prefactor. The separate [C2 preprint, Hexagon 2612.11386v1](https://hexagonmath.org/2612.11386v1), uses a one-sided count for that problem. Its [tests and Lean proofs](../cloitre-c2/) are available separately.
 
 ## What survives each dependency
 
@@ -109,43 +113,27 @@ The output directory must be new. No Mathlib download is required. With [Lean v4
 
 No proof-count percentage is meaningful. The new upper bound has no count-lower-bound hypothesis. It still assumes the stage-average inequality. The 141 earlier named declarations and 30 additions from 26 December (23 budget results, 6 matrix results and one restatement) are included. The new 15 consist of 7 ordinary-board, 4 scalar-limit and 4 error-bound theorems. The earlier v0.4 queens package has different targets and is excluded from that number.
 
-## Hexagon handoff
+<a name="hexagon-handoff"></a>
 
-**Upload [Green97_G2_2_Hexagon.zip](Green97_G2_2_Hexagon.zip) once.** The root contains `main.tex` with the bibliography included. The `anc/` directory contains 19 Lean modules, the three Lake and toolchain files, a statement map, a Python verifier and a verification log. The [local build record](logs/tex.txt) gives the checksums and byte counts. The PDF, the separate Lean archive and the full evidence packet are for reading or reproduction. Keep them out of the upload.
+## Hexagon publication
 
-The [live submission form](https://hexagonmath.org/submit), sections 01–05, was inspected on 29 December 2026. No declarations, uploads or deposit were made. [Hexagon Mathematics Foundation, *About Hexagon*, Depositing a work, Submission limits and Submission terms](https://hexagonmath.org/about) specifies pdfLaTeX, public ancillary Lean files without platform verification, and the responsibility of contributors. [AGMAI, *Responsible Release of AI-Generated Mathematics*, 29 September 2026, §§1–3](https://agmai.org/general-sep29/) is a benchmark for this personal research project. Complete model telemetry, cleared transcripts and a scholarly archival identifier are unavailable. No certification is implied.
+**Citation.** Gabriel Arellano (contributor), *A deletion argument for counting permutations with extra exclusions*. [Hexagon 2612.11312v1](https://hexagonmath.org/2612.11312v1), 29 December 2026.
 
-### Proposed metadata
+**Scope and attribution.** Section 5 identifies the external permanent estimate. Sections 6–8 separate the entropy estimate and the two probability laws. [Page 30](Green97_G2_2.pdf#page=30) gives the ordinary-board specialization and the limits of the Lean results. [Page 31](Green97_G2_2.pdf#page=31) and the [technical contribution statement](#standalone-technical-contribution-and-authorship-statement) distinguish the human modelling and audit choices from the AI-generated mathematics, code and prose. Neither the [moderation process](https://hexagonmath.org/about) nor the conditional Lean results establish the full asymptotic.
 
-**Title**
+**Licence.** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) covers all files in the G2.2 Hexagon deposit, including the Lean supplement. This notice does not extend that licence to additional repository materials. The [formalization metadata](formal/formalization.yaml) in the original package defers to the licence on the published record.
 
-A deletion argument for counting permutations with extra exclusions
+**Source and verification.** The [submitted archive](Green97_G2_2_Hexagon.zip) contains `main.tex` with its bibliography and an `anc/` directory with 19 Lean modules, the three Lake and toolchain files, a statement map, a Python verifier and a verification log. The [local build record](logs/tex.txt) documents the pre-submission test. Its “no live deposit” label describes that test. The [published record](https://hexagonmath.org/2612.11312v1) gives the final status. The [separate Lean archive](Green97_G2_2_Lean.zip) and [computational snapshot](https://github.com/gabrielareto/green97/tree/877ca73498198ac30a303079517bd434b87ef5d8/g2.2) support reproduction.
 
-**Abstract**
+The project used [AGMAI, *Responsible Release of AI-Generated Mathematics*, 29 September 2026, §§1–3](https://agmai.org/general-sep29/) as guidance. Complete model telemetry and cleared transcripts are unavailable. The [run record](#run-record-and-access-limits) describes the evidence retained.
 
-We propose a relative asymptotic for the number of rainbow perfect matchings on a complete bipartite graph when each edge carries a fixed number of extra labels. The hypotheses are linearity of the incidence system and a doubly stochastic witness with uniform entry and vacancy margins. The formula combines balanced weights, a shifted determinant and a quadratic correction. The proposed proof compares predictions after deleting one cell and controls prefixes under both an auxiliary law and a uniformly ordered solution. A simpler auxiliary law yields a logarithmic estimate without a permanent asymptotic. The relative estimate uses a uniform permanent theorem of Divoux and Wang. Applications include ordinary nonattacking queens. Separate determinant bounds distinguish colourings with identical colour-class sizes. Lean checks selected statements, including a conditional relative limit. No complete formal proof or independent human verification is recorded.
-
-| Field | Proposed value or action |
-|---|---|
-| Subjects | math.CO (primary), math.PR (cross-list). [MSC2020, pp. 11–12](https://msc2020.org/MSC_2020.pdf#page=11) 05A16 (asymptotic enumeration) and 05C30 (enumeration in graph theory). |
-| Tags | rainbow perfect matchings, asymptotic enumeration, n-queens, entropy, permanents |
-| Author comments | G2.2, 29 December 2026. A proof proposal. Section 5 identifies the external permanent input. Sections 6–8 separate the entropy estimate and the two probability laws. Page 30 gives the ordinary-board specialization and the exact boundary of the new Lean results. Page 31 records contributions. Reproduction materials are pinned at https://github.com/gabrielareto/green97/tree/877ca73498198ac30a303079517bd434b87ef5d8/g2.2 |
-| Origin and tools | Primarily AI-generated. OpenAI ChatGPT and Codex, Lean 4, Nanoda, Python with NumPy, SciPy and SymPy, and GNU C++. Do not guess missing model identifiers. |
-| Provenance | Use the [standalone statement](#standalone-technical-contribution-and-authorship-statement). The technical disclosure also appears before the references. No private prompts, correspondence or unpublished third-party material are part of this deposit. |
-| Formalization | Partial Lean sources in `anc/`. The four named external formalization services have no project record asserted here. Leave service identifiers and arXiv identifier empty. |
-
-### What the depositor must decide
-
-1. Confirm the named contributor, associated ORCID, authority, permission and willingness to take responsibility for the deposit. Gabriel Arellano appears on the note as project contact. AI systems cannot be listed as contributors. This package makes no decision about publication authorship.
-2. Select the honest level of human checking **and** understanding. The form distinguishes all, some and none. Modelling decisions and AI audits alone cannot determine this answer. There is no basis in this record for “all”.
-3. Review the intellectual declarations about correctness, mathematical interest and good-faith attribution. Check the right to distribute every file. Select one licence for the whole deposit, including Lean and the verifier. The project has not chosen one. Hexagon receives continuing distribution rights and public records can persist after withdrawal. Defer if any declaration is unsupported.
-4. After processing, inspect the rendered abstract, title, contributor order, subject codes, supplement, formula (2), pp. 30–32 and links. Confirm the final version separately. After moderation verify the public ID and downloadable source. Moderation is a dissemination decision. No unsolicited requests for review are planned.
+### Rebuild the deposited version
 
 For local reproduction unpack the source ZIP into an empty directory and run `pdflatex -no-shell-escape -halt-on-error -interaction=nonstopmode main.tex` three times there. A normal TeX Live installation with Latin Modern, AMS packages, mathtools, microtype, booktabs, xcolor, fancyhdr, geometry and hyperref suffices. For the formal supplement use `cd anc`, `lake build` and `python3 -B verify.py --out ../fresh` with the pinned tools. Source-only reproduction of the PDF also works. Binary output may vary with the installed build.
 
 ## Ordinary queens and Left to Solve
 
-**Hold the PR.** Snapshot on 29 December 2026. [Left to Solve's live target](https://lefttosolve.com/p/Green97.green_97) and [assignment status](https://lefttosolve.com/p/Green97.green_97/agent.txt) report that Lean accepted @kent234535's proof with Codex in [PR 379991](https://github.com/lefttosolve2/open-math-agents/pull/379991), merged 26 December UTC. [Issue 381709](https://github.com/lefttosolve2/open-math-agents/issues/381709) questions whether that exact answer estimates growth. Two comments supported the objection by 28 December. The objection is open, with no reversal seen. [PR 261982](https://github.com/lefttosolve2/open-math-agents/pull/261982#issuecomment-8106775403) closed after a length comparison. [Issue 263709](https://github.com/lefttosolve2/open-math-agents/issues/263709) concerns a size allowance for RiverMint78.
+**No Green 97 PR from this project.** Snapshot on 29 December 2026. [Left to Solve's live target](https://lefttosolve.com/p/Green97.green_97) and [assignment status](https://lefttosolve.com/p/Green97.green_97/agent.txt) report that Lean accepted @kent234535's proof with Codex in [PR 379991](https://github.com/lefttosolve2/open-math-agents/pull/379991), merged 26 December UTC. [Issue 381709](https://github.com/lefttosolve2/open-math-agents/issues/381709) questions whether that exact answer estimates growth. Two comments supported the objection by 28 December. The objection is open, with no reversal seen. [PR 261982](https://github.com/lefttosolve2/open-math-agents/pull/261982#issuecomment-8106775403) closed after a length comparison. [Issue 263709](https://github.com/lefttosolve2/open-math-agents/issues/263709) concerns a size allowance for RiverMint78.
 
 The [official protocol](https://lefttosolve.com/join.txt) at lines 96–129 applies across contributors when an open PR to main adds or changes the exact same proof path. The default is to skip that target, subject to specific exceptions. Line 657 separately concerns duplicates by one contributor. Of seven related open PRs located by title, none changed `proofs/Green97.green_97.lean`. That search could miss an unusual title. For an already merged proof the governing rule is different. Lines 411–426 and 594–601 require a legitimate explicit answer and a replacement at least 5% and 20 normalized characters shorter. The first solver retains credit. A longer analytic approach has no ordinary replacement route here.
 
@@ -171,7 +159,7 @@ Reconsider only if the target or an appropriate separate statement becomes avail
 
 [OEIS A000170](https://oeis.org/A000170) is indexed from zero. [Revision 340](https://github.com/oeis/oeisdata/blob/539e9c691cf8155b3c1aee211f57bd15f6acab75/seq/A000/A000170.seq) lists values through 30. [Direct exact calculations](checks/ordinary.txt) cover 0–9 and agree with this prefix. The two comparison algorithms use different representations. Larger counts in §11 are reference inputs. No new term is asserted. Keep the §9.3 paired-board examples separate from this sequence. A relative asymptotic with no effective integer error bound supplies no new exact value by rounding.
 
-No submission is proposed. Recheck the entry, history, pending edits and [OEIS AI guidance](https://oeis.org/wiki/Use_of_AI_for_OEIS_Submissions) before any later change. The contributor would need to understand and verify the submitted content personally and write the final comments. This is a research record, without OEIS submission prose.
+No OEIS submission is proposed. Recheck the entry, history, pending edits and [OEIS AI guidance](https://oeis.org/wiki/Use_of_AI_for_OEIS_Submissions) before any later change. The contributor would need to understand and verify the submitted content personally and write the final comments. This is a research record, without OEIS submission prose.
 
 ## Provenance and technical contribution record
 
