@@ -1,0 +1,4 @@
+Hexagon source check, C2. ZIP 42676 bytes. Expanded 118669 bytes. 16 ancillary files.
+Extracted in an empty directory. Three pdfLaTeX passes with shell escape disabled. No missing characters, overflow, underflow, LaTeX or package warnings on final pass. 12 pages.
+The local PDF matches the review PDF byte for byte with SOURCE_DATE_EPOCH=1798545600 and FORCE_SOURCE_DATE=1.
+This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian) (preloaded format=pdflatex 2026.12.26)  29 DEC 2026 12:00

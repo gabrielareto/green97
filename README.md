@@ -1,6 +1,13 @@
 # Green 97 · Counting permutations with extra exclusions
 
-**G2.2 · 29 December 2026 · Research draft with a proposed proof.**  
+**[C2 · A doubling test for Cloitre's strong queens conjecture](cloitre-c2/)**
+[Read the note](cloitre-c2/Cloitre_C2.pdf) · [Lean proofs and scope](cloitre-c2/anc/README.md) · [Tests and technical contributions](cloitre-c2/README.md#technical-contribution-record)
+
+C2 proposes a disproof of the unit-prefactor equivalent for [OEIS A000170](https://oeis.org/A000170) without estimating the exponential rate. It needs a one-sided counting bound. The Lean proofs are partial and no part of C2 has been checked and understood by a human at submission. The [CC BY 4.0 licence](cloitre-c2/README.md#source-and-licence) applies to the C2 directory.
+
+## General counting proposal
+
+**G2.2 · 29 December 2026 · Research draft with a proposed proof.**
 The mathematical argument is substantially AI-generated. A complete Lean proof and independent human verification remain open. Gabriel Arellano is the project contact.
 
 [Read the 32-page note](g2.2/Green97_G2_2.pdf) · [Browse the source](g2.2/main.tex) · [Audit and reproduce](g2.2/README.md) · [Technical contributions](g2.2/README.md#provenance-and-technical-contribution-record)
@@ -33,5 +40,6 @@ Arellano’s modelling and test choices do not establish authorship of the deter
 
 ## Versions
 
-- [G2.2](g2.2/) holds the current manuscript, programs, formal work and evidence. No Hexagon or OEIS deposit is claimed.
+- [C2](cloitre-c2/) is the separate proof proposal for Cloitre’s strong conjecture.
+- [G2.2](g2.2/) holds the current manuscript, programs, formal work and evidence. [Hexagon 2612.11312v1](https://hexagonmath.org/2612.11312v1) is the G2.2 record. The linked G2.2 handoff describes its pre-deposit state.
 - [G2.0 at 18cc95a](https://github.com/gabrielareto/green97/tree/18cc95acd269873ef9c8845834b258024a594aeb) preserves the 26 December version. The original top-level PDFs, `paper/`, `checks/`, `evidence/` and `CONTRIBUTIONS.md` remain at their historical paths to keep links working. Use the materials under `g2.2/` for the current claims.

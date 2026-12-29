@@ -1,0 +1,361 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\ifdefined\pdfmapfile\pdfmapfile{+lm.map}\fi
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,booktabs,xcolor,fancyhdr}
+\definecolor{sea}{HTML}{006660}
+\definecolor{ink}{HTML}{152C3B}
+\definecolor{light}{HTML}{EAF4F1}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea]{hyperref}
+\hypersetup{pdftitle={A doubling test for Cloitre's strong queens conjecture},pdfsubject={Proof proposal C2. Partial formal verification.}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{sea}ORDINARY QUEENS\quad / \quad A000170}
+\fancyhead[R]{\small\sffamily\color{ink}Cloitre's strong conjecture\quad / \quad C2}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Proof proposal \enspace / \enspace 29 December 2026}
+\fancyfoot[R]{\small\sffamily\bfseries\color{sea}\thepage}
+\setlength{\parskip}{3pt}\setlength{\parindent}{1.1em}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=9000\widowpenalty=9000\raggedbottom
+\newcommand{\E}{\mathbb E}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\per}{\operatorname{per}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+
+\newcommand{\fr}{\mathrm F}
+\newcommand{\boxnote}[1]{\par\noindent\begingroup\setlength{\fboxsep}{9pt}\colorbox{light}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup}
+\newcommand{\sect}[1]{\clearpage\noindent{\Large\sffamily\bfseries\color{ink}#1}\par\vspace{4pt}}
+\newcommand{\head}[1]{\par\medskip\noindent{\sffamily\bfseries\color{sea}#1}\par\nobreak\noindent}
+\begin{document}
+\noindent{\small\sffamily\bfseries\color{sea}PROOF PROPOSAL \quad / \quad 29 DECEMBER 2026}
+\par\vspace{6pt}
+{\noindent\LARGE\sffamily\bfseries\color{ink}A doubling test for Cloitre's strong\\[3pt] queens conjecture\par}
+\vspace{3pt}
+\noindent{\small\sffamily Gabriel Arellano, project contact. Primarily AI-generated. See p.~12 for contributions.\\
+Selected lemmas have Lean proofs. No human verification of the full argument is recorded.}
+\head{1\quad What would disprove the conjecture?}
+Let $Q_n$ count permutations of $0,\ldots,n-1$ whose sums and differences with their indices are each distinct. Diagonals are ordinary integer diagonals. Rotations and reflections count separately when they give different placements. Cloitre's strong conjecture~\cite{oeis} requires $Q_n\sim n!/c^n$ for a fixed $c>0$. Put
+\[
+ u_n=\log(Q_n/n!),\qquad D_n=\binom{2n}{n}\frac{Q_n^2}{Q_{2n}}=\exp(2u_n-u_{2n}).
+\]
+We only need sufficiently large $n$. The conjecture forces $D_n\to1$ regardless of which fixed base works. For example $D_4=70\cdot2^2/92=70/23$. No individual value refutes a limit.
+\boxnote{\textbf{Proposed conclusion.} On the ordinary board,
+\[
+ \limsup_{n\to\infty}D_n\ \ge\ \sqrt{2}\,e^{-3/10}=1.0476751\ldots>1.
+\]
+The only input from the deletion argument needed on pp.~1--4 is the one-sided estimate (2). Pages 5--10 give its proposed proof, using the permanent theorem of Divoux and Wang~\cite{dw}.}
+\head{A short criterion}
+Write $b_n=\log(T_n/n!)$ for the reference on p.~2 and $r_n=u_n-b_n$. It suffices that
+\begin{equation}\label{criteria}
+ b_{2n}-2b_n\le o(1),\qquad r_n\le o(n),\qquad
+ \liminf r_n\ge\delta:=\tfrac12\log 2-\tfrac3{10}>0.
+\end{equation}
+The strict sign follows by Jensen from $\log 2=\int_1^2 dx/x\ge 2/3$. For $0<t<\delta$, suppose $\log D_n\le t$ eventually. Choose $t<h<\delta$. For all sufficiently large $n$,
+\[
+ 2r_n-r_{2n}=\log D_n+b_{2n}-2b_n\le h,\qquad r_n>h .
+\]
+Fix one such $n$. Iterating gives $r_{2^j n}-h\ge2^j(r_n-h)$ for every $j$, contradicting the sublinear upper bound after division by $2^jn$. Let $t$ increase to $\delta$.
+\head{Why the one-sided version helps}
+Simkin's root limit~\cite{simkin} cannot distinguish constant factors. Zhang and Ma~\cite{zm} already found numerical evidence for a nonunit factor. A related doubling argument appears in~\cite{oma}. Here the reference is compared at two sizes by duplicating each row and column. The upper estimate tolerates a sublinear log error. The lower estimate needs a constant factor. Neither the exponential rate nor a limiting determinant is needed. The lower bound counts a subset of ordered solutions. This saves the second probability law and the analysis of exceptional solutions in G2.2~\cite{g2}.
+
+\sect{2\quad Doubling the board}
+A cell $e=(i,j)$ has four labels, its row, column and the two signed indices $i-j$ and $i+j+1-n$ in separate families. Let $r_e$ be the incidence column. In matrix formulas $r_e$ is a vector, distinct from the scalar remainder $r_n$ on p.~1. For log weights $z$, let
+\[
+ p_e=e^{r_e^\top z},\qquad s_\ell=e^{z_\ell}\ \text{on diagonals},\qquad s_\ell=0\ \text{on axes}.
+\]
+At balance, $\sum_{e\ni\ell}p_e+s_\ell=1$ for each label. Thus $P=(p_{ij})$ is doubly stochastic. Existence, uniqueness modulo opposite shifts of row and column logs, $p_e\asymp n^{-1}$ and $s_\ell\asymp1$ on diagonals follow on p.~5. Choose the shift that equalises the two axis means. Set
+\[
+ T_n=\frac{n!}{n^n}\exp\big(-2n-\textstyle\sum_\ell z_\ell\big).
+\]
+For this page rescale axis logs by adding $\frac12\log n$ to get $a$, leaving diagonal logs unchanged. The trial products become $p_e=e^{r_e^\top a}/n$. Then
+\[
+ b_n=\min_a\left\{\sum_e p_e+\sum_{\ell\ \mathrm{diagonal}}(s_\ell-1)-\sum_\ell a_\ell\right\}-n.
+\]
+Indeed the gradient vanishes at balance, the potential is convex, and $\sum_e p_e=n$.
+
+\head{A translation controls roughness}
+In either family set $s_{-n}=s_n=1$. Shift every row log to the value in the next row and each diagonal log at $k$ to $\log s_{k+1}$. Keep column logs unchanged. Choose the last row log to make its trial sum one. It stays bounded since all other rescaled logs are bounded. The first $n-1$ rows copy the next old rows exactly. Each new diagonal load differs from the old load at $k+1$ by at most two terms of size $O(1/n)$, from the first and last rows.
+ 
+Write $v$ for the vector of log changes and $G$ for the gradient. Its change dotted with $v$ equals
+\[
+ \sum_e(\tilde p_e-p_e)\log(\tilde p_e/p_e)
+ +\sum_\ell(\tilde s_\ell-s_\ell)\log(\tilde s_\ell/s_\ell),
+\]
+where here and below slack sums omit axes. This is at least $c\|v_{\rm diag}\|_2^2$ for some $c>0$. Only diagonals contribute to the dot product on the gradient side, so it is at most $O(n^{-1/2})\|v_{\rm diag}\|_2$. The omitted left boundary has one cell. Hence $\sum_{\rm families}\sum_{k=-n}^{n-1}(s_{k+1}-s_k)^2=O(1/n)$.
+
+\head{A two-by-two lift}
+Duplicate both rescaled axes. At fine signed indices $2k$ use $s_k$ and at $2k+1$ use $(s_k+s_{k+1})/2$. Convexity of $s-1-\log s$ bounds the fine slack contribution by twice the old one. The children $(2i+\alpha,2j+\beta)$ for $\alpha,\beta\in\{0,1\}$ shift the doubled diagonal indices by $(\alpha-\beta,\alpha+\beta-1)$. Exactly one shifts by $\pm1$, with each possibility once. The baseline child mass is $p_{ij}/2$, multiplied by the ratio of the interpolated and old slacks of the shifted index. Thus the excess in trial cell mass over twice the old mass is exactly
+\[
+ \frac14\sum_{\rm families}\sum_{k=-n+1}^{n-1}
+ (1/s_k-1)(s_{k-1}-2s_k+s_{k+1})
+ =\frac14\sum_{\rm families}\sum_{k=-n}^{n-1}
+ \frac{(s_{k+1}-s_k)^2}{s_k s_{k+1}}.
+\]
+The equality follows by pairing neighbours, since the endpoint coefficients $1/s_k-1$ vanish. Minimisation gives $b_{2n}-2b_n\le O(1/n)$.
+
+\sect{3\quad Truncated coordinates force a strict gain}
+Use balanced weights. Write $S=\sum_e p_e^2$ and let $g$ be $+1/\sqrt{2n}$ on rows, its negative on columns and zero elsewhere. Define
+\[
+ M=\diag(s)+\sum_e p_e r_e r_e^\top
+ =\begin{pmatrix}A&B\\B^\top&D\end{pmatrix},\quad
+ A=\begin{pmatrix}I&P\\P^\top&I\end{pmatrix},\quad
+ D=\begin{pmatrix}I&K\\K^\top&I\end{pmatrix}.
+\]
+The blocks group axes and diagonals. Distinct labels belong together to at most one cell. Each cell appears once in $K$ and four times in $B$, so $\|K\|_{\fr}^2=S$, $\|B\|_{\fr}^2=4S$. The quadratic form shows that $\ker M=\langle g\rangle$ since slacks are positive and the board is full. Put
+\[
+ \Gamma=\det(M+gg^\top),\qquad F_n=T_n\sqrt{2/\Gamma}\,e^{-3S/2}.
+\]
+\head{Two block bounds}
+The singular values of $K$ are less than one by positive definiteness of $D$. Thus
+\[
+  \log\det D=\log\det(I-K^\top K)\le-\tr(K^\top K)=-S.
+\]
+Put $X=BD^{-1}B^\top$ and let $g_A$ be the axis part of $g$. Since $B^\top g_A=0$ and $Ag_A=0$, the Schur complement $A-X$ has kernel $\langle g_A\rangle$. Its other $2n-1$ eigenvalues are positive and sum to $2n-\tr X$. Applying $\log y\le y-1$ to them gives
+\[
+  \log\Gamma=\log\det D+\log\det((A-X)|_{g_A^\perp})\le-S+1-\tr X .
+\]
+\head{A different test vector for each index}
+Let $x_i=i-(n-1)/2$, $h_i=\max(i,n-1-i)$ and $d_i=\sum_{k=1}^{h_i} k^2$. Both signed labels of every cell on row or column $i$ lie between $-h_i$ and $h_i$. Set $t_i(k)=k\1_{\{|k|\le h_i\}}$. The symmetries $(i,j)\mapsto(j,i)$ and $(i,j)\mapsto(n-1-j,n-1-i)$ preserve $p$ by uniqueness. Each reverses just one signed index. Thus $K$ is even in each index, and $D$ fixes both vectors
+\[
+ v_i=(t_i,t_i)\quad\text{for row }i,\qquad v'_i=(-t_i,t_i)\quad\text{for column }i .
+\]
+For the corresponding row $b$ of $B$ and vector $v$, $bv=2x_i$ by adding or subtracting the labels $x_i-x_j,x_i+x_j$ and using the axis sum. Also $\|v\|^2=4d_i$. Since $D\preceq2I$, splitting along $v$ gives $bD^{-1}b^\top\ge(\|b\|^2+x_i^2/d_i)/2$. Summing over both axes yields
+\[
+ \tr X\ge 2S+\sum_i x_i^2/d_i\ge 2S+2/5 .
+\]
+For the last inequality write $n=2r+b$, $b=0$ or $1$. Pair indices from the centre out, omitting a central zero. In pair $0\le j<r$ put $w_j=2j+b+1$, $h=r+b+j$, $D_j=h(h+1)(2h+1)$. The sum equals $\sum_j3w_j^2/D_j$. Here $\sum w_j=r(r+b)$ and $2\sum D_j\le15r^2(r+b)^2$, by telescoping $f(h+1)-f(h)=2D_j$ with $f(h)=h^2(h^2-1)$ and substituting $b=0,1$. Cauchy--Schwarz gives the result. Hence
+\[
+ \boxed{\log\Gamma\le-3S+3/5,\qquad \log(F_n/T_n)\ge\delta.}
+\]
+
+\sect{4\quad What we need from the true count}
+\head{An upper bound by random ordering}
+Suppose $Q_n>0$. There is one candidate marker per diagonal, owning only that label. Add to the solution exactly the markers for unoccupied diagonals. Every label now has exactly one owner, either a chosen cell or a marker. Each solution has $a=n+(4n-2)-2n=3n-2$ objects. Choose a uniform solution and order its objects uniformly. This gives $Q_n a!$ equally likely histories.
+
+With $j$ objects pending put $x=j/a$ and $h_j=x^3+C/n$, where $p_e\le C/n$. An object is available if none of its labels has appeared. Give each available cell weight $p_e/h_j$ and each available candidate marker weight $s_\ell$. Write $Z_j$ for their sum. Then
+\[
+ \E Z_j\le j .
+\]
+Indeed, conditional on the solution, every candidate marker has one label owner, even if the marker itself is absent. Thus each marker and each chosen cell is available with probability $x$. An absent cell has four distinct owners for its labels, since distinct cells share at most one label. Its availability probability is at most $x^4$ by sampling without replacement. The total $p$-mass of chosen cells is at most $C$. Thus expected available cell weight is at most $(x C+x^4 n)/h_j=nx$, and the markers contribute $x(a-n)$.
+
+Consider a second procedure choosing among available objects proportionally to their weights, possibly getting stuck. On a complete history its probability is the product of those weights divided by the successive $Z_j$. Summed over the $Q_n a!$ histories these probabilities total at most one. Taking the geometric mean, then using $\E\log Z_j\le\log j$, gives
+\[
+ \log(Q_n a!)\le\sum_{j=1}^a\log j-\sum_\ell z_\ell
+           +\frac n a\sum_{j=1}^a\log h_j .
+\]
+Here the unmodified weights multiply to $\exp(\sum z_\ell)$ since each label occurs once, and the next object is a cell with marginal probability $n/a$. The average of $\log h_j$ tends to $\int_0^1 3\log x\,dx=-3$. The increasing integrand $\log(x^3+C/n)$ gives a right-sum error $O(\log n/a)$ and is dominated in absolute value by $3|\log x|+\log(1+C)$. This proves $\log Q_n\le-\sum z_\ell-3n+o(n)=\log T_n+o(n)$ by Stirling.
+
+\head{The one lower estimate}
+\boxnote{The only remaining counting input is
+\begin{equation}\label{lower}
+                 Q_n\ \ge\ (1-o(1))F_n.
+\end{equation}
+It gives eventual positivity and $\liminf\log(Q_n/T_n)\ge\delta$ by p.~3. In fact any lower bound with $\liminf Q_n/F_n>e^{-\delta}$ suffices to refute the conjecture, with a possibly smaller gap.}
+
+The appendix derives \eqref{lower} separately, specialising G2.2~\cite{g2}. It uses one random deletion process. With high probability it ends with a simple matching problem and accumulates $o(1)$ log error. Counting only completions on those paths gives the needed inequality. No estimate on the fraction of true solutions missed by these paths enters the argument.
+
+\sect{A\quad Balance and stability}
+\head{Starting on the full board}
+For $n\ge4$ put $h=\lfloor n/4\rfloor$. Take a symmetric vector $a$ constant with values $1,-1,0,-1,1$ on bands of sizes $h,h,n-4h,h,h$. The matrix $W_{ij}=(16-a_i a_j)/(16n)$ is doubly stochastic. Its diagonal sums are at most $31/32$. Indeed for displacement $k\ge0$, $\sum_{i<n-k}a_i a_{i+k}\ge4h-9k$. Dropping $k$ terms of $\sum a_i^2$ costs at most $k$ and each of the four band boundaries affects at most $k$ products by at most two each. Thus the numerator sum is at most $16n-4h-7k$, and reflection covers both families.
+
+A remaining state consists of the cells that survive the previous choices, together with all labels not yet deleted. With $m$ rows and columns left set
+\[
+ \Psi(z)=\sum_e p_e+\sum_{\ell\ \mathrm{diagonal}}(s_\ell-1)-\sum_\ell z_\ell.
+\]
+Use the original, unscaled logs. Its Hessian is $M$ and its gradient is the vector of balance errors. At the start let $t_\ell$ be the slack under $W$. Up to a constant $\Psi$ equals
+$\sum_e I(W_e,p_e)+\sum_\ell I(t_\ell,s_\ell)$ with $I(x,y)=x\log(x/y)-x+y$. These slack sums run over diagonals. The identity follows by summing the linear log terms. All reference masses are positive. At fixed $n$, bounded cost bounds the logs of products and slacks, hence all row-plus-column log sums. Equalising the two axis means makes the sublevels compact. The Hessian kernel is the shift direction, giving uniqueness modulo it. In particular board symmetries preserve the products $p_e$ even if they change the gauge.
+
+The trial $p_e=1/n$, $s_\ell=1$ costs $O(n)$. At the minimum $\sum s_\ell=\sum t_\ell$, so $t_\ell\ge1/32$ and $s_\ell\le1$ give $\sum|\log s_\ell|=O(n)$. Also $\sum W_e\log(1/(np_e))=O(n)$ and $\sum(\log(np_e))_+\le n^2$, hence $\sum|\log(np_e)|=O(n^2)$ as $W_e\asymp1/n$. Averaging $\log(np_e)$ bounds the common mean of rescaled axis logs on p.~2. In each row the diagonals are all distinct, so the mean of their log factors is bounded below. The row mean of $\log(np_e)$ is at most zero by Jensen. Thus the rescaled axis logs are bounded above, also for columns. Their lower bounds follow from the axis sums and $s_\ell\le1$. Finally $1-s_\ell\le C s_\ell$ since each diagonal meets at most $n$ cells.
+
+\head{The uniform gap on a remaining board}
+Suppose $\sqrt m\,e^{z_i}$ on axes and $s_\ell$ on diagonals stay between fixed positive constants, and any two rows have $\ge\kappa m$ common columns for fixed $\kappa>0$. Assume balance. Put $E=gg^\top$ using $m$ in place of $n$. Then $M+E\succeq c I$ uniformly. Indeed the energy on axis vectors $v,w$ and diagonal vector $y$ controls $\|y\|^2$ by the slack term, hence $A=\sum p_{ij}(v_i+w_j)^2$ by the square triangle inequality and diagonal loads at most one. Summing $(v_i-v_{i'})^2\le2(v_i+w_j)^2+2(v_{i'}+w_j)^2$ on common columns and row pairs gives $\sum(v_i-\bar v)^2=O(A)$ since $p_{ij}\gg1/m$ on the support. The column sums then give $\sum(w_j+\bar v)^2=O(A)$. On $g^\perp$ the means agree, proving the bound.
+
+\head{Why the gap matters}
+All bounds below are uniform for fixed weight and overlap margins, independently of the number of unused diagonal labels. The process on p.~9 monitors just these margins. Page~6 uses the gap of a parent to construct its children, including children at the first exit.
+
+\sect{B\quad Deleting one queen}
+Use the bounds of p.~5. States keep all unused labels, including isolated diagonals. Deleting a cell $e$ removes its four labels and every cell meeting one of them. Let $R$ be the surviving labels. Recompute $T,F,S,\Gamma$ at size $m$. Use $\Delta$ for child minus parent. At balance $\log T=\min\Psi+\log(m!/m^m)-m$. We use this last convention also with axes alone. Write
+\[
+ J=M-I,\quad H=(M+E)^{-1},\quad C=J(H-E)J=H-I+J+E,\quad
+ w_e=(I-H)r_e .
+\]
+The identities follow by inversion on $g^\perp$ and $Jg=-g$. At balance $J$ is zero on the diagonal, with entries elsewhere either zero or the weight of the unique common cell. Thus $\tr J^2=12S=O(1)$ since $\sum p_e=m$ and $\max p_e=O(1/m)$. Each row has bounded absolute sum and Euclidean norm $O(m^{-1/2})$. Consequently $C,H-I$ have entries $O(m^{-1})$ and bounded Frobenius norm. Also $Mw_e=Jr_e$ and $g^\top w_e=0$.
+
+\head{Uniform perturbation bound}
+For a trial Hessian $M_*$ with the same gap after shifting, diagonal entries between fixed positive constants and cell weights $O(1/m)$, write $M_*+E_*=\Lambda+B$ with $\Lambda=\diag((M_*)_{ii})$. The inverse $V$ of $M_*+E_*$ has bounded induced infinity and one norms. Indeed
+\[
+ V=\Lambda^{-1}-\Lambda^{-1}B\Lambda^{-1}
+       +\Lambda^{-1}B V B\Lambda^{-1}.
+\]
+Rows of $B$ have absolute sum $O(1)$ and Euclidean norm $O(m^{-1/2})$. Its absolute total is $O(m)$ by bounded incidence and total trial mass $O(m)$. Hence $B\Lambda^{-1}$ sends a unit sup ball into a Euclidean ball of radius $O(\sqrt m)$, proving the assertion using the row norms on the other side of $V$ and then symmetry.
+
+A trial residual $f$ of sup norm $o(1)$ yields a unique balancing change $h$ perpendicular to the shift, with $\|h\|_p=O(\|f\|_p)$ for $p=1,\infty$. Subtract $V(\nabla\Psi(z+h)+E_*h)$ from $h$. On a sup ball of radius $2\|V\|_\infty\|f\|_\infty$ the map contracts into itself since the Hessian varies by $O(\|h\|_\infty)$ in both induced norms, by bounded row sums and four factors per cell. Projection gives $E_*h=0$. The one-norm estimate follows by absorbing $O(\|h\|_\infty\|h\|_1)$ in the equation. The Hessian kernel is independent of positive weights. Since the derivative tends to zero on any shrinking trial neighbourhood, the same argument bounds the distance from a nearby approximate root by a constant times its shifted residual.
+
+\head{Apply this to a child}
+At $z_R$ the residual is $-(Jr_e)_R$ by unique intersections. The trial Hessian is $M_{RR}$ minus lost contributions of row sum $O(1/m)$, since each surviving label loses at most four cells. The new shift $E'=g_Rg_R^\top/(1-1/m)$ dominates $E_{RR}$, preserving a gap for large $m$. Now $\|w_e\|_\infty=O(1/m)$, $\|w_e\|_1=O(1)$ by the inverse bounds. Substitution of $(w_e)_R$ leaves sup residual $O(m^{-2})$ by $Mw_e=Jr_e$. The four omitted columns have entries $O(1/m)$ on $R$, $E'(w_e)_R=O_\infty(m^{-2})$ by orthogonality, and the Taylor error is quadratic. Therefore
+\begin{equation}\label{motion}
+ z'-z_R=(w_e)_R+O_\infty(m^{-2}),\qquad \|z'-z_R\|_1=O(1).
+\end{equation}
+
+\head{The response to deletion}
+Write $u=\sum p_e r_e$, $a_{be}=r_b^\top H r_e$, $h_{be}=r_b^\top r_e$ and $q_{be}=h_{be}-a_{be}=r_b^\top w_e$. Since $M(\1_{\rm axes}/2)=u$ and the shift kills $\1_{\rm axes}$,
+\[
+ \sum_e p_e w_e=u-\1_{\rm axes}/2,\qquad
+ \sum_e p_e a_{be}=1,\qquad \sum_b p_b|a_{be}|\le\|H r_e\|_1=O(1).
+\]
+The last bound uses $u\le\1$ and requires no sign condition on $a_{be}$.
+
+\sect{C\quad One step has a centred leading term}
+Choose a cell $e$ with probability $p_e/m$. Let $d_e=\Delta\log F-\log p_e$. For any cell $b$ let $t_b=\sum_{i,j\in b,\,i\ne j}H_{ij}$, using ordered pairs, and set $B_b=6p_b+t_b$. Then
+\begin{equation}\label{center}
+  2d_e=\sum_b p_b B_b a_{be}-B_e+O(m^{-2}).
+\end{equation}
+The leading term is $O(m^{-1})$ since $B_b=O(m^{-1})$ and the last bound on p.~6 holds. Its mean is \emph{exactly zero}. Indeed, before division by $m$ the two terms give
+\[
+  \sum_e p_e\sum_b p_b B_b a_{be}
+       =\sum_b p_b B_b\underbrace{\sum_e p_e a_{be}}_{=1}
+       =\sum_e p_e B_e .
+\] Thus $|d_e|\le C/m$ and $|\E d_e|\le C/m^2$ with uniform constants. No factor for the number of unused labels occurs.
+
+\head{The three expansions that imply \eqref{center}}
+For fixed $e$ abbreviate $a_b=a_{be}$, $h_b=h_{be}$ and $q_b=h_b-a_b$. Set $c_e=\sum_{i\in e}C_{ii}$. With a uniform $O(m^{-2})$ error in each line we claim
+\begin{align}
+ 2(\Delta\log T-\log p_e)&=-B_e-c_e+O(m^{-2}),\label{T}\\
+ \Delta\log\Gamma&=-c_e-\sum_b p_b t_b a_b-3\sum_b p_b^2 h_b+O(m^{-2}),\label{G}\\
+ \Delta S&=\sum_b p_b^2(h_b-2a_b)+O(m^{-2}).\label{S}
+\end{align}
+Subtract \eqref{G} and three times \eqref{S} from \eqref{T}. Both $c_e$ and the terms containing $h_b$ cancel. This gives \eqref{center}. If each error has size at most $R$, then $|2\E d_e|\le5R$.
+
+\head{Proof of \eqref{T}}
+Deletion removes total mass $r_e^\top u-3p_e$ since only $e$ is counted four times. Evaluating $\Psi$ at $z_R$ changes its value by $-2+\log p_e+3p_e$, using $u+s=\1$. At this trial the gradient is $f=-(Jr_e)_R$. Write $v=z'-z_R$. The gradient equation and Taylor expansion give a further change
+\[
+ \tfrac12 f^\top v+O(\|v\|_\infty^2\|v\|_1)
+ =-\tfrac12 r_e^\top C r_e+O(m^{-2}).
+\]
+Indeed the trial Hessian times $v$ equals $-f+O_\infty(\|v\|_\infty^2)$, and the cubic remainder is bounded by the displayed product by bounded weighted row sums. Replacing $v$ by $(w_e)_R$ costs $O(m^{-2})$ since $\|Jr_e\|_1=O(1)$. Restoring the four deleted coordinates costs the same since both factors there are $O(m^{-1})$. Finally $Jw_e=Cr_e$.
+ 
+The change in $\log(m!/m^m)-m$ is $1+(m-1)\log(m/(m-1))=2-1/(2m)+O(m^{-2})$. Off the diagonal on $e$, the entries of $C=H-I+J+E$ sum to $t_e+12p_e-1/m$ since $r_e^\top E r_e=0$. Substitution proves \eqref{T}.
+
+\head{Why the pivot matters}
+A cell distinct from $e$ meets it at most once. The pivot $e$ meets itself four times. Replacing a lost-cell indicator by a count of intersections therefore creates a correction supported on one cell. Page~8 keeps this correction throughout.
+
+\sect{D\quad Uniform control of the two remaining errors}
+\head{The determinant before contracting}
+Let $A=J'-J_{RR}$, padded by zeros on deleted indices for contractions, and $V=((M+E)_{RR})^{-1}$. On $g_R$, the restricted block after adding $A_{RR}$ has eigenvalue $1-1/m$ instead of one. The complementary minor identity therefore gives
+\[
+ \Delta\log\Gamma=\log\det H_{ee}-\log(1-1/m)+\log\det(I+VA_{RR})
+ =c_e+\tr(HA)-\tfrac12\tr A^2+O(m^{-2}) .
+\]
+Here $ee$ indexes the four removed labels. The first log is $c_e-1/m+O(m^{-2})$ by the entry bounds on $H-I$ and $\tr E_{ee}=1/m$. Each surviving label loses at most four cells, and surviving weights change by $O(p_b/m)$ by \eqref{motion}. Thus $A$ has zero diagonal, maximum absolute row sum $O(1/m)$ and total absolute sum $O(1)$. In particular $\|A\|_{\fr}^2=O(1/m)$. The symmetric matrix $V^{1/2}A_{RR}V^{1/2}$ has operator norm $O(1/m)$ and squared Frobenius norm $O(1/m)$, so the omitted log terms cost $O(m^{-2})$ by summing cubed absolute eigenvalues.
+ 
+Schur inversion gives $V-H_{RR}=-H_{Re}H_{ee}^{-1}H_{eR}=O(m^{-2})$ entrywise, enough for the linear trace. Write $W=V-I$, $L=\sum|A_{ij}|$, $l=\max_i\sum_j|A_{ij}|$, $w=\max|W_{ij}|=O(1/m)$. The quadratic trace replacement costs at most $2wLl+w^2L^2=O(m^{-2})$ by expanding both $V$ factors and summing absolute values.
+
+\head{Exact errors for one cell $b$}
+Write $p=p_b$, $q=q_b$, $a=a_b$, $t=t_b$. Let $y=p'_b-p$ if $b$ survives, zero otherwise. Put $\ell=p\1_{\{h_b>0\}}$, $v=p\1_{\{b=e\}}$ and $\epsilon=y-pq$. Then $ph_b=\ell+3v$. For $i\ne j$ in $b$ replace $A_{ij}$ by $A^*_{ij}=p(\1_{\{i\in e\}}+\1_{\{j\in e\}}-a)$, zero elsewhere. Distinct cells have disjoint ordered pairs. A survivor changes twelve entries by $y$. A single hit leaves six ordered pairs with change $-p$ and six zero entries. The pivot leaves none. The exact differences, actual minus replacement, are
+\[
+\begin{array}{c|c|c}
+\text{quantity} & \text{replacement on }b & \text{difference on }b\\ \hline
+ \tr(HA)&\sum_{i\ne j\in b} H_{ij}A^*_{ji}&t(\epsilon+2v)\\
+ \Delta S&p^2(h_b-2a)&2p\epsilon+y^2+3pv\\
+ \tr A^2&6p^2h_b&12y^2-24pv
+\end{array}
+\]
+For instance, on a single hit $a=1-q$. The replacement is $p(q-1)$ on surviving pairs and $pq$ on the others, so the entrywise difference is always $-pq$. On the pivot it is $p(2-q)$. For the other rows use $ph_b=\ell+3v$ and the actual increments $2py+y^2-p\ell$ and $12y^2+6p(\ell-v)$.
+
+\head{A bound independent of the number of labels}
+Choose $\rho=K/m$ dominating $p,|t|,|q|$ such that $|y|\le p\rho$ and $|\epsilon|\le p\rho^2+\ell\rho$ by \eqref{motion}. Since $\sum p=m$, $\sum\ell\le4$ and $\sum v\le\rho$, the respective absolute error sums are at most
+\[
+ m\rho^3+6\rho^2,\qquad 3m\rho^3+11\rho^2,\qquad12m\rho^3+24\rho^2 .
+\]
+All three bounds are $O(m^{-2})$. This proves \eqref{S}. Finally $(HJ)_{ii}=-C_{ii}$ since $HJ=J-C$, so $\tr(HA^*)=-2c_e-\sum_b p_b t_b a_b$ by summing the two indicators separately. Substitution yields \eqref{G}.
+
+
+\sect{E\quad One random path suffices}
+Start with the balanced board. At size $m$ choose $e$ with probability $p_e/m$, delete it, and rebalance as on p.~6. Stop at $L=\lfloor n^{1/5}\rfloor$. Use superscript $0$ for initial data. Let $c_0\in(0,1)$ bound initial rescaled axis weights and slacks between $c_0$ and $1/c_0$. With $x=m/n$, use references
+\[
+ h_\ell=s_\ell^0+x(1-s_\ell^0),\quad
+ \bar s_\ell=s_\ell^0/h_\ell\quad\text{on diagonals},\qquad
+ \bar z_i=z_i^0-\tfrac12\log x\quad\text{on axes}.
+\]
+Write $\bar z_\ell=\log\bar s_\ell$. Stop also upon first exit from the weight bounds $[c_0/3,3/c_0]$ in the current scaling or the row overlap threshold $\kappa m$, $\kappa=c_0^4/4$. Include the crossing step, then freeze. This cutoff only needs $L^4/n\to0$ and $L^{-1/4}\log n\to0$. The shift is inherited as in \eqref{motion}. Regular parents always have a balanced child for $m>L$ when $n$ is large.
+
+\head{Log weights follow their references}
+Freeze each error $\xi_i=z_i-\bar z_i$ at its pre-death value when its label dies. Include the step of any global exit, then freeze all errors. Before skipping deaths, $(w_e)_i$ has conditional mean $(u_i-\1_{\rm axes}(i)/2)/m$ by p.~6. Equation \eqref{motion} adds an error of order $m^{-2}$ on survival. Skipping a death step changes the mean by $O(m^{-2})$ since death has probability $u_i/m$. Reference increments are $1/(2m)+O(m^{-2})$ on axes and $(1-\bar s_i)/m+O(m^{-2})$ elsewhere. Hence the error update is
+\[
+ \xi_i^{\rm next}=(1-\theta_i/m)\xi_i+\eta_i+O(m^{-2}),
+ \quad 0\le\theta_i\le1,\quad \E_{\rm past}\eta_i=0,\quad |\eta_i|\le C/m
+\]
+by the mean value theorem on slack logs, with $\theta_i=0$ for axes and errors already frozen. Here $\eta_i$ is the increment minus its conditional mean. The sum of squared increment bounds is $O(1/L)$, so an individual tail at tolerance $L^{-1/4}$ is at most $2\exp(-c\sqrt L)$. Azuma's inequality and a union bound over labels and times bound all partial sums of $\eta_i$ by $L^{-1/4}$ with probability tending to one. In the iterated recursion the products of later factors belong to $[0,1]$ and increase with the increment index. Summation by parts therefore bounds the weighted sum by twice the largest absolute partial sum, without conditioning on future factors. The total deterministic remainder is $O(1/L)$. All errors stay within $3L^{-1/4}$ with high probability.
+
+\head{Common columns survive}
+For two distinct original rows, even after either dies, let $D_j$ be the four distinct diagonals at their cells in column $j$. Write $I_j$ for survival of the column and these diagonals. Track
+\[
+ B_m=m^{-1}\sum_j I_j\prod_{\ell\in D_j} h_\ell^{-1},\qquad B_n=1 .
+\]
+Freeze also after the first step crossing $3L^{-1/4}$ in any log error. Given $I_j=1$, its loss probability is $(1+\sum_{D_j}u_\ell)/m+O(m^{-2})$ since pair hits have probability $O(m^{-2})$. Its coefficient grows by a factor $1+(1+\sum_{D_j}(1-\bar s_\ell))/m+O(m^{-2})$. Here $h_\ell\ge c_0$, and the two first-order terms differ in absolute value by $O(L^{-1/4}/m)$ on the stopped interval. At most $m$ terms are live and a deletion changes at most five indicators. Hence drift is $O(L^{-1/4}/m+m^{-2})$ and increments are $O(1/m)$. The same Azuma estimate over all pairs and times gives $B_m=1+O(L^{-1/4}\log n)$ through the stopping step. Surviving row pairs therefore have at least $c_0^4m/2$ common columns. Together these bounds exclude an early exit with probability tending to one.
+
+\sect{F\quad Finishing and counting the paths}
+\head{No diagonal conflict remains with high probability}
+There are $O(n^3)$ pairs of original cells sharing a diagonal. Each uses four distinct axes. While all four live and before exit, the probability of losing at least one of them is $4/m+O(m^{-2})$ by the axis sums and uniqueness of pair intersections. Iteration bounds the joint probability of no exit and survival of the four to size $L$ by
+$\prod_{m>L}^n(1-4/m+O(m^{-2}))=O((L/n)^4)$.
+A union bound costs $O(L^4/n)=o(1)$. Thus each remaining diagonal meets at most one available cell with high probability.
+
+\head{A terminal board is a permanent}
+At such a state, now of size $m=L$, discard isolated diagonals and remove both private labels per cell. Denote by $P_0,T_0,\Gamma_0$ the rebalanced axis-only quantities, with $T_0=(m!/m^m)\exp(-\sum z_i^{\rm new})$. The restricted trial products on the support are $q_e=p_e/(1-p_e)^2$ since both removed slacks equal $1-p_e$. The trial shifted Hessian dominates the old shifted axis block. Its gradient has sup norm $O(1/m)$ and one-norm $O(1)$. Page 6 gives $(P_0)_e=p_e(1+O(1/m))$ and preserves a fixed gap. The cost of rebalancing is $O(1/m)$. Since $\log T-\min\Psi$ is unchanged at fixed $m$ when the number of diagonal families changes, we get
+\[
+ \log(T/T_0)=\sum_e[p_e-q_e-2p_e-2\log(1-p_e)]+O(1/m)=-S+O(1/m).
+\]
+For each cell the two private labels give a block with diagonal one and off-diagonal $p_e$. Eliminating these blocks adds $\sum\log(1-p_e^2)=-S+O(m^{-2})$ to the log determinant and subtracts $V=\sum_e 2p_e^2 a_e a_e^\top/(1+p_e)$ from the axis block, where $a_e$ is the axis incidence. Here $\tr V=4S+O(1/m)$. Relative to the new shifted axis matrix the change has absolute row sums $O(1/m)$, absolute total $O(1)$ and trace $-\tr V$ because the balanced diagonals equal one. Its squared Frobenius norm is $O(1/m)$. The inverse of the shifted axis-only Hessian differs from identity by $O(1/m)$ entrywise as on p.~6. First-order log expansion gives $\log(\Gamma/\Gamma_0)=-5S+O(1/m)$. Thus $F=T_0\sqrt{2/\Gamma_0}(1+O(1/m))$.
+
+Write $B=P_0-\1\1^\top/m$. The two constant modes of the shifted matrix have eigenvalues $2,1$, the others $1\pm\sigma_i(B)$ on centred vectors. Hence $\Gamma_0=2\det(I-B^\top B)$, $\|B\|_{\op}\le 1-c$ and $\max|B_{ij}|=O(1/m)$. Proposition 3.1 of \cite{dw} gives $\per P_0=(1+o(1))(m!/m^m)\det(I-B^\top B)^{-1/2}$ uniformly. Dividing by the common supported permutation weight $\exp(\sum z_i^{\rm new})$ gives $N_L/F_L=1+o(1)$ for the number $N_L$ of completions.
+
+\head{Only the good paths are needed}
+The conditional mean of $d_e$ is $O(m^{-2})$ at each live step. The stopped sum $d=\sum d_e$ has total drift $O(1/L)$ and centred martingale variance $O(1/L)$ by pp.~7--8. Thus $|d|\le L^{-1/4}$ with high probability. Take paths $\omega$ with no early exit, no terminal diagonal conflict and this error bound. Telescoping gives
+\[
+ \frac{L!}{n!}\frac{N_L}{F_n}=\Pr(\omega)\,e^d\,\frac{N_L}{F_L}.
+\]
+Each full solution has exactly $n!/L!$ possible ordered prefixes. Summing the left side over these good paths gives at most $Q_n/F_n$. The right side sums to $1+o(1)$, which proves \eqref{lower}. This completes the proposed disproof.
+
+\sect{Scope, prior work and verification}
+\head{What the conclusion means}
+The bound concerns a limsup. It gives infinitely many $n$ with $D_n>1.047$, without asserting a limit for $D_n$. If $Q_n\sim K n!/c^n$ for fixed positive $K,c$, then $D_n\to K$ and the proposed result would require $K\ge\sqrt2\,e^{-3/10}$. It gives no existence theorem for $K$. Simkin's exponential estimate~\cite{simkin} leaves this question open. A fitted nonzero intercept in the Monte Carlo study of Zhang and Ma~\cite{zm} already pointed away from $K=1$. The numerical discussion in~\cite{diy} and comments on the formal problem~\cite{target} are further context.
+
+The proof here specialises the balanced predictor and deletion strategy of G2.2~\cite{g2}. The full relative asymptotic proposed there is not a premise. The present argument combines a duplication bound, a determinant gain and a one-sided count. The pointwise formula \eqref{center} separates an exact cancellation from the uniform error. Proposition 3.1 of~\cite{dw} is the external asymptotic input. The terminal estimate uses its uniform version, with constants controlled by the stopping margins.
+
+\head{Relation to the existing formal question}
+The Open Math Agents statement~\cite{target} concerns exactly the positive-base equivalent. Its absolute-value test on integer differences is equivalent to injectivity of both signed diagonals. The first reduction separates the exponential rate from the unit prefactor. A subsequent reduction by Zihanbubu~\cite{oma} uses two differences
+\[
+  L_n=u_{2n+1}-u_{n+1}-u_n,\qquad
+  R_n=u_{2n+1}-u_{2n}-(u_{n+1}-u_n).
+\]
+Since $R_n-L_n=\log D_n$, the two proposed local limits cannot both vanish if the present proof holds. For every $0<t<\delta$, arbitrarily large $n$ have $L_n<-t/2$ or $R_n>t/2$. This does not identify a particular false premise. We make no priority claim for the doubling test.
+
+\head{Scope of the attached Lean proofs}
+The supplement uses Lean 4.37.1 and Std. It checks the integer predicate, dyadic contradiction, conditional ratio exclusion, local-test implication, paired-slack identity, and the scalar projection bound. It also checks finite collision counts, the proxy subtraction and its error bounds, the trace contraction, the zero mean and a drift inequality from the three local expansions. The conditional theorem \texttt{C2.composite} combines the scalar gain with the doubling argument, assuming the matrix estimate, the counting bounds, the cost of duplication and elementary log laws. The files specify each hypothesis. They do not construct the count asymptotics. Convex optimisation, analytic error estimates, the matrix inequalities, probability bounds and the external permanent result remain on paper. There is no end-to-end Lean disproof.
+
+\head{Attempts to falsify the argument}
+Exact rational tests included 112 choices on five arrays. The centred expressions had zero weighted mean on each, including an array with 71 extra isolated labels. Omitting the square-mass correction broke all five cancellations. Omitting the shift factor failed both exact minor tests. Further checks covered all $83\,956$ nonempty pending sets counted with their solutions at $n=4,5$, and floating-point rebalancing for $4\,758$ choices on 16 states, including sparse synthetic supports. These are tests of the calculations. They cannot establish uniform asymptotic bounds.
+
+\sect{Contributions, AI use and verification}
+Gabriel Arellano selected Cloitre's strong conjecture as a separate objective and asked for an argument without estimating the exponential rate. This isolated the unit prefactor. He requested explicit scrutiny of deletion errors, entropy and surviving configurations in the predecessor work, then a targeted mathematical and Lean review of this conjecture. The project record attributes to his earlier work independent square draws with replacement, coincidence as a failure, and the four ordinary attack tests. The attack geometry carries over. The ordering on p.~4 and the deletion probabilities on p.~9 use different sampling laws. The evidence does not establish that Arellano derived or verified the inequalities in this note.
+
+Earlier ChatGPT work developed the balanced predictor, determinant correction and two-law argument in G2.2. A 26 December project script used the doubling ratio numerically. In draft C1, OpenAI ChatGPT and Codex adapted it to one-sided errors, developed the translation and lift, obtained a determinant gain and replaced the upper counting argument by weighted ordering. In C2, separate AI runs developed truncated coordinate tests, rederived the local contraction and checked the stopping and terminal arguments. The revised proof isolates the exact centred term in (4), bounds the errors for each type of intersection and gives explicit finite sums. AI generated the manuscript, Lean proofs and tests. The runs shared project materials.
+
+Cloitre supplied the question. Numerical evidence and related dyadic arguments predate this note. Earlier internal attribution rests partly on summaries. Work on fixed numbers of queens supplies no verification of this result. The scope of machine checking is given on p.~11. No independent human verification is recorded. Project contact, publication authorship, mathematical priority and responsibility for correctness are separate matters.
+
+{\small
+\begin{thebibliography}{8}\setlength{\itemsep}{2pt}
+\bibitem{oeis} B. Cloitre, 10 November 2002. Strong conjecture, \href{https://github.com/oeis/oeisdata/blob/539e9c691cf8155b3c1aee211f57bd15f6acab75/seq/A000/A000170.seq\#L71}{OEIS A000170, Formula, line 71}. Counting convention in \href{https://oeis.org/A000170}{the sequence entry}.
+\bibitem{simkin} M. Simkin. \href{https://arxiv.org/pdf/2107.13460\#page=1}{The number of $n$-queens configurations}. \emph{Advances in Mathematics} 427 (2023), 109127, Theorem 1.1.
+\bibitem{zm} C. Zhang and J. Ma. \href{https://arxiv.org/pdf/0808.4003\#page=5}{Counting solutions for the $N$-queens and Latin square problems by efficient Monte Carlo simulations}. arXiv:0808.4003 (2008), p.~5, fit following Table I.
+\bibitem{diy} Piece of DIY. \href{https://pieceofdiy.com/queens/7-solution-structure/}{7. $n$-queens solution structure}, online notebook, discussion of the Zhang--Ma fit and loop calculation, accessed 29 December 2026.
+\bibitem{g2} Green 97 project, G. Arellano (contact), with ChatGPT. \href{https://hexagonmath.org/2612.11312v1}{A deletion argument for counting permutations with extra exclusions}, Hexagon 2612.11312v1 (2026), G2.2, Sections 3--6, 9.1 and 15. Proof proposal. \href{https://github.com/gabrielareto/green97/tree/550222b4e4631b6bd0cc32cd0b8ab5b5f0067569/g2.2}{Companion sources}.
+\bibitem{dw} A. Divoux and S. Wang. \href{https://arxiv.org/html/2610.23755v1\#S3}{The maximum number of Hamiltonian cycles in tournaments}. arXiv:2610.23755v1 (2026), Remark 2.1 and Proposition 3.1, pp.~7--8.
+\bibitem{target} Left to Solve, \href{https://lefttosolve.com/p/oeis-a000170/agent.txt}{A000170, problem brief and prior notes}. Open Math Agents, \href{https://github.com/lefttosolve2/open-math-agents/pull/11951}{statement by Dugongue} and \href{https://github.com/lefttosolve2/open-math-agents/pull/285314}{first reduction by zxcipo753}, 2026.
+\bibitem{oma} Zihanbubu with Codex. \href{https://github.com/lefttosolve2/open-math-agents/blob/461042cbfe150a7965495a8de873cf7c0d7f4b44/reductions/oeis-a000170.R1.H2.R1.lean}{OEIS A000170, Cloitre's strong versus weak asymptotics}. Open Math Agents, \href{https://github.com/lefttosolve2/open-math-agents/pull/355059}{PR 355059}, 24 December 2026, H1, H2 and the dyadic lemma.
+\end{thebibliography}}
+\end{document}
