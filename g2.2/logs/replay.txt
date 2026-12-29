@@ -1,0 +1,26 @@
+Packet and core digests match
+PASS ordinary (byte-identical, 0.71 s)
+PASS ordered (byte-identical, 0.41 s)
+PASS endpoint (byte-identical, 0.63 s)
+PASS thinning (byte-identical, 1.37 s)
+PASS transfer_test (byte-identical, 0.11 s)
+PASS certificate (byte-identical, 0.93 s)
+PASS half_size (byte-identical, 7.08 s)
+PASS iteration (byte-identical, 0.34 s)
+PASS formal/check_board.py
+PASS 9 Newton comparisons, maximum absolute log difference 3.34e-13
+PASS baseline/evidence/conditioning.py
+PASS  parity.txt              0.6 s
+PASS  twins.txt               1.0 s
+PASS  private_series.txt      2.1 s
+PASS  limits.txt              0.7 s
+PASS  exact.txt               6.2 s
+PASS  local.txt              15.8 s
+PASS  mixed.txt              23.3 s
+PASS  history.txt             6.6 s
+PASS  entropy.txt             7.7 s
+PASS  survivor.txt            1.9 s
+PASS  wrap.csv               14.0 s
+PASS  predict.txt             0.2 s
+PASS G2.0 including 12/12 byte-identical records
+PASS. Formal checks use formal/verify.py separately.

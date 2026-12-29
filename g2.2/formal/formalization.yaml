@@ -1,0 +1,281 @@
+version: v0.4
+project:
+  name: Green 97 G2.2, entropy, endpoint and ordinary-board transfer
+  description: Finite conditional entropy and matrix estimates, ordinary queens geometry and a conditional relative
+    limit, in Lean 4.
+  authors:
+  - ChatGPT (OpenAI), Lean implementation and formal proof design
+  license: No new licence in the GitHub working record. Any Hexagon version is subject to the licence displayed
+    on its deposit.
+sources:
+- title: A deletion argument for counting permutations with extra exclusions
+  contributors:
+  - name: Gabriel Arellano
+    role: Project contact, prior modelling, review priorities and selection of the formal target
+  - name: ChatGPT
+    role: Mathematical development, formal statement design, proof code, computational checks, drafting and AI audits.
+  id: G2.2, 29 December 2026. SHA-256 of main.tex 1cce87b67cd4d156df47c298b22c3578e7828ddaec3240f82fee36c859d4649b
+  type: research draft
+  location: Section 5, p. 8. Section 6, p. 10. Section 7, pp. 13–15. Section 9.1, p. 18. Ordinary queens and the
+    formal target, p. 30.
+  relationship: adapts
+  note: Project provenance, scope and disclosure are in the manuscript and G2.2 companion. Publication authorship
+    unresolved.
+- title: Four equal bands and a central remainder for ordinary queens
+  type: original-proof
+  location: G2/Queens.lean
+  relationship: other
+  note: Alternative to the earlier G2.1 cosine witness, adopted in G2.2. No priority claim.
+- title: 100 Open Problems
+  authors:
+  - Ben Green
+  id: https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#page=45
+  type: problem collection
+  relationship: background
+  location: Problem 97
+related_formalizations:
+- id: Green 97 v0.4, green97_lean_balance.zip
+  relationship: adapts
+  note: Base.lean adapts finite sums from Matrix.lean.
+- id: Green97_Lemma8_Lean.zip, SHA-256 5cd19039e51b5cb68af38589aafb5925b7052a98ebad1131a3c604fb731633e9
+  relationship: builds-on
+  note: G2.1 conditional Lemma 8, chain rule and integer witness.
+- id: https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/GreensOpenProblems/97.lean
+  relationship: other
+  note: External formal target for the ordinary board. This work does not prove that declaration.
+classification:
+  arxiv:
+  - math.CO
+  - math.PR
+status:
+  scope: Selected results including the scalar relative limit. No construction of the required sequences on queens
+    boards, real instantiation or Green97.green_97 proof.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+  main_results:
+  - declaration: Targets.oneList
+    file: Targets.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    literature_dependencies: []
+  - declaration: Targets.manyLists
+    file: Targets.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    literature_dependencies: []
+  - declaration: G2.Chain.cells15
+    file: G2/Chain.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    literature_dependencies: []
+  - declaration: Targets.feasibility
+    file: Targets.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    literature_dependencies: []
+  - declaration: Targets.spectral
+    file: Targets.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    literature_dependencies: []
+  - declaration: G2.Budget.lemma7Scaled
+    file: G2/Budget.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    literature_dependencies: []
+  - declaration: G2.Budget.upperFromChain
+    file: G2/Budget.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    literature_dependencies: []
+  - declaration: G2.Budget.ledger
+    file: G2/Budget.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    literature_dependencies: []
+  - declaration: G2.Ordinary.linearity
+    file: G2/Ordinary.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    literature_dependencies: []
+  - declaration: G2.Ordinary.placement_iff
+    file: G2/Ordinary.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    literature_dependencies: []
+  - declaration: G2.Ordinary.noTwoOwners
+    file: G2/Ordinary.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    literature_dependencies: []
+  - declaration: G2.Ordinary.classWitness
+    file: G2/Ordinary.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    literature_dependencies: []
+  - declaration: G2.Limit.finiteError
+    file: G2/Limit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    literature_dependencies: []
+  - declaration: G2.Limit.transfer
+    file: G2/Limit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    literature_dependencies: []
+  - declaration: G2.Envelope.finiteError
+    file: G2/Envelope.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    literature_dependencies: []
+  - declaration: G2.Envelope.transfer
+    file: G2/Envelope.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    literature_dependencies: []
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI ChatGPT, Codex GPT-6 family for G2.2. Exact model builds and earlier model IDs unverified.
+    framework: Codex Work Mode
+    tool_setup: Parallel AI checks of entropy and permanent arguments. Integrated conditional budget and spectral
+      results. Python driver, Lean kernel and Nanoda.
+    prompting_notes: Arellano selected Lemma 8 and later the entropy and permanent audits for selective formalization.
+      For the 29 December revision he requested formal work on the precise ordinary-board target.
+  - method: other
+    framework: Lean 4 and Nanoda
+    tool_setup: Lean 4.37.1 and Nanoda 0.4.31. Separate compatibility build with Lean 4.33.1. No external mathematical
+      oracle. Verification scripts and logs in the G2.2 companion.
+  spend_usd: Usage cost unavailable
+  notes: No paid external job commissioned. Formal proof code and documentation generated by AI.
+fidelity:
+  divergences: The log and exponential laws, average log bound, count lower bound and history data are hypotheses.
+    The finite tail constant is weaker. The integer witness starts at n=4. No formal determinant or permanent asymptotic.
+    The scalar conclusion uses an epsilon predicate, not Mathlib. The concrete hypotheses remain open.
+review:
+  status: self-assessed
+  reviewers: []
+  notes: No independent human alignment review. Proof checking does not validate the translation. No Open Math Agents
+    run.
+alignment:
+  namespace: G2
+  statements:
+  - source: Proposition 6, centred contraction
+    lean: Targets.spectral
+    module: Targets
+    status: proved given the block gap, both unit sums, a normalised constant and δ < 1
+  - source: Lemma 7, entropy upper bound
+    lean: G2.Budget.upperFromChain
+    module: G2.Budget
+    status: conditional on chain, reference, cutoff, remainder and log-average data, independent of count lower
+      bound
+  - source: Lemma 7, transfer to costs and selected stages
+    lean: G2.Budget.lemma7Scaled, G2.Budget.ledger
+    module: G2.Budget
+    status: proved conditional on displayed finite inputs. The ledger also requires a stage sublist, marker costs
+      and matching histories.
+  - source: Lemma 8, one list and simultaneous conclusion
+    lean: G2.lemma8Exposure, G2.lemma8Polynomial
+    module: G2.Uniform
+    status: proved conditional on Setting and Admissible and the displayed scalar bounds
+  - source: Lemma 7, equation (15)
+    lean: G2.Chain.cells15
+    module: G2.Chain
+    status: proved conditional on finite prefix laws and availability
+  - source: Lemma 7, uniform estimate
+    lean: G2.OnFamilies
+    module: G2.Exposure
+    status: not-formalized
+    note: This definition specifies the part needed for a list. No universal discharge.
+  - source: Section 9.1, ordinary board feasibility
+    lean: Targets.feasibility
+    module: Targets
+    status: proved in integer form
+  - source: Section 9.1 and p. 30, linearity
+    lean: G2.Ordinary.linearity
+    module: G2.Ordinary
+    status: proved on Fin n for four tagged line classes
+  - source: Ordinary queens, p. 30, diagonal predicates
+    lean: G2.Ordinary.placement_iff
+    module: G2.Ordinary
+    status: proved assuming injective columns, over integer differences and sums
+  - source: Section 8.1 and p. 30, crossed corners
+    lean: G2.Ordinary.noTwoOwners
+    module: G2.Ordinary
+    status: proved assuming the two injectivity conditions for the original placement
+  - source: Section 9.1, realized diagonal class
+    lean: G2.Ordinary.classWitness
+    module: G2.Ordinary
+    status: integer enumeration and capacity for n at least 4
+  - source: Ordinary queens, p. 30, intermediate estimate
+    lean: G2.Limit.finiteError
+    module: G2.Limit
+    status: conditional on TransferAt and 2h at most one
+  - source: Ordinary queens, p. 30, relative limit
+    lean: G2.Limit.transfer
+    module: G2.Limit
+    status: conditional on a vanishing h and eventual TransferAt
+  - source: Ordinary queens, p. 30, 42t estimate
+    lean: G2.Envelope.finiteError
+    module: G2.Envelope
+    status: conditional on Sandwich and 6t at most one
+  - source: Ordinary queens, p. 30, final relative limit
+    lean: G2.Envelope.transfer
+    module: G2.Envelope
+    status: conditional on a vanishing t and eventual Sandwich
+  - source: Equation (2) and Green97.green_97
+    status: not-formalized
+acknowledgements: See the manuscript p. 31 and the G2.2 technical record for attribution and limits of evidence.
