@@ -3,7 +3,7 @@
 **C2 · 29 December 2026 · Proof proposal with partial Lean verification**
 Gabriel Arellano, project contact. Primarily AI-generated. No part has been checked and understood by a human at the time of submission.
 
-[Read the 12-page note](Cloitre_C2.pdf) · [TeX](main.tex) · [Hexagon source archive](Cloitre_C2_Hexagon.zip) · [Lean guide](anc/README.md) · [Attribution](#technical-contribution-record)
+Hexagon submission `2612.11386` · [Read the 12-page note](Cloitre_C2.pdf) · [TeX](main.tex) · [Hexagon source archive](Cloitre_C2_Hexagon.zip) · [Lean guide](anc/README.md) · [Attribution](#technical-contribution-record)
 
 Cloitre's strong conjecture for [OEIS A000170](https://oeis.org/A000170) would force a ratio at board sizes $n$ and $2n$ to tend to one. The proposed disproof gives
 
@@ -57,6 +57,8 @@ sha256sum -c SHA256SUMS
 **Standalone contribution statement.** Gabriel Arellano selected the strong equivalent, excluded slope estimation and specified the verification and disclosure objectives. ChatGPT and Codex developed the mathematical argument from the earlier deletion work, including the comparison of board sizes, the determinant gain, the centred deletion estimate and the one-sided count. AI systems generated the text, code and tests. The note identifies prior numerical and dyadic work and the external permanent theorem. Lean verification covers the stated selection of results. No human verification of the full argument is recorded. Project contact, authorship eligibility, priority and responsibility for correctness are distinct. See p. 12 for the full manuscript disclosure.
 
 ## Source and licence
+
+Hexagon received C2 on 29 December 2026 at 16:41 UTC under identifier `2612.11386`. Its returned upload matched [the archive in the original C2 commit](https://github.com/gabrielareto/green97/blob/cf6d4f463c61ad797d553b8d3b67826ce7291ddd/cloitre-c2/Cloitre_C2_Hexagon.zip) byte for byte. The archive SHA-256 is `0e35f531d207787187953dd2efd0de99f65c61810afc90582e543fb7b6db9f87`.
 
 The [Hexagon upload](Cloitre_C2_Hexagon.zip) contains the manuscript source, eleven Lean files, the three Lake and toolchain files, a formalization map and a verification log. The reading guide, shell scripts, list of proof roots, numerical and exact tests and their logs are provided in this GitHub directory. See [SHA256SUMS](SHA256SUMS) for the file checksums.
 

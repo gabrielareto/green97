@@ -1,7 +1,7 @@
 # Green 97 · Counting permutations with extra exclusions
 
 **[C2 · A doubling test for Cloitre's strong queens conjecture](cloitre-c2/)**
-[Read the note](cloitre-c2/Cloitre_C2.pdf) · [Lean proofs and scope](cloitre-c2/anc/README.md) · [Tests and technical contributions](cloitre-c2/README.md#technical-contribution-record)
+Hexagon submission `2612.11386` · [Read the note](cloitre-c2/Cloitre_C2.pdf) · [Lean proofs and scope](cloitre-c2/anc/README.md) · [Tests and technical contributions](cloitre-c2/README.md#technical-contribution-record)
 
 C2 proposes a disproof of the unit-prefactor equivalent for [OEIS A000170](https://oeis.org/A000170) without estimating the exponential rate. It needs a one-sided counting bound. The Lean proofs are partial and no part of C2 has been checked and understood by a human at submission. The [CC BY 4.0 licence](cloitre-c2/README.md#source-and-licence) applies to the C2 directory.
 
