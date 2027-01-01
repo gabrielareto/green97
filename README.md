@@ -1,6 +1,6 @@
 # Green 97 · Counting permutations with extra exclusions
 
-[![Lean verification](https://github.com/gabrielareto/green97/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/gabrielareto/green97/actions/workflows/verify.yml) · [Scope and signed evidence](audit/README.md)
+[![Lean verification](https://github.com/gabrielareto/green97/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/gabrielareto/green97/actions/workflows/verify.yml) · [Verification scope](audit/README.md) · [Archived evidence](evidence/README.md)
 
 ## Published preprints
 
