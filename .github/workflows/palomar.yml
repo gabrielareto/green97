@@ -1,0 +1,18 @@
+name: Palomar full preflight for C2
+'on':
+  push:
+    branches:
+    - palomar-c2
+permissions:
+  contents: read
+jobs:
+  mechanical:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+      request_id: preflight003
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"project_path": "C2", "comparator_config_path": "C2/comparator.json", "formalization_metadata_path": "C2/formalization.yaml", "authorization_relationship": "I am a responsible author or maintainer"}'

@@ -1,0 +1,204 @@
+version: v0.4
+project:
+  name: A conditional doubling criterion and finite estimates for ordinary queens
+  description: A positive eventual gap, sublinear upper control and an arbitrarily small eventual cost
+    of doubling obstruct a logarithmic equivalent. The proof also gives finite slack, projection, deletion,
+    trace and centering identities or estimates, a diagonal predicate equivalence, and a conditional exclusion
+    for positive bases.
+  authors:
+  - Gabriel Arellano
+  license: CC-BY-4.0
+  responsible_maintainers:
+  - Gabriel Arellano
+classification:
+  arxiv:
+  - math.CO
+  - math.PR
+  msc2020:
+  - 05A16
+sources:
+- title: A doubling test for Cloitre's strong queens conjecture
+  contributors:
+  - name: Gabriel Arellano
+    role: Project contact. Choice of slope-free test and audit goals
+  id: https://hexagonmath.org/2612.11386v1
+  type: paper
+  relationship: adapts
+  location: pp. 1–4, 6–8, 11
+  license: CC-BY-4.0
+- title: OEIS A000170, strong conjecture
+  id: https://github.com/oeis/oeisdata/blob/539e9c691cf8155b3c1aee211f57bd15f6acab75/seq/A000/A000170.seq#L71
+  type: other
+  relationship: background
+  contributors:
+  - name: Benoit Cloitre
+    role: problem proposer
+related_formalizations:
+- id: https://github.com/gabrielareto/green97/tree/f2a672c273af9f92ee4fccec337c8ef918bd2d69/cloitre-c2/anc
+  relationship: adapts
+  note: Pinned Lean source, ported to modules and an independently compiled Challenge. The two files share
+    mathematical provenance.
+- id: C1, Dyadic.lean, SHA-256 745c35861c100cdd7577a07cdf580c804553392fbe202b9455648e173864cb94
+  relationship: builds-on
+  note: The dyadic and paired-slack material is retained.
+- id: https://github.com/gabrielareto/green97/blob/550222b4e4631b6bd0cc32cd0b8ab5b5f0067569/g2.2/formal/G2/Base.lean
+  relationship: adapts
+  note: Sums.lean adapts the ordered finite sums in G2.2.
+- id: https://github.com/lefttosolve2/open-math-agents/blob/461042cbfe150a7965495a8de873cf7c0d7f4b44/reductions/oeis-a000170.R1.H2.R1.lean
+  relationship: other
+  note: Zihanbubu, local differences H1 and H2, compared in Bridge.lean. No OMA import.
+- id: https://github.com/lefttosolve2/open-math-agents/blob/20028a06d74a1aae2a1affd534ae93f51b28ac26/proofs/oeis-a000170.lean
+  relationship: other
+  note: Later proof for the actual count. It is not imported.
+status:
+  scope: The sequences Q, fac, T and f are field-valued parameters. The application requires eventual
+    positivity, logarithm and power laws, continuity at one, 2 ≤ 3ℓ, and the gain, count, cost and upper
+    estimates. Neither Q nor fac is tied to a combinatorial count here. The determinant projection, counting
+    argument and real specialization remain external. The later unconditional result has separate provenance.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Quot.sound
+  - Classical.choice
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI ChatGPT
+    - OpenAI GPT-6 (port)
+    framework: Codex
+    tool_setup: Lean 4.37.1, Lake and local scripts. See README for scope.
+    prompting_notes: Audit the earlier formalization, separate conditional results and prepare reproducible
+      comparisons.
+  spend_usd: not tracked
+  notes: OpenAI systems developed the mathematical arguments, Lean code and checks under human research
+    direction. This adaptation was prepared by Codex. Individual historical model builds and total cost
+    are unknown. The human project author directed and maintains the work. AI developed the formal proofs.
+    No personal human proof verification or understanding is claimed.
+review:
+  status: agent-reviewed
+  reviewers:
+  - OpenAI Codex (AI)
+  notes: AI agents audited statement alignment and scope using shared project materials. This is not human
+    peer review or a Palomar endorsement.
+fidelity:
+  divergences: The sequences Q, fac, T and f are field-valued parameters. The application requires eventual
+    positivity, logarithm and power laws, continuity at one, 2 ≤ 3ℓ, and the gain, count, cost and upper
+    estimates. Neither Q nor fac is tied to a combinatorial count here. The determinant projection, counting
+    argument and real specialization remain external. The later unconditional result has separate provenance.
+alignment:
+  namespace: Dyadic
+  statements:
+  - source: C2, p. 1. Doubling obstruction from upper, lower and cost conditions.
+    lean: Dyadic.obstruction
+    module: Solution
+    status: proved under the displayed hypotheses
+  - source: C2, p. 1. Vanishing error around a doubling-additive sequence is impossible under the same
+      bounds.
+    lean: Dyadic.noFit
+    module: Solution
+    status: proved under the displayed hypotheses
+  - source: C2, p. 2. Finite identity for nonzero slacks and boundary values 1. No board indexing.
+    lean: Dyadic.pairedSlacks
+    module: Solution
+    status: proved under the displayed hypotheses
+  - source: C2, p. 3. Power sum on the truncated range.
+    lean: Geometry.sixDSum
+    module: Solution
+    status: proved under the displayed hypotheses
+  - source: C2, p. 3. Moment bound for both parities with a positive number of pairs.
+    lean: Geometry.massCost
+    module: Solution
+    status: proved under the displayed hypotheses
+  - source: C2, p. 3. Scalar lower bound 2/5 for the paired sum. The projection from the matrix is on
+      paper.
+    lean: Geometry.projection
+    module: Solution
+    status: proved under the displayed hypotheses
+  - source: C2, p. 2, 8. Two different coordinate families on integer cells determine the cell.
+    lean: Deletion.pairUnique
+    module: Solution
+    status: proved under the displayed hypotheses
+  - source: C2, p. 8. The finite contact encoding agrees with equality on each family.
+    lean: Deletion.hit_iff
+    module: Solution
+    status: proved under the displayed hypotheses
+  - source: C2, p. 8. Six surviving ordered distinct pairs on a single hit.
+    lean: Deletion.six
+    module: Solution
+    status: proved under the displayed hypotheses
+  - source: C2, p. 8. Exact comparison of the proxy and the linearized increment via contact classification.
+    lean: Deletion.proxyError
+    module: Solution
+    status: proved under the displayed hypotheses
+  - source: C2, p. 7. Deleted mass from the four loads subtracting three copies of the pivot.
+    lean: Deletion.massRemoved
+    module: Solution
+    status: proved under the displayed hypotheses
+  - source: C2, p. 8. Mass of destructions leaving an ordered pair alive, an additional C1 check.
+    lean: Deletion.pairMass
+    module: Solution
+    status: proved under the displayed hypotheses
+  - source: C2, p. 8. Lost squared weights for a fixed choice, with the pivot correction.
+    lean: Deletion.squareAt
+    module: Solution
+    status: proved under the displayed hypotheses
+  - source: C2, p. 8. Weighted second moment of loss alone for any nonrepeating list of cells.
+    lean: Deletion.squareAverage
+    module: Solution
+    status: proved under the displayed hypotheses
+  - source: C2, p. 11. Quantitative incompatibility of the two prior local tests given dyadic hypotheses.
+    lean: Bridge.splitObstruction
+    module: Solution
+    status: proved under the displayed hypotheses
+  - source: C2, p. 1. Ratio exclusion for general count and denominator sequences under the dyadic hypotheses
+      and elementary log laws.
+    lean: Bridge.excludesEquivalent
+    module: Solution
+    status: proved under the displayed hypotheses
+  - source: C2, p. 11. Equivalence with the natural absolute value of integer differences, for any map
+      on Fin n.
+    lean: C2.absoluteTest
+    module: Solution
+    status: proved under the displayed hypotheses
+  - source: C2, p. 8. Double-sum identity for the proxy trace under symmetry and the diagonal identity.
+    lean: C2.contraction
+    module: Solution
+    status: proved under the displayed hypotheses
+  - source: C2, p. 8. Per-cell subtraction given the explicit expressions for a single contact.
+    lean: C2.proxySubtract
+    module: Solution
+    status: proved under the displayed hypotheses
+  - source: C2, p. 8. Three finite error sums under the size, mass and survivor hypotheses.
+    lean: C2.proxyBounds
+    module: Solution
+    status: proved under the displayed hypotheses
+  - source: C2, p. 8. Trace correction in degree two given an entry majorant, row bound and total mass.
+    lean: C2.quadraticTrace
+    module: Solution
+    status: proved under the displayed hypotheses
+  - source: C2, p. 6. Weighted response from the axis equations and incidence sum two.
+    lean: C2.response
+    module: Solution
+    status: proved under the displayed hypotheses
+  - source: C2, p. 7. Exact centering from unit response sums.
+    lean: C2.meanZero
+    module: Solution
+    status: proved under the displayed hypotheses
+  - source: C2, p. 7. Pointwise cancellation from equations 5 to 7, with three error terms.
+    lean: C2.combine
+    module: Solution
+    status: proved under the displayed hypotheses
+  - source: C2, p. 7. Conditional bound on twice the mean, scaled by the total mass m, under the displayed
+      expansions, uniform radii and axis equations.
+    lean: C2.localDrift
+    module: Solution
+    status: proved under the displayed hypotheses
+  - source: C2, p. 1, 3, 4. Conditional exclusion of any positive base using the finite scalar projection
+      and dyadic lemma. Assumes the count and matrix estimates and elementary log laws.
+    lean: C2.composite
+    module: Solution
+    status: proved under the displayed hypotheses
+acknowledgements: Gabriel Arellano directed the research. Source credits do not indicate approval of this
+  port.
