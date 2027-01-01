@@ -1,0 +1,145 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\ifdefined\pdfmapfile\pdfmapfile{+lm.map}\fi
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,booktabs,xcolor,fancyhdr}
+\definecolor{sea}{HTML}{006660}
+\definecolor{ink}{HTML}{152C3B}
+\definecolor{light}{HTML}{EAF4F1}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea]{hyperref}
+\hypersetup{pdftitle={A dyadic obstruction to Cloitre's strong queens conjecture},pdfsubject={Dyadic count estimates and a Lean proof.}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{sea}ORDINARY QUEENS\quad / \quad A000170}
+\fancyhead[R]{\small\sffamily\color{ink}Cloitre's strong conjecture\quad / \quad C2.1}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Revision of 2612.11386v1 \enspace / \enspace 1 January 2027}
+\fancyfoot[R]{\small\sffamily\bfseries\color{sea}\thepage}
+\setlength{\parskip}{3pt}\setlength{\parindent}{1.1em}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=9000\widowpenalty=9000\raggedbottom
+\newcommand{\E}{\mathbb E}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\per}{\operatorname{per}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+
+\newcommand{\fr}{\mathrm F}
+\newcommand{\boxnote}[1]{\par\noindent\begingroup\setlength{\fboxsep}{9pt}\colorbox{light}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup}
+\newcommand{\sect}[1]{\clearpage\noindent{\Large\sffamily\bfseries\color{ink}#1}\par\vspace{4pt}}
+\newcommand{\head}[1]{\par\medskip\noindent{\sffamily\bfseries\color{sea}#1}\par\nobreak\noindent}
+\newcommand{\decl}[1]{\texttt{\small #1}}
+\newcommand{\oma}{https://github.com/lefttosolve2/open-math-agents/blob/20028a06d74a1aae2a1affd534ae93f51b28ac26}
+\begin{document}
+\noindent{\small\sffamily\bfseries\color{sea}RESEARCH NOTE \quad / \quad 1 JANUARY 2027}
+\par\vspace{7pt}
+{\noindent\LARGE\sffamily\bfseries\color{ink}A dyadic obstruction to Cloitre's strong\\[3pt] queens conjecture\par}
+\medskip
+\noindent{\small\sffamily Gabriel Arellano, project contributor. Primarily AI-generated. See p.~4.}
+\head{Abstract}
+Let $Q_n$ count ordinary solutions of the $n$-queens problem. No fixed $c>0$ gives $Q_n\sim n!/c^n$. We recover a quantitative obstruction from a Lean development for OEIS A000170. Along powers of two the doubling ratio has upper limit at least $\sqrt2\,e^{-3/10}$. The proof compares a balanced reference at consecutive dyadic sizes. It needs a count accurate to a constant factor from below only at sizes $2^{12k}$. We give the deduction and identify the formal results used for the estimates.
+
+\head{1\quad The unit prefactor}
+Each placement is a set of $n$ squares in $\{0,\ldots,n-1\}^2$, with no common row, column or diagonal. Reading columns in row order gives a permutation $\sigma$. Both $i+\sigma(i)$ and $i-\sigma(i)$ must be injective over the integers. This correspondence is bijective. Distinct symmetric placements count separately. The empty board has one solution. Orders two and three have none.
+\par The strong conjecture~\cite{oeis} asks for a positive constant $c$ with
+$Q_n/(n!/c^n)\to1$. Allowing every $c>0$ includes the suggested value near $2.54$. Write
+\[
+  D_n=\binom{2n}{n}\frac{Q_n^2}{Q_{2n}}\qquad(Q_{2n}>0).
+\]
+\boxnote{\textbf{Theorem.} For every $s<\sqrt2\,e^{-3/10}$ and every $N$, there is an $n=2^j\ge N$ with $j\ge2$ and $D_n>s$. In particular,
+\[
+ \limsup_{j\to\infty}D_{2^j}\ \ge\ \sqrt2\,e^{-3/10}=1.047675\ldots>1.
+\]}
+\par If $Q_n=(K+o(1))n!/c^n$ for $K,c>0$, substitution gives $D_n\to K$. The theorem excludes $K=1$ and bounds any such $K$ from below. The existence of $K$ remains open here. For example $D_4=70/23$, but a single large value says nothing about a limit.
+
+\head{Rate versus prefactor}
+Simkin's Theorem 1.1~\cite{simkin} gives $Q_n^{1/n}/n\to e^{-\alpha}$. Stirling's formula therefore gives $n^{-1}\log(n!/Q_n)\to\alpha-1$. The bounds $0.94<\alpha-1<0.9449$ exclude the literal decimal prefix $0.90\ldots$ in the historical entry. The rate alone allows errors of size $\exp(o(n))$. Zhang and Ma~\cite{zm} reported a nonzero fitted intercept. Their numerical fit motivates the distinction.
+
+\sect{2\quad A sparse doubling argument}
+Set $n_j=2^j$, $U_j=\log(Q_{n_j}/n_j!)$ for $j\ge2$ and $g_j=2U_j-U_{j+1}$. Positivity for these indices is checked below. Cancellation of factorials gives $\exp g_j=D_{n_j}$. Put
+\[
+ \delta=\tfrac12(\log 2-3/5)>0.
+\]
+Indeed $\log 2\ge 2/3$ by Jensen's inequality for $1/x$ on $[1,2]$.
+For the reference $b_j$ on the next page, set $r_j=U_j-b_j$.
+
+\boxnote{\textbf{Three estimates from the formal proof~\cite{proof}.} For every $\varepsilon>0$,
+\begin{align}
+ b_{j+1}-2b_j&\le\varepsilon &&\text{for all sufficiently large }j,\label{e1}\\
+ r_{12k}&\le\varepsilon\,2^{12k} &&\text{for all sufficiently large }k,\label{e2}\\
+ r_{12k}&\ge\delta-\varepsilon &&\text{for all sufficiently large }k.\label{e3}
+\end{align}
+Only arbitrarily late indices are needed in each of (2) and (3).}
+
+\head{Proof of the theorem}
+Choose $0<t<h<\delta$. If $g_j\le t$ eventually, (1) with $\varepsilon=h-t$ gives
+\[
+ 2r_j-r_{j+1}=g_j+b_{j+1}-2b_j\le h
+\]
+eventually. By (3), choose $J$ beyond that cutoff with $r_J>h$. Iterating the inequality gives
+\[
+ \frac{r_j-h}{2^j}\ \ge\ \frac{r_J-h}{2^J}>0 \qquad (j\ge J).
+\]
+Equation (2) contradicts this for $\varepsilon=(r_J-h)/2^{J+1}$. Thus $g_j>t$ at arbitrarily late indices. For the stated $s$, take $t$ with $\max(1,s)<e^t<e^\delta$. This proves the theorem.\hfill$\square$
+
+\head{Why the logarithms are legitimate}
+The powers $2^j$ with $j\ge2$ alternate between $4$ and $2$ modulo six. At order $6m+4$, the construction in \decl{Cloitre.positive6} supplies a solution. At order $6m+2$ with $m\ge1$, use the following column sequence in zero-based notation
+\[
+ 1,3,\ldots,6m+1,\quad 2,0,\quad 6,8,\ldots,6m,\quad 4 .
+\]
+These two pieces list the odd and even columns once each. The accompanying proof checks all pairs of distinct indices for both diagonal tests by splitting at the displayed breaks and using integer arithmetic. This step matters because Lean defines $\log 0=0$.
+
+\sect{3\quad Where the estimates enter}
+We use the development~\cite{proof} as a formal source for (1)--(3). Here is a guide to its hypotheses. Each cell $e$ carries four labels, its two axes and its two ordinary diagonals, in disjoint families. For $n=2^j$, $j\ge2$, and a real vector $x$ on the labels, put
+\[
+ p_e(x)=\frac{\exp(\sum_{\ell\in e}x_\ell)}{n},\qquad
+ b_j=\min_x\left(\sum_e p_e(x)+\sum_{\ell\ {\rm diagonal}}(e^{x_\ell}-1)
+                   -\sum_\ell x_\ell\right)-n .
+\]
+There are $4n-2$ diagonal labels. At a minimizer each axis has load one and each diagonal has load $1-e^{x_\ell}$, where load sums the incident weights. Opposite shifts of row and column coordinates leave the objective unchanged. The proof uses a minimizer with equal axis sums.
+
+\head{Duplication and the upper count}
+For $4\mid n$ and $n>0$, \decl{fitted\_exists} gives bounded coordinates. The doubled trial point gives
+$b_{j+1}-2b_j\le e^{760}/2^j$
+by \decl{Cloitre.duplication}. This proves (1). For $Q_n>0$, a weighted ordering of the queens and markers on unused diagonals gives
+\[
+ \log(Q_n/n!)-b_j\le 18n/K
+ \quad\text{if } K\ge1,\quad \decl{Mark.bound}\cdot K^6\le n .
+\]
+This is \decl{Cloitre.entropyFinite}. Choose $K$ first, then let $j=12k$ grow. Positivity on that subsequence is also part of \decl{lower\_count}. The resulting statement is \decl{Cloitre.entropySparse}.
+
+\head{The lower count and the determinant}
+At the fitted point write $S_2=\sum_e p_e^2$. If $v_e$ is the incidence vector, put $M=\sum_e p_ev_ev_e^\top+\diag(s)$ with $s$ zero on axes and $e^{x_\ell}$ on diagonals. Let $\Gamma$ be the determinant after adding the orthogonal projection onto the signed row--column gauge. The formal correction is
+\[
+ C_n=\tfrac12(\log2-\log\Gamma)-\tfrac32 S_2 .
+\]
+The determinant estimate \decl{board\_gain} gives $C_n\ge\delta$ at positive multiples of four. A backward induction compares counts with predictions, charging coordinate errors, insufficient row overlap and residual conflicts. It stops at $L=r^2$ for $n=r^{12}$. For $n=2^{12k}$, \decl{lower\_surplus} gives $r_{12k}\ge C_n-\varepsilon$ eventually. Combining these gives (3), \decl{Cloitre.sharp\_surplus}.
+
+\head{The permanent input}
+For fixed $H\ge1$ and $0<q\le1$, the terminal result applies to doubly stochastic $m\times m$ matrices $P$ with $P_{ij}\le H/m$ and $(PP^\top)_{ij}\ge q/m$. For $B=P-\mathbf1\mathbf1^\top/m$ it bounds the absolute error in $\log\operatorname{per}P$ relative to $\log(m!/m^m)-\frac12\log\det(I-B^\top B)$ by $O_{H,q}(1/m)$. See \decl{Terminal.Path.uniformPermanent}. This replaces the appeal in v1 to Divoux and Wang~\cite{dw} under their own assumptions.
+
+\sect{4\quad What changed and what was checked}
+The original note~\cite{v1} proposed estimates for all large sizes. Its Std supplement contains conditional arguments, including \decl{C2.composite}. The subsequent proof~\cite{proof} rebuilds the estimates in Mathlib and uses sparse sizes. It establishes \decl{OMA.disproof} directly with a smaller margin. The quantitative deduction on p.~2 uses the sharper surplus separately. Neither route proves the general relative count proposed in G2.2~\cite{g2}. In particular the mass of exceptional solutions under a second law is unnecessary here.
+
+\head{Contributions, AI use and verification}
+Cloitre posed the conjecture. The \href{https://github.com/lefttosolve2/open-math-agents/pull/285314}{reduction by zxcipo753} separates rate and prefactor. Zihanbubu with Codex used related dyadic differences~\cite{prior}. We claim no priority for doubling. Gabriel Arellano selected a test independent of the rate, emphasized uniform errors in the deletion argument and requested a proof against the exact formal target. The original Left to Solve statement credits Dugongue with Claude Code. The merged submission credits the account \texttt{gabrielareto} with Codex. The specific model was unrecorded in that submission.
+
+OpenAI systems developed the mathematical argument, wrote the proof, ran checks and drafted this revision. The earlier G2.2 work supplied the balanced predictor and the deletion approach. In the present revision a separate AI reviewer reconstructed the board convention, the quantifiers and the count before inspecting the candidate proof. The new files relate the two diagonal predicates for arbitrary permutations, transport the counts, compare convergence for arbitrary sequences and recover the quantitative statement. An explicit construction supplies positivity for every dyadic order at least four. The reviews share project sources and are not human peer review.
+
+Left to Solve accepted the formal refutation on 30 December 2026. On 1 January 2027 statement review remained pending and novelty was unconfirmed. Acceptance alone establishes neither historical priority nor the correspondence with the source. No independent human proof verification is recorded. This revision replaces the longer proof proposal. Its claims concern the ordinary board and the two conclusions on p.~1.
+
+\begingroup\small
+\begin{thebibliography}{8}\setlength{\itemsep}{2pt}
+\bibitem{oeis} B. Cloitre. \href{https://github.com/oeis/oeisdata/blob/539e9c691cf8155b3c1aee211f57bd15f6acab75/seq/A000/A000170.seq\#L71}{OEIS A000170, Formula, 10 November 2002}.
+\bibitem{simkin} M. Simkin. \href{https://arxiv.org/pdf/2107.13460\#page=1}{The number of $n$-queens configurations}. \emph{Adv. Math.} 427 (2023), 109127, Theorem 1.1.
+\bibitem{zm} C. Zhang and J. Ma. \href{https://arxiv.org/pdf/0808.4003\#page=5}{Counting solutions for the $N$-queens and Latin square problems by efficient Monte Carlo simulations}. arXiv:0808.4003 (2008), p.~5.
+\bibitem{proof} Open Math Agents contributors. \href{\oma/statements/oeis-a000170.lean}{Statement} and \href{\oma/proofs/oeis-a000170.lean}{refutation of OEIS A000170}. \href{https://github.com/lefttosolve2/open-math-agents/pull/407593}{PR 407593}, 30 December 2026, revision \texttt{20028a06d74a}. See lines 7012--7117, 13985--14011, 14605--14644, 14768--14904, 15792--15845 and 16507--16579.
+\bibitem{dw} A. Divoux and S. Wang. \href{https://arxiv.org/pdf/2610.23755v1\#page=8}{The maximum number of Hamiltonian cycles in tournaments}. arXiv:2610.23755v1 (2026), Remark 2.1 and Proposition 3.1.
+\bibitem{v1} G. Arellano (project contributor). \href{https://hexagonmath.org/2612.11386v1}{A doubling test for Cloitre's strong queens conjecture}. Hexagon 2612.11386v1 (2026).
+\bibitem{g2} G. Arellano (project contributor). \href{https://hexagonmath.org/2612.11312v1}{A deletion argument for counting permutations with extra exclusions}. Hexagon 2612.11312v1 (2026).
+\bibitem{prior} Zihanbubu with Codex. \href{https://github.com/lefttosolve2/open-math-agents/blob/461042cbfe150a7965495a8de873cf7c0d7f4b44/reductions/oeis-a000170.R1.H2.R1.lean}{OEIS A000170, strong versus weak asymptotics}. Open Math Agents, PR 355059 (2026).
+\end{thebibliography}
+\endgroup
+\end{document}

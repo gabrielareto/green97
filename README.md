@@ -13,6 +13,8 @@ Hexagon published both works on **29 December 2026**. Use these permanent links 
 
 **Verification and credit.** Both works are proof proposals with partial Lean verification. Gabriel Arellano is the listed contributor and project contact. Both records disclose primarily AI-generated text and report that no part had been checked and understood by a human at submission. [Hexagon moderation](https://hexagonmath.org/about) does not certify mathematical correctness. Both deposits carry [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See the licence notes for [G2.2](g2.2/README.md#hexagon-publication) and [C2](cloitre-c2/README.md#source-and-licence) for the scope of reuse.
 
+**Subsequent formal proof.** [PR 407593](https://github.com/lefttosolve2/open-math-agents/pull/407593) was merged on 30 December 2026. [OMA.disproof](https://github.com/lefttosolve2/open-math-agents/blob/20028a06d74a1aae2a1affd534ae93f51b28ac26/proofs/oeis-a000170.lean#L16563-L16579) refutes the strong conjecture for all positive constants. [Left to Solve](https://lefttosolve.com/p/oeis-a000170) still listed statement review as pending on 1 January 2027. The [dyadic supplement](cloitre-dyadic/source/anc/README.md) derives the quantitative obstruction separately. The [additional G2 implication](audit/Transferencia.lean) needs the scalar hypotheses. The archived signature covers the earlier selected statements only.
+
 ## How the results relate
 
 **G2.2** proposes an asymptotic formula for counting permutations with a fixed number of extra labels per cell. Ordinary queens are a special case.

@@ -58,6 +58,15 @@
         "DeletionChallenge",
         "FiniteChallenge"
       ]
+    },
+    {
+      "directory": "g2.2/formal",
+      "solution": "Transferencia",
+      "challenge": "RatioChallenge",
+      "targets": [
+        "Cotejo.transferencia"
+      ],
+      "scope": "Conditional positive denominator and relative ratio. Shared G2.Envelope and G2.Limit."
     }
   ]
 }

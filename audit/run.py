@@ -74,6 +74,8 @@ def prepare(group, base, role):
         dest = out/p.relative_to(src)
         dest.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(p, dest)
+    if directory == "g2.2/formal" and role == "proof":
+        shutil.copyfile(AUDIT/"Transferencia.lean", out/"Transferencia.lean")
     if role == "proof" and (src/"lakefile.toml").exists():
         for f in ("lake-manifest.json", "lakefile.toml"):
             shutil.copyfile(src/f, out/f)
