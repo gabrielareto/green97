@@ -1,5 +1,7 @@
 # Green 97 · Counting permutations with extra exclusions
 
+[![Lean verification](https://github.com/gabrielareto/green97/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/gabrielareto/green97/actions/workflows/verify.yml) · [Scope and signed evidence](audit/README.md)
+
 ## Published preprints
 
 Hexagon published both works on **29 December 2026**. Use these permanent links to cite the first versions.
