@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Extension",
+  "theorem_names": [
+    "OMA.disproof",
+    "Reviewed.negative",
+    "Reviewed.quantitative",
+    "Reviewed.bound"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

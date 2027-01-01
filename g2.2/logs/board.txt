@@ -1,3 +1,0 @@
-Sizes 4..256. Cells 5625202 diagonal classes 131054
-Maximum normalized load 27/28 attained at [7]
-PASS

@@ -1,0 +1,120 @@
+version: v0.4
+project:
+  name: The strong asymptotic equivalent for ordinary n-queens is false
+  description: Let a(n) count permutations of Fin n with distinct integer diagonal classes on the ordinary
+    board. The submitted target negates the existence of a constant c > 0 for which a(n) divided by n!
+    / c^n tends to one. The dyadic obstruction also bounds any positive limiting prefactor from below.
+  authors:
+  - Gabriel Arellano
+  license: Apache-2.0
+  responsible_maintainers:
+  - Gabriel Arellano
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05A16
+sources:
+- title: A doubling test for Cloitre's strong queens conjecture
+  contributors:
+  - name: Gabriel Arellano
+    role: Project contact. Choice of the slope-free test, balance and uniform deletion estimates
+  id: https://hexagonmath.org/2612.11386v1
+  type: paper
+  relationship: background
+  location: pp. 1–12, predecessor
+  license: CC-BY-4.0
+- title: OEIS A000170, strong conjecture
+  id: https://github.com/oeis/oeisdata/blob/539e9c691cf8155b3c1aee211f57bd15f6acab75/seq/A000/A000170.seq#L71
+  type: other
+  relationship: background
+  contributors:
+  - name: Benoit Cloitre
+    role: problem proposer
+- title: Disproof of the strong queens equivalent
+  id: https://github.com/lefttosolve2/open-math-agents/blob/20028a06d74a1aae2a1affd534ae93f51b28ac26/proofs/oeis-a000170.lean
+  type: other
+  relationship: adapts
+  license: Apache-2.0
+  location: Cloitre.disproof and OMA.disproof
+related_formalizations:
+- id: https://github.com/lefttosolve2/open-math-agents/blob/20028a06d74a1aae2a1affd534ae93f51b28ac26/proofs/oeis-a000170.lean
+  relationship: adapts
+  note: Pinned Lean source, ported to modules and an independently compiled Challenge. The two files share
+    mathematical provenance.
+- id: https://github.com/lefttosolve2/open-math-agents/blob/20028a06d74a1aae2a1affd534ae93f51b28ac26/statements/oeis-a000170.lean
+  relationship: adapts
+  note: Count definition by @Dugongue with Claude Code, model claude-opus-5-5.
+- id: https://github.com/gabrielareto/green97/tree/f2a672c273af9f92ee4fccec337c8ef918bd2d69/cloitre-c2/anc
+  relationship: other
+  note: Preceding conditional criterion.
+- id: https://github.com/lefttosolve2/open-math-agents/blob/20028a06d74a1aae2a1affd534ae93f51b28ac26/reductions/oeis-a000170.R1.H2.R1.lean
+  relationship: other
+  note: Earlier local tests credited to Zihanbubu with Codex in C2.
+- id: https://github.com/gabrielareto/green97/tree/f45883c113a1abecbba64a5703fd7b1fc2a1a380/cloitre-dyadic
+  relationship: adapts
+  note: Quantitative refinement and the second presentation of the count. The two disproof statements
+    share a proof.
+status:
+  scope: The count includes every orientation, without quotient by symmetry. Fin 0 contributes the empty
+    permutation. The quantifier binds a single positive real independent of n. The limit is over all natural
+    numbers, so a subsequence obstruction suffices. The doubling ratio is binom(2n,n) a(n)^2 / a(2n).
+    The lower bound for K assumes that the normalized count has a positive limit. Neither existence of
+    such a limit nor exclusion of the weaker exponential rate follows. The two disproof statements share
+    a proof.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Quot.sound
+  - Classical.choice
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI ChatGPT
+    - OpenAI GPT-6 (port)
+    framework: Codex
+    tool_setup: Lean 4.37.1, Lake and local scripts. See README for scope.
+    prompting_notes: Audit the earlier formalization, separate conditional results and prepare reproducible
+      comparisons.
+  spend_usd: not tracked
+  notes: OpenAI systems developed the mathematical arguments, Lean code and checks under human research
+    direction. This adaptation was prepared by Codex. Individual historical model builds and total cost
+    are unknown. The human project author directed and maintains the work. AI developed the formal proofs.
+    No personal human proof verification or understanding is claimed.
+review:
+  status: agent-reviewed
+  reviewers:
+  - OpenAI Codex (AI)
+  notes: AI agents audited statement alignment and scope using shared project materials. This is not human
+    peer review or a Palomar endorsement.
+fidelity:
+  divergences: The count includes every orientation, without quotient by symmetry. Fin 0 contributes the
+    empty permutation. The quantifier binds a single positive real independent of n. The limit is over
+    all natural numbers, so a subsequence obstruction suffices. The doubling ratio is binom(2n,n) a(n)^2
+    / a(2n). The lower bound for K assumes that the normalized count has a positive limit. Neither existence
+    of such a limit nor exclusion of the weaker exponential rate follows. The two disproof statements
+    share a proof.
+alignment:
+  statements:
+  - source: Negation of the strong equivalent in the integrated proof. The final statement directly expands
+      the former type_of% reference to the catalogue statement.
+    lean: OMA.disproof
+    module: Solution
+    status: proved locally in Lean
+  - source: The same disproof for injective signed diagonals and an explicit epsilon limit.
+    lean: Reviewed.negative
+    module: Extension
+    status: proved locally in Lean
+  - source: For every t below sqrt(2) exp(-3/10), the doubling ratio exceeds t at arbitrarily large powers
+      of two.
+    lean: Reviewed.quantitative
+    module: Extension
+    status: proved locally in Lean
+  - source: Any positive limit K of the normalized count for fixed c > 0 satisfies K ≥ sqrt(2) exp(-3/10).
+    lean: Reviewed.bound
+    module: Extension
+    status: proved locally in Lean
+acknowledgements: Gabriel Arellano directed the research. Source credits do not indicate approval of this
+  port.
