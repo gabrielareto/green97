@@ -1,0 +1,123 @@
+version: v0.4
+project:
+  name: Conditional concentration for sparse lists and transfer estimates for permutations
+  description: Bounded-occurrence square-free lists of binary observations satisfy finite single-list
+    and simultaneous deviation bounds under conditional entropy and exposure hypotheses. Additional statements
+    give an integer feasible weighting of the ordinary board, a conditional matrix contraction and two
+    scalar relative-error transfers.
+  authors:
+  - Gabriel Arellano
+  license: CC-BY-4.0
+  responsible_maintainers:
+  - Gabriel Arellano
+classification:
+  arxiv:
+  - math.CO
+  - math.PR
+  msc2020:
+  - 05A16
+sources:
+- title: A deletion argument for counting permutations with extra exclusions
+  contributors:
+  - name: Gabriel Arellano
+    role: Project contact. Prior modeling and selection of transfer and entropy targets
+  id: https://hexagonmath.org/2612.11312v1
+  type: paper
+  relationship: adapts
+  location: Prop. 6, Lemmas 7–8, §9.1, p. 30
+  license: CC-BY-4.0
+- title: 100 Open Problems
+  authors:
+  - Ben Green
+  id: https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#page=45
+  type: other
+  relationship: background
+  location: Problem 97
+related_formalizations:
+- id: https://github.com/gabrielareto/green97/tree/f2a672c273af9f92ee4fccec337c8ef918bd2d69/g2.2/formal
+  relationship: adapts
+  note: Pinned Lean source, ported to modules and an independently compiled Challenge. The two files share
+    mathematical provenance.
+- id: Green 97 v0.4, green97_lean_balance.zip
+  relationship: adapts
+  note: Base.lean adapts finite sums from Matrix.lean.
+- id: Green97_Lemma8_Lean.zip, SHA-256 5cd19039e51b5cb68af38589aafb5925b7052a98ebad1131a3c604fb731633e9
+  relationship: builds-on
+  note: G2.1 conditional Lemma 8, chain rule and integer witness.
+- id: https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/GreensOpenProblems/97.lean
+  relationship: other
+  note: External formal target for the ordinary board. This work does not prove that declaration.
+status:
+  scope: The entropy budget must hold after every positive-mass restriction, with a history law for relevant
+    positive marginals. The finite tail constant is the explicit constant8. Logarithms and exponentials
+    are abstract functions with laws. The transfers presuppose eventual data with vanishing errors. No
+    construction of these sequences for the queen count, general deletion asymptotic, permanent estimate
+    or solution of Green 97 is asserted.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Quot.sound
+  - Classical.choice
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI ChatGPT
+    - OpenAI GPT-6 (port)
+    framework: Codex
+    tool_setup: Lean 4.37.1, Lake and local scripts. See README for scope.
+    prompting_notes: Audit the earlier formalization, separate conditional results and prepare reproducible
+      comparisons.
+  spend_usd: not tracked
+  notes: OpenAI systems developed the mathematical arguments, Lean code and checks under human research
+    direction. This adaptation was prepared by Codex. Individual historical model builds and total cost
+    are unknown. The human project author directed and maintains the work. AI developed the formal proofs.
+    No personal human proof verification or understanding is claimed.
+review:
+  status: agent-reviewed
+  reviewers:
+  - OpenAI Codex (AI)
+  notes: AI agents audited statement alignment and scope using shared project materials. This is not human
+    peer review or a Palomar endorsement.
+fidelity:
+  divergences: The entropy budget must hold after every positive-mass restriction, with a history law
+    for relevant positive marginals. The finite tail constant is the explicit constant8. Logarithms and
+    exponentials are abstract functions with laws. The transfers presuppose eventual data with vanishing
+    errors. No construction of these sequences for the queen count, general deletion asymptotic, permanent
+    estimate or solution of Green 97 is asserted.
+alignment:
+  namespace: G2
+  statements:
+  - source: p. 30. Vanishing h and eventual TransferAt give relative error by combining W = Q·u with good
+      masses, positive F and a close surrogate S.
+    lean: G2.Limit.transfer
+    module: Solution
+    status: proved under the displayed hypotheses
+  - source: p. 30. The explicit two-sided sandwich with common vanishing t implies the same conclusion.
+      Both limits use an epsilon bound without division.
+    lean: G2.Envelope.transfer
+    module: Solution
+    status: proved under the displayed hypotheses
+  - source: Lemma 8. An admissible list and nonnegative t with 2·constant8·h ≤ t² give a two-sided exponential
+      tail for the normalized raw sum.
+    lean: Targets.oneList
+    module: Solution
+    status: proved under the displayed hypotheses
+  - source: Lemma 8. For inverse y threshold, n = y^(q+4), h = t⁴, and the stated polynomial and scale
+      conditions, the union probability times n^b is at most one.
+    lean: Targets.manyLists
+    module: Solution
+    status: proved under the displayed hypotheses
+  - source: §9.1. From n = 4 onward a four-band matrix with entries 15 to 17 has row and column sums 16n
+      and each realized diagonal has weight at most 31n/2.
+    lean: Targets.feasibility
+    module: Solution
+    status: proved under the displayed hypotheses
+  - source: Proposition 6. Unit sums and a block quadratic lower bound δ < 1 imply a squared contraction
+      factor (1−δ)² after centering. The index list carries multiplicities.
+    lean: Targets.spectral
+    module: Solution
+    status: proved under the displayed hypotheses
+acknowledgements: Gabriel Arellano directed the research. Source credits do not indicate approval of this
+  port.

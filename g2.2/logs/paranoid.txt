@@ -1,6 +1,0 @@
-Optional sandbox failed at setup, 29 December 2026.
-lake check --paranoid
-Exit status 1
-Resolving dependencies
-bwrap: Can't create file [host directory]: Read-only file system
-error: Child exited with 1

@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "G2.Limit.transfer",
+    "G2.Envelope.transfer",
+    "Targets.oneList",
+    "Targets.manyLists",
+    "Targets.feasibility",
+    "Targets.spectral"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
