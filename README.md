@@ -1,64 +1,48 @@
-# Green 97 · Counting permutations with extra exclusions
+# A logarithmic remainder and a finite approximation for ordinary n-queens
 
-[![Lean verification](https://github.com/gabrielareto/green97/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/gabrielareto/green97/actions/workflows/verify.yml) · [Verification scope](audit/README.md) · [Archived evidence](evidence/README.md)
+[Reference statements](AB/Challenge.lean) · [Proof endpoints](AB/Solution.lean) · [Compared declarations](AB/comparator.json) · [Sources](AB/SOURCES.md) · [Metadata](AB/formalization.yaml)
 
-## Published preprints
+This branch of Green 97 is a self-contained verification snapshot for two results with a shared rate. Let $Q_n$ count all nonattacking permutations on the ordinary board. Distinct symmetric images are counted separately. Let $\alpha$ be determined by $Q_n^{1/n}/n\to e^{-\alpha}$. Existence and uniqueness are proved.
 
-Hexagon published both works on **29 December 2026**. Use these permanent links to cite the first versions.
+**B.** For all sufficiently large $n$,
 
-| Work | Hexagon record | Reproduction materials |
+$$\frac12\log n\le\log Q_n-n(\log n-\alpha)\le K\log n,\qquad K=312+2e^{532}+e^{456}.$$
+
+This sharpens the remainder $o(n)$ in the logarithmic form of [Simkin's Theorem 1.1](https://arxiv.org/pdf/2107.13460v3). It excludes superpolynomial corrections and bounded corrections. The exponent in the polynomial factor may depend on $n$. An asymptotic equivalent for $Q_n$ is still open here.
+
+**A.** Take a positive doubly stochastic matrix invariant under reversal of the columns, with each diagonal load strictly below one. Set $s_k=1-\sum_{i+j=k}p_{ij}$ for zero-based indices. The minimum $A_n$ of
+
+$$3+\frac{1}{n}\left(\sum_{ij}p_{ij}\log(np_{ij})+2\sum_{k=0}^{2n-1}s_k\log s_k\right)$$
+
+is attained for every $n\ge1224$ and satisfies $0\le A_n-\alpha\le 2e^{760}/(3n^2)$. Reflection accounts for both diagonal directions. The last label is empty. The analytic constants are large. This is a rate-of-convergence result with no high-precision numerical claim.
+
+## What to verify
+
+All names below have prefix `SimkinAB.`. The public specification uses the absolute-distance count. `Green97.counts` proves equivalence to the two injectivity conditions. Neither a real value for the rate nor an asymptotic estimate is assumed in the joint result.
+
+| Declaration | Scope | Proof dependencies |
 |---|---|---|
-| **G2.2** · A deletion argument for counting permutations with extra exclusions | [2612.11312v1](https://hexagonmath.org/2612.11312v1) | [32-page PDF](g2.2/Green97_G2_2.pdf) · [Guide](g2.2/README.md) · [Lean coverage](g2.2/README.md#lean-coverage) |
-| **C2** · A doubling test for Cloitre's strong queens conjecture | [2612.11386v1](https://hexagonmath.org/2612.11386v1) | [12-page PDF](cloitre-c2/Cloitre_C2.pdf) · [Guide](cloitre-c2/README.md) · [Lean coverage](cloitre-c2/anc/README.md) |
+| `rate_unique` | Exactly one real rate for the full sequence | `Border.simkin_rate` and `Border.rate_unique` |
+| `approximation` | A, with a matrix witness and global comparison on the strict domain | `Border.Approx.witness` and `Border.Approx.improved` |
+| `polynomial` | B, eventually an exponent between one half and K at each size | `Timed.main` |
+| `bounds` | For any rate and each ε > 0, the factor multiplying $(ne^{-\alpha})^n$ is eventually at least $\sqrt{4\pi n}\exp(-3/10-\varepsilon)$ and at most $n^K$ | `Timed.improved` |
+| `logarithmic` | For any rate, eventual positivity and the two signed logarithmic inequalities | `Timed.two_sided` |
 
-**Verification and credit.** Both works are proof proposals with partial Lean verification. Gabriel Arellano is the listed contributor and project contact. Both records disclose primarily AI-generated text and report that no part had been checked and understood by a human at submission. [Hexagon moderation](https://hexagonmath.org/about) does not certify mathematical correctness. Both deposits carry [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See the licence notes for [G2.2](g2.2/README.md#hexagon-publication) and [C2](cloitre-c2/README.md#source-and-licence) for the scope of reuse.
+The root limit makes the last two statements nonvacuous. The threshold 1224 applies to A. The lower bound in B permits a threshold depending on ε. The comparison does not certify a fixed power, a limiting prefactor, a numerical approximation to the rate or an effective threshold for B.
 
-**Subsequent formal proof.** [PR 407593](https://github.com/lefttosolve2/open-math-agents/pull/407593) was merged on 30 December 2026. [OMA.disproof](https://github.com/lefttosolve2/open-math-agents/blob/20028a06d74a1aae2a1affd534ae93f51b28ac26/proofs/oeis-a000170.lean#L16563-L16579) refutes the strong conjecture for all positive constants. [Left to Solve](https://lefttosolve.com/p/oeis-a000170) still listed statement review as pending on 1 January 2027. The [dyadic supplement](cloitre-dyadic/source/anc/README.md) derives the quantitative obstruction separately. The [additional G2 implication](audit/Transferencia.lean) needs the scalar hypotheses. The archived signature covers the earlier selected statements only.
+## Reproduction
 
-## How the results relate
-
-**G2.2** proposes an asymptotic formula for counting permutations with a fixed number of extra labels per cell. Ordinary queens are a special case.
-
-**C2** asks whether the number $Q_n$ of ordinary queens placements satisfies $Q_n \sim n!/c^n$ for some fixed $c>0$, as conjectured by Cloitre in [OEIS A000170](https://oeis.org/A000170). The proposed disproof compares boards of sizes $n$ and $2n$. It uses the deletion method to obtain a one-sided bound without assuming the full G2.2 asymptotic. See [C2’s checks](cloitre-c2/README.md#mathematical-checks) and [technical contributions](cloitre-c2/README.md#technical-contribution-record).
-
-## General counting proposal
-
-[TeX source](g2.2/main.tex) · [Reproduction guide](g2.2/README.md#reproduction) · [Technical contributions](g2.2/README.md#provenance-and-technical-contribution-record)
-
-### What is the claim?
-
-[Ben Green’s Problem 97](https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#page=45) asks how many ordinary $n$-queens placements there are asymptotically. The proposed answer is a function of the board whose ratio to the count should tend to one. It requires no known queen counts. [Page 30](g2.2/Green97_G2_2.pdf#page=30) gives the formula and a map from the general argument to this case.
-
-The method compares a prediction before and after deleting a cell. On regular residual boards the proposed relative error after averaging one deletion is $O(m^{-2})$ with $m$ rows left. Summing this error only works if the exceptional paths carry little mass under **both** the weighted process and a uniformly ordered solution. The proof uses a determinant and a terminal estimate for a permanent. A coarser estimate of the logarithm has fewer dependencies.
-
-| Purpose | Current materials |
-|---|---|
-| Hexagon | [G2.2 publication and disclosures](g2.2/README.md#hexagon-publication) · [Submitted ZIP with ancillary Lean files](g2.2/Green97_G2_2_Hexagon.zip) · [Local build record](g2.2/logs/tex.txt) |
-| Check the argument | [Entropy and permanent audits](g2.2/README.md#targeted-audit) · [what depends on what](g2.2/README.md#what-survives-each-dependency) · [replay results](g2.2/logs/replay.txt) |
-| Lean | [Source project ZIP](g2.2/Green97_G2_2_Lean.zip) · [precise coverage](g2.2/README.md#lean-coverage) · [typed premises](g2.2/logs/lean437/statements.txt) · [proof checks](g2.2/logs/lean437/run.txt) |
-| Left to Solve | [Ordinary-board target, prior work and open steps](g2.2/README.md#ordinary-queens-and-left-to-solve) · [upstream review](https://github.com/lefttosolve2/open-math-agents/issues/381709). No competing submission. |
-| Sequence data | [Exact checks for sizes 0–9](g2.2/checks/ordinary.txt) · [input credits and limits](g2.2/README.md#sequence-evidence). No new term is claimed. |
-
-Run `python3 -B g2.2/replay.py --quick` from this directory. The [full procedure](g2.2/README.md#reproduction) separates computational reproduction from formal checking. The [pinned code](https://github.com/gabrielareto/green97/tree/877ca73498198ac30a303079517bd434b87ef5d8/g2.2) is identified by the digest of [CORE.sha256](g2.2/CORE.sha256) on p. 31. See the [complete G2.2 manifest](g2.2/SHA256SUMS).
-
-## What changed and who contributed?
-
-| Participant | Contribution and evidence |
-|---|---|
-| Gabriel Arellano | In the [2017–2020 work](CONTRIBUTIONS.md#early-work), chose independent draws with replacement, counted coincident squares as failures, asked for available area conditional on a legal pair and tested four line projections and unions by frame. He later raised row exchanges, cumulative error and the ordinary versus periodic distinction. He selected the determinant remainder, entropy, survival and permanent arguments for targeted checks, then asked which hypotheses Green 97 needs. |
-| ChatGPT and Codex | Developed the vacancy balance, fixed-degree correction, local cancellation and two-law strategy. AI critiques led to the one-way support condition and explicit remainder. AI work in G2.2 separated the logarithmic estimate, tested singular-gap failures and wrote the exposition, tests and Lean proofs. The G2.2 additions [exclude crossed conflicts](g2.2/formal/G2/Ordinary.lean) and [derive the conditional error bound](g2.2/formal/G2/Envelope.lean). |
-| External and neighboring work | The [permanent estimate of Divoux and Wang, Proposition 3.1](https://arxiv.org/pdf/2610.23755#page=8) is an external input. [Earlier heuristics and other proposals](g2.2/README.md#closest-work-and-limits-of-comparison) inform the comparison. [Bill Parker’s connected-coefficient work](https://doi.org/10.5281/zenodo.25073358) supported a separate calculation in the wider queens project. |
-
-Arellano’s modelling and test choices do not establish authorship of the determinant formula. The AI runs shared project information. Neither their agreement nor the verified conditional theorems establish the full asymptotic. The evidence leaves priority, publication authorship and responsibility for the whole argument unresolved. See the technical disclosures for [G2.2](g2.2/README.md#standalone-technical-contribution-and-authorship-statement) and [C2](cloitre-c2/README.md#technical-contribution-record).
-
-## Versions
-
-The [G2.2](g2.2/) and [C2](cloitre-c2/) directories each contain a checksum manifest. To verify the repository and both packages, run these commands from the repository root.
+Use elan on Linux and the committed manifest. The comparison requires the sandbox and supporting tools of the pinned Lean release.
 
 ```sh
-sha256sum -c SHA256SUMS
-(cd g2.2 && sha256sum -c SHA256SUMS && sha256sum -c CORE.sha256)
-(cd cloitre-c2 && sha256sum -c SHA256SUMS)
+cd AB
+lake exe cache get
+lake build
+lake comparator --config comparator.json
 ```
 
-[G2.0 at 18cc95a](https://github.com/gabrielareto/green97/tree/18cc95acd269873ef9c8845834b258024a594aeb) preserves the 26 December version. The original top-level PDFs, `paper/`, `checks/`, `evidence/` and `CONTRIBUTIONS.md` remain at their historical paths to keep links working. Use the two versioned records above for the published claims.
+See [the workflow](.github/workflows/palomar.yml) for the full hosted mechanical preflight and the separate job that signs a passing report. A run only covers the commit it names. Check the report for the five targets, approved axioms, kernel outcomes and warnings. The five intentional specification holes are confined to `Challenge.lean`. The solution does not import it. GitHub provenance attests to the execution. It does not imply registration, human proof review, acceptance of the papers or priority.
+
+## Contributions, AI use and verification
+
+Gabriel Arellano directed the research, chose an explicit improvement of the ordinary-board asymptotic as the goal, separated rate approximation from the size of the remainder, and called for formalization and independent checks. OpenAI systems developed the new arguments, implemented them and ran the audits. The proof draws on previously contributed code for Green 97 and A000170. The [module map](AB/SOURCES.md) distinguishes those sources, adaptations and this development. Separate AI readers reconstructed the count, inequalities and domains from the declarations. There is no claim of human mathematical verification. The local development used Lean 4.33.1 before porting to 4.37.1. The repository snapshot is licensed under Apache-2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).

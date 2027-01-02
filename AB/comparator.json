@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "SimkinAB.rate_unique",
+    "SimkinAB.approximation",
+    "SimkinAB.polynomial",
+    "SimkinAB.bounds",
+    "SimkinAB.logarithmic"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

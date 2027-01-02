@@ -1,7 +1,0 @@
-name = "cloitre"
-version = "0.2.0"
-defaultTargets = ["Cloitre"]
-
-[[lean_lib]]
-name = "Cloitre"
-roots = ["Sums","Dyadic","Centered","Proxy","Trace","Contraction","Deletion","Geometry","Bridge","Cloitre"]

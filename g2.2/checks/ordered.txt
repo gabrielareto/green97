@@ -1,8 +1,0 @@
-atoms 23462
-families 7
-full_histories 8640
-identities 7
-marker_tests 900
-strict_pairs 171
-zero_next 7264
-PASS

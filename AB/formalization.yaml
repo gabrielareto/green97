@@ -1,0 +1,106 @@
+version: v0.4
+project:
+  name: A logarithmic remainder and finite approximation for ordinary n-queens
+  description: >-
+    Count all nonattacking permutations on the ordinary board. The root limit determines
+    a unique exponential rate alpha. From order 1224 a strict symmetric finite profile
+    attains its minimum within 2 exp(760)/(3 n^2) above alpha. The logarithm of the
+    count minus n(log n - alpha) is eventually between half log n and K log n for
+    K = 312 + 2 exp(532) + exp(456). We give the equivalent variable-power form and
+    an explicit lower constant in the count.
+  authors: [Gabriel Arellano]
+  responsible_maintainers: [Gabriel Arellano]
+  license: Apache-2.0
+classification:
+  arxiv: [math.CO]
+  msc2020: [05A16]
+sources:
+- title: The number of n-queens configurations
+  id: https://arxiv.org/abs/2107.13460
+  type: paper
+  relationship: background
+  location: Theorem 1.1, the root limit and rate convention
+  contributors:
+  - name: Michael Simkin
+    role: Established the exponential rate for ordinary queens
+- title: Green problem 97, reduction R3 and the finite entropy program
+  id: https://github.com/lefttosolve2/open-math-agents/blob/6aed36b010afe9c13f908f95a46260a37350fc21/reductions/Green97.green_97.variants.simkin.R3.lean
+  type: other
+  relationship: adapts
+  license: Apache-2.0
+  location: Profile cost, rate identification and roots_of_cost
+- title: Counting permutations with extra exclusions
+  id: https://hexagonmath.org/2612.11312v1
+  type: paper
+  relationship: background
+  license: CC-BY-4.0
+  location: Earlier deletion argument, not assumed as an axiom
+related_formalizations:
+- id: https://github.com/lefttosolve2/open-math-agents/blob/6aed36b010afe9c13f908f95a46260a37350fc21/proofs/Green97.green_97.variants.simkin.R3.H1.lean
+  relationship: adapts
+  note: Entropy upper bound and sequential code by @bigdegenenergy. Adapted for time-dependent weights.
+- id: https://github.com/lefttosolve2/open-math-agents/blob/6aed36b010afe9c13f908f95a46260a37350fc21/proofs/Green97.green_97.variants.simkin.R3.H2.lean
+  relationship: adapts
+  note: Lower estimate and finite profile comparison by @gabrielareto. We retain the determinant gain.
+- id: https://github.com/lefttosolve2/open-math-agents/blob/65b75daeed14ce2424f0cb5ac9b087a19aa6dd02/proofs/oeis-a000170.lean
+  relationship: adapts
+  note: Lifting estimates by @gabrielareto and the count attributed to @Dugongue with Claude Code.
+- id: https://github.com/gabrielareto/green97/tree/f184acb85421e8db7a46a22ee437de60dd50412b/LTS
+  relationship: other
+  note: Earlier Lean 4.37.1 port of the disproof of the strong equivalent. Source of compatibility fixes.
+status:
+  scope: >-
+    Two unconditional results for the same rate. The cost minimum is on the strict
+    column-reflection symmetric domain only. The polynomial exponent may vary with
+    board size. No asymptotic equivalent, fixed power or certified digits are asserted.
+    Only the separate Challenge contains specification placeholders.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Quot.sound, Classical.choice]
+automation:
+  methods:
+  - method: agent
+    models: [OpenAI ChatGPT, OpenAI GPT-6]
+    framework: Codex
+    tool_setup: Lean 4.37.1 and Mathlib v4.37.1 with pinned manifest. Earlier development on 4.33.1.
+    prompting_notes: Sharpen the ordinary-board asymptotic and control the finite approximation to the same rate.
+  spend_usd: not tracked
+  notes: >-
+    AI developed the mathematical arguments, wrote the formal proofs and prepared
+    the port under human research direction. Historical model versions, costs
+    and complete prompts are not available. No human mathematical verification is claimed.
+review:
+  status: agent-reviewed
+  reviewers: [OpenAI Codex (AI)]
+  notes: >-
+    Independent AI read-backs of the statement and definitions, including a blind
+    review of the standalone Challenge. No human peer review is claimed.
+fidelity:
+  divergences: >-
+    The ordinary count uses integer absolute distances and no symmetry quotient.
+    The two orientations have the same loads up to reflection. The cost includes
+    one empty label of unit slack. A single rate works for every board size.
+    The lower bound allows the threshold to depend on epsilon.
+alignment:
+  statements:
+  - source: Existence and uniqueness of the constant in the ordinary root limit
+    lean: SimkinAB.rate_unique
+    module: Solution
+    status: proved in Lean
+  - source: Attainment and one-sided quadratic error for every n at least 1224
+    lean: SimkinAB.approximation
+    module: Solution
+    status: proved in Lean
+  - source: Polynomial factor with exponent between one half and K at each sufficiently large order
+    lean: SimkinAB.polynomial
+    module: Solution
+    status: proved in Lean
+  - source: Lower constant approaching sqrt(4 pi) exp(-3/10) on the square root scale and polynomial upper bound
+    lean: SimkinAB.bounds
+    module: Solution
+    status: proved in Lean
+  - source: Positive logarithmic remainder with explicit bounds
+    lean: SimkinAB.logarithmic
+    module: Solution
+    status: proved in Lean
+acknowledgements: See SOURCES.md for prior contributors and the exact adaptations.

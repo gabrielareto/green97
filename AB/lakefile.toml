@@ -1,0 +1,83 @@
+name = "SimkinAB"
+version = "1.0.0"
+defaultTargets = ["Challenge", "Solution"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.37.1"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "Foundation"
+
+[[lean_lib]]
+name = "Base"
+
+[[lean_lib]]
+name = "Lift"
+
+[[lean_lib]]
+name = "Profile"
+
+[[lean_lib]]
+name = "Lower"
+
+[[lean_lib]]
+name = "Endpoints"
+
+[[lean_lib]]
+name = "Entropy"
+
+[[lean_lib]]
+name = "SimkinBound"
+
+[[lean_lib]]
+name = "Dynamic"
+
+[[lean_lib]]
+name = "Price"
+
+[[lean_lib]]
+name = "Clock"
+
+[[lean_lib]]
+name = "Adaptive"
+
+[[lean_lib]]
+name = "Front"
+
+[[lean_lib]]
+name = "DataT"
+
+[[lean_lib]]
+name = "WeightT"
+
+[[lean_lib]]
+name = "MassT"
+
+[[lean_lib]]
+name = "Encode"
+
+[[lean_lib]]
+name = "Cancel"
+
+[[lean_lib]]
+name = "SumStage"
+
+[[lean_lib]]
+name = "FinishT"
+
+[[lean_lib]]
+name = "CountT"
+
+[[lean_lib]]
+name = "Corollary"
+
+[[lean_lib]]
+name = "Approx"
